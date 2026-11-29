@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1E8A5F">
+<title>GT — Grow Together</title>
+<script src="https://telegram.org/js/telegram-web-app.js" onerror="void 0"></script>
+<style>
+:root{
+  --bg:#F5F2EA;--card:#fff;--ink:#14231D;--mute:#68776F;--line:#E6E1D3;
+  --pri:#1E8A5F;--pri-ink:#fff;--pri-soft:#DDF1E7;--acc:#F2792B;--acc-soft:#FFE9D9;
+  --danger:#D64545;--shadow:0 8px 28px rgba(20,35,29,.08);--r:20px;
+  --nav-h:68px;--safe-b:env(safe-area-inset-bottom,0px);
+}
+[data-theme=dark]{
+  --bg:#0D1612;--card:#15231D;--ink:#EAF3EE;--mute:#8FA39A;--line:#243730;
+  --pri:#3DD598;--pri-ink:#06281B;--pri-soft:#173A2D;--acc:#FFA45C;--acc-soft:#3A2A1B;
+  --danger:#FF7A7A;--shadow:0 8px 28px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;font-size:15px;line-height:1.4;overscroll-behavior:none}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+#app{max-width:520px;margin:0 auto;min-height:100dvh;padding:0 16px calc(var(--nav-h) + var(--safe-b) + 24px)}
+#app.flow{padding-bottom:calc(var(--safe-b) + 24px)}
+.mute{color:var(--mute)}.small{font-size:12.5px}.grow{flex:1;min-width:0}
+.row{display:flex;align-items:center;gap:12px}.col{display:flex;flex-direction:column;gap:12px}
+.fade{animation:up .35s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;font-weight:700;background:var(--card);border:1.5px solid var(--line);transition:transform .12s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent}
+.btn.acc{background:var(--acc);color:#fff;border-color:transparent}
+.btn.ghost{background:transparent}
+.btn.block{width:100%}
+.btn.sm{padding:9px 14px;border-radius:12px;font-size:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-size:13.5px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--pri);color:var(--pri-ink);border-color:transparent}
+.tag{display:inline-flex;gap:4px;align-items:center;padding:4px 9px;border-radius:999px;background:var(--line);font-size:12px;font-weight:600;color:var(--mute)}
+.tag.hit{background:var(--pri-soft);color:var(--pri)}
+.tag.hot{background:var(--acc-soft);color:var(--acc)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+
+/* top bars */
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 0 10px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.2px}
+.logo i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--pri),#7BD389);color:var(--pri-ink);font-weight:900;font-size:15px}
+.lang{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.lang button{padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--mute)}
+.lang button.on{background:var(--pri);color:var(--pri-ink)}
+
+/* welcome */
+.hero{margin-top:18px;text-align:center}
+.hero .blob{width:132px;height:132px;margin:8px auto 18px;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;background:linear-gradient(140deg,var(--pri),#9BE08C);display:grid;place-items:center;font-size:58px;box-shadow:0 18px 40px rgba(30,138,95,.28);animation:morph 7s ease-in-out infinite}
+@keyframes morph{50%{border-radius:58% 42% 45% 55%/42% 58% 42% 58%}}
+.hero h1{font-size:30px;line-height:1.12;letter-spacing:-.6px;font-weight:850}
+.hero p{margin:12px auto 0;max-width:34ch;color:var(--mute)}
+.steps{margin:26px 0 22px;display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:14px;align-items:center;padding:13px 14px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.step b{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri);font-weight:900}
+
+/* survey */
+.prog{height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),#8BDB7E);border-radius:9px;transition:width .35s}
+.q h2{font-size:25px;line-height:1.15;letter-spacing:-.4px;font-weight:850;margin:20px 0 6px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:16px;background:var(--card);border:2px solid transparent;box-shadow:var(--shadow);text-align:left;font-weight:650;transition:transform .12s,border-color .15s}
+.opt:active{transform:scale(.985)}
+.opt .ic{font-size:22px;width:30px;text-align:center}
+.opt small{margin-left:auto;color:var(--mute);font-weight:600}
+.opt.on{border-color:var(--pri);background:var(--pri-soft)}
+.opts.grid{display:grid;grid-template-columns:1fr 1fr}
+.opts.grid .opt{padding:13px 12px}
+.foot{position:sticky;bottom:0;padding:14px 0 calc(var(--safe-b) + 6px);background:linear-gradient(to top,var(--bg) 70%,transparent);margin-top:18px;display:flex;gap:10px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.field label{font-weight:700;font-size:13.5px}
+.inp{width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);outline:0}
+.inp:focus{border-color:var(--pri)}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--pri);animation:rot 0.9s linear infinite;margin:0 auto 18px}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* avatar + ring */
+.av{--h:150;flex:none;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-weight:850;font-size:21px;color:#fff;background:linear-gradient(135deg,hsl(var(--h) 70% 52%),hsl(calc(var(--h) + 40) 70% 42%));background-size:cover;background-position:center}
+.av.lg{width:78px;height:78px;border-radius:26px;font-size:32px}.av.sm{width:40px;height:40px;border-radius:14px;font-size:17px}
+.ring{--p:50;flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pri) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:13.5px;font-weight:850}
+.ring.lg{width:84px;height:84px}.ring.lg b{width:68px;height:68px;font-size:21px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-left:4px}.dot.on{background:#35C46F}
+
+/* main */
+.pagehead{padding:6px 0 14px}
+.pagehead h1{font-size:27px;font-weight:850;letter-spacing:-.5px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.stu{cursor:pointer;position:relative}
+.stu h3{font-size:17px;font-weight:800}
+.stu .bio{margin:12px 0 10px;color:var(--ink);opacity:.86}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.acts{display:flex;gap:10px;margin-top:14px}.acts .btn{flex:1}
+.badge{position:absolute;top:-9px;left:16px;background:var(--acc);color:#fff;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.2px}
+.sec{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--mute);margin:20px 0 10px}
+.empty{text-align:center;color:var(--mute);padding:34px 14px}.empty big{display:block;font-size:40px;margin-bottom:6px}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 12px calc(var(--safe-b) + 8px)}
+nav .in{max-width:496px;margin:0 auto;height:var(--nav-h);background:var(--card);border-radius:24px;box-shadow:0 10px 36px rgba(0,0,0,.16);display:grid;grid-template-columns:repeat(4,1fr);padding:6px}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;color:var(--mute);font-size:11.5px;font-weight:750;position:relative}
+nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--pri);background:var(--pri-soft)}
+nav .n{position:absolute;top:6px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--acc);color:#fff;font-size:10.5px;display:grid;place-items:center;padding:0 4px}
+
+/* overlay sheet */
+.layer{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,15,10,.55);animation:fadein .2s}
+@keyframes fadein{from{opacity:0}}
+.sheet{width:100%;max-width:520px;max-height:92dvh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 18px calc(var(--safe-b) + 20px);animation:slide .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateY(60px);opacity:0}}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 14px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--pri)}
+.bar.you i{background:var(--acc)}
+.brk{display:grid;grid-template-columns:96px 1fr 38px;align-items:center;gap:10px;font-size:13.5px;font-weight:650;margin:8px 0}
+.brk span:last-child{text-align:right;color:var(--mute)}
+
+/* partners */
+.item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);margin-bottom:10px;cursor:pointer}
+.item h3{font-size:16px;font-weight:800}
+.item .last{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:13.5px}
+
+/* challenge */
+.ch h3{font-weight:800;font-size:16.5px}
+.prow{display:grid;grid-template-columns:54px 1fr 64px;align-items:center;gap:10px;margin-top:10px;font-size:13px;font-weight:700}
+.prow span:last-child{text-align:right;color:var(--mute)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.done-note{margin-top:12px;padding:10px 12px;border-radius:14px;background:var(--pri-soft);color:var(--pri);font-weight:750}
+.done-note.lost{background:var(--acc-soft);color:var(--acc)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.mode{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.mode.on{border-color:var(--pri);background:var(--pri-soft)}
+select.inp{appearance:none}
+
+/* chat */
+.chat{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;animation:slide .25s}
+.chat[hidden]{display:none}
+.chat header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:var(--card);box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--bg)}
+#msgs{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:8px;max-width:520px;width:100%;margin:0 auto}
+.msg{max-width:80%;padding:9px 13px;border-radius:18px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.05);word-wrap:break-word;white-space:pre-wrap;animation:up .2s both}
+.msg.me{align-self:flex-end;background:var(--pri);color:var(--pri-ink);border-bottom-right-radius:6px}
+.msg.them{align-self:flex-start;border-bottom-left-radius:6px}
+.msg time{display:block;font-size:10.5px;opacity:.6;margin-top:2px;text-align:right}
+.msg.sys{align-self:center;max-width:92%;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:13px;text-align:center;box-shadow:none}
+.typing{align-self:flex-start;color:var(--mute);font-size:13px;padding:4px 10px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:6px 14px;scrollbar-width:none;max-width:520px;width:100%;margin:0 auto}
+#chips::-webkit-scrollbar{display:none}
+#cform{display:flex;gap:8px;padding:8px 12px calc(var(--safe-b) + 10px);max-width:520px;width:100%;margin:0 auto}
+#cform input{flex:1;padding:13px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);outline:0}
+#cform input:focus{border-color:var(--pri)}
+#cform button{width:48px;height:48px;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-size:20px;font-weight:900}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--safe-b) + 28px);transform:translate(-50%,20px);z-index:90;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.stage{display:flex;align-items:center;gap:14px}
+.stage .big{font-size:44px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="layer"></div>
+<section class="chat" id="chat" hidden>
+  <header>
+    <button class="icon" data-act="closeChat" aria-label="Back">←</button>
+    <div id="chead" class="row grow"></div>
+    <button class="icon" data-act="newch" id="chbtn" aria-label="Challenge">⚔️</button>
+  </header>
+  <div id="msgs"></div>
+  <div id="chips"></div>
+  <form id="cform" autocomplete="off"><input id="cin" maxlength="500"><button type="submit" aria-label="Send">➤</button></form>
+</section>
+<div id="toast"></div>
+
+<script>
+/* =====================================================================
+   GT — Grow Together · Telegram Mini App (single file)
+   DEMO MODE: students & partner replies are simulated locally.
+   To go live, replace the `API` block below with real backend calls and
+   VALIDATE Telegram.WebApp.initData on your server (never trust initDataUnsafe).
+   ===================================================================== */
+
+const tg = window.Telegram && window.Telegram.WebApp;
+const hap = (k='light')=>{try{tg&&tg.HapticFeedback.impactOccurred(k)}catch(e){}};
+const hapOk = ()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}};
+
+/* ---------- i18n ---------- */
+const T = {
+en:{
+ tagline:"Find a study partner who gets your goals.",
+ wh:"Find your study partner",
+ wp:"Answer 11 quick questions. We match you with students who share your goals, schedule and interests — then you choose who to study with.",
+ s1:"Take a 2-minute survey",s2:"Pick a partner from your matches",s3:"Chat and set challenges together",
+ start:"Start quick survey",qof:"Question {n} of {m}",next:"Next",back:"Back",upto:"Pick up to {n}",
+ almost:"Almost done!",almostp:"This is how partners will see you.",name:"Your name",bio:"One line about you (optional)",biop:"e.g. Aiming for IELTS 7.0, need a speaking buddy",find:"Find my partners",
+ analyzing:"Comparing you with {n} students…",
+ discover:"Discover",partners:"Partners",challenges:"Challenges",me:"Me",
+ matches:"Your matches",ranked:"{n} students ranked by compatibility",
+ f_all:"All",f_goal:"Same goal",f_level:"Similar level",f_time:"Same time",f_online:"Online now",
+ match:"match",best:"★ Best match",ask:"Ask to study together",pass:"Not for me",sent:"Request sent ✓",view:"View",
+ g_goals:"Goals",g_level:"Level",g_schedule:"Schedule",g_style:"Study style",g_interests:"Interests",
+ common:"What you have in common",nocommon:"Different strengths — you could balance each other.",
+ aboutthem:"About",streak:"{n}-day streak",
+ nomatch:"No students match these filters.",
+ requests:"Requests",wants:"wants to study with you",accept:"Accept",decline:"Decline",waiting:"Waiting for a reply",
+ mypartners:"My study partners",nopartners:"No partners yet.\nGo to Discover and send a request.",
+ msg:"Message…",typing:"typing…",online:"online",offline:"offline",
+ ice1:"Hi! When do you usually study?",ice2:"Want to start a 7-day challenge?",ice3:"What's your next exam date?",
+ chnew:"New challenge",chactive:"Active",chdone:"Finished",chnone:"No challenges yet.\nChallenge a partner to stay on track!",
+ needp:"Find a partner first to start a challenge.",
+ cwith:"Challenge with",ctype:"What to do",ctarget:"Target",cdays:"Duration (days)",cmode:"Mode",
+ race:"Race — first to finish wins",team:"Team — both must finish",send:"Send challenge",
+ left:"{n}d left",ends:"Ended",you:"You",log:"Log progress",
+ won:"🏆 You won! +{x} XP",lost:"They got there first. +{x} XP for trying",teamdone:"🎉 Team goal reached! +{x} XP",expired:"Time ran out — try a shorter goal next time",
+ w_words:"New words",w_listen:"Listening sessions",w_speak:"Speaking minutes",w_write:"Essays written",w_streak:"Study days",
+ u_words:"words",u_listen:"sessions",u_speak:"min",u_write:"essays",u_streak:"days",
+ myanswers:"My study profile",retake:"Retake survey",language:"Language",showhidden:"Show hidden students again",reset:"Reset app data",reset2:"Tap again to confirm",
+ demo:"Demo mode: students and replies are simulated. Connect a backend to go live.",
+ xp:"{n} XP",stage0:"Seed",stage1:"Sprout",stage2:"Sapling",stage3:"Tree",stage4:"Forest",tonext:"{n} XP to {s}",maxed:"Fully grown!",
+ accepted:"{n} accepted your request!",sentt:"Request sent to {n}",chst:"Challenge started with {n}",
+ hello:"Hi {me}! I saw we're both into {goal}. When do you usually study?",
+ sys:"⚔️ New challenge: {t} {u} in {d} days · {m}",
+ mr:"Race",mt:"Team",
+ rs_greet:["Hey! Great to match with you 🙌","Hi! Happy we matched 😊"],
+ rs_time:["I study best in the {slot}. You?","Mostly in the {slot}, but I can adjust!"],
+ rs_chal:["I'm in! Send it and let's go 🔥","Challenge accepted 😎 loser buys chai"],
+ rs_exam:["I'm preparing hard — mock tests every weekend. Join me?","Still a few months to go, but I'm trying to study daily."],
+ rs_misc:["Sounds good!","Haha yes, exactly 😄","Let's do it together 💪","Nice! Tell me more.","Agreed — let's keep each other on track."]
+},
+uz:{
+ tagline:"Maqsadingizni tushunadigan o‘quv hamrohini toping.",
+ wh:"O‘quv hamrohingizni toping",
+ wp:"11 ta qisqa savolga javob bering. Maqsadi, jadvali va qiziqishlari mos o‘quvchilarni topamiz — kim bilan o‘qishni o‘zingiz tanlaysiz.",
+ s1:"2 daqiqalik so‘rovnoma",s2:"Mos o‘quvchilardan hamroh tanlang",s3:"Suhbatlashing va birga musobaqa qiling",
+ start:"Qisqa so‘rovnomani boshlash",qof:"Savol {n} / {m}",next:"Keyingisi",back:"Orqaga",upto:"{n} tagacha tanlang",
+ almost:"Deyarli tayyor!",almostp:"Hamrohlar sizni shunday ko‘radi.",name:"Ismingiz",bio:"O‘zingiz haqingizda bir qator (ixtiyoriy)",biop:"Masalan: IELTS 7.0 ni maqsad qilganman, speaking hamroh kerak",find:"Hamroh topish",
+ analyzing:"Siz {n} ta o‘quvchi bilan solishtirilmoqda…",
+ discover:"Topish",partners:"Hamrohlar",challenges:"Musobaqalar",me:"Men",
+ matches:"Sizga mos o‘quvchilar",ranked:"{n} ta o‘quvchi moslik bo‘yicha saralangan",
+ f_all:"Hammasi",f_goal:"Maqsad bir xil",f_level:"Daraja yaqin",f_time:"Vaqt mos",f_online:"Hozir onlayn",
+ match:"moslik",best:"★ Eng mos",ask:"Birga o‘qishni taklif qilish",pass:"Menga mos emas",sent:"Taklif yuborildi ✓",view:"Ko‘rish",
+ g_goals:"Maqsadlar",g_level:"Daraja",g_schedule:"Jadval",g_style:"O‘qish uslubi",g_interests:"Qiziqishlar",
+ common:"Sizda umumiy jihatlar",nocommon:"Kuchli tomonlaringiz boshqacha — bir-biringizni to‘ldirasiz.",
+ aboutthem:"Haqida",streak:"{n} kunlik seriya",
+ nomatch:"Bu filtrlarga mos o‘quvchi topilmadi.",
+ requests:"Takliflar",wants:"siz bilan o‘qishni xohlaydi",accept:"Qabul qilish",decline:"Rad etish",waiting:"Javob kutilmoqda",
+ mypartners:"Mening hamrohlarim",nopartners:"Hozircha hamroh yo‘q.\nTopish bo‘limidan taklif yuboring.",
+ msg:"Xabar yozing…",typing:"yozmoqda…",online:"onlayn",offline:"oflayn",
+ ice1:"Salom! Odatda qachon o‘qiysan?",ice2:"7 kunlik musobaqa boshlaymizmi?",ice3:"Imtihoning qachon?",
+ chnew:"Yangi musobaqa",chactive:"Faol",chdone:"Tugagan",chnone:"Hozircha musobaqa yo‘q.\nHamroh bilan bahslashib, rejadan chiqmang!",
+ needp:"Musobaqa uchun avval hamroh toping.",
+ cwith:"Kim bilan",ctype:"Nima qilamiz",ctarget:"Maqsad",cdays:"Muddat (kun)",cmode:"Rejim",
+ race:"Poyga — birinchi tugatgan yutadi",team:"Jamoa — ikkalangiz ham tugatishingiz kerak",send:"Musobaqa yuborish",
+ left:"{n} kun qoldi",ends:"Tugadi",you:"Siz",log:"Natijani kiritish",
+ won:"🏆 Siz yutdingiz! +{x} XP",lost:"Hamroh birinchi bo‘ldi. Harakat uchun +{x} XP",teamdone:"🎉 Jamoa maqsadi bajarildi! +{x} XP",expired:"Vaqt tugadi — keyingi safar qisqaroq maqsad qo‘ying",
+ w_words:"Yangi so‘zlar",w_listen:"Listening mashqlari",w_speak:"Speaking daqiqalari",w_write:"Yozilgan insholar",w_streak:"O‘qigan kunlar",
+ u_words:"ta so‘z",u_listen:"ta mashq",u_speak:"daq",u_write:"ta insho",u_streak:"kun",
+ myanswers:"Mening o‘quv profilim",retake:"So‘rovnomani qayta o‘tish",language:"Til",showhidden:"Yashirilgan o‘quvchilarni qaytarish",reset:"Barcha ma’lumotni tozalash",reset2:"Tasdiqlash uchun yana bosing",
+ demo:"Demo rejim: o‘quvchilar va javoblar sinov uchun. Haqiqiy ishlatish uchun backend ulang.",
+ xp:"{n} XP",stage0:"Urug‘",stage1:"Nihol",stage2:"Ko‘chat",stage3:"Daraxt",stage4:"O‘rmon",tonext:"{s} gacha {n} XP",maxed:"To‘liq o‘sdingiz!",
+ accepted:"{n} taklifingizni qabul qildi!",sentt:"{n} ga taklif yuborildi",chst:"{n} bilan musobaqa boshlandi",
+ hello:"Salom {me}! Ikkalamiz ham {goal} bilan shug‘ullanarkanmiz. Odatda qachon o‘qiysan?",
+ sys:"⚔️ Yangi musobaqa: {d} kunda {t} {u} · {m}",
+ mr:"Poyga",mt:"Jamoa",
+ rs_greet:["Salom! Mos kelganimizdan xursandman 🙌","Assalomu alaykum! Tanishganimdan xursandman 😊"],
+ rs_time:["Men asosan {slot} o‘qiyman. Sen-chi?","Ko‘pincha {slot}, lekin moslasha olaman!"],
+ rs_chal:["Qo‘shilaman! Yubor, boshladik 🔥","Musobaqa qabul 😎 yutqazgan choy beradi"],
+ rs_exam:["Qattiq tayyorlanyapman — har haftaoxiri mock test. Qo‘shilasanmi?","Hali bir necha oy bor, lekin har kuni o‘qishga harakat qilyapman."],
+ rs_misc:["Zo‘r ekan!","Ha, aynan shunday 😄","Birga qilamiz 💪","Qiziq! Yana ayt.","Kelishdik — bir-birimizni rejada ushlab turamiz."]
+}};
+const L = o => (o && (o[S.lang] || o.en)) || '';
+const t = (k,v)=>{let s=(T[S.lang][k]??T.en[k]??k); if(typeof s!=='string')return s; if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]); return s};
+
+/* ---------- survey definition ---------- */
+const Q = [
+ {id:'goal',multi:0,en:"What are you preparing for?",uz:"Nimaga tayyorlanyapsiz?",opts:[
+  {v:'ielts',i:'🎯',en:'IELTS',uz:'IELTS'},
+  {v:'multi',i:'📜',en:'National certificate (Multi Level)',uz:'Milliy sertifikat (Multi Level)'},
+  {v:'general',i:'📚',en:'General English',uz:'Umumiy ingliz tili'},
+  {v:'speaking',i:'🗣️',en:'Speaking fluency',uz:'Ravon gapirish'}]},
+ {id:'level',multi:0,en:"What is your current level?",uz:"Hozirgi darajangiz qanday?",opts:[
+  {v:1,i:'🌱',en:'Beginner',uz:'Boshlang‘ich',d:'A1–A2'},
+  {v:2,i:'🌿',en:'Intermediate',uz:'O‘rta',d:'B1'},
+  {v:3,i:'🌳',en:'Upper-intermediate',uz:'O‘rtadan yuqori',d:'B2'},
+  {v:4,i:'🚀',en:'Advanced',uz:'Ilg‘or',d:'C1+'}]},
+ {id:'target',multi:0,en:"What is your target?",uz:"Maqsadli natijangiz?",opts:[
+  {v:1,i:'✅',en:'Pass / basic level',uz:'O‘tish / asosiy daraja',d:'IELTS 5.0–5.5'},
+  {v:2,i:'⭐',en:'Solid result',uz:'Yaxshi natija',d:'IELTS 6.0–6.5'},
+  {v:3,i:'🏅',en:'High score',uz:'Yuqori ball',d:'IELTS 7.0+'},
+  {v:4,i:'💬',en:'Fluency, no exam',uz:'Imtihonsiz, ravonlik',d:''}]},
+ {id:'skills',multi:3,en:"Which skills need the most work?",uz:"Qaysi ko‘nikmalar ko‘proq mashq talab qiladi?",grid:1,opts:[
+  {v:'listening',i:'🎧',en:'Listening',uz:'Listening'},
+  {v:'reading',i:'📖',en:'Reading',uz:'Reading'},
+  {v:'writing',i:'✍️',en:'Writing',uz:'Writing'},
+  {v:'speaking',i:'🗣️',en:'Speaking',uz:'Speaking'},
+  {v:'vocab',i:'🔤',en:'Vocabulary',uz:'Lug‘at'},
+  {v:'grammar',i:'🧩',en:'Grammar',uz:'Grammatika'}]},
+ {id:'time',multi:0,en:"When do you study best?",uz:"Qachon yaxshi o‘qiysiz?",opts:[
+  {v:'morning',i:'🌅',en:'Morning',uz:'Ertalab',d:'06–11'},
+  {v:'day',i:'☀️',en:'Afternoon',uz:'Tushdan keyin',d:'12–17'},
+  {v:'evening',i:'🌆',en:'Evening',uz:'Kechqurun',d:'18–22'},
+  {v:'late',i:'🌙',en:'Late night',uz:'Kech tunda',d:'22+'}]},
+ {id:'hours',multi:0,en:"How many hours a week can you commit?",uz:"Haftasiga necha soat ajrata olasiz?",opts:[
+  {v:1,i:'⏱️',en:'2–4 hours',uz:'2–4 soat'},
+  {v:2,i:'⏳',en:'5–8 hours',uz:'5–8 soat'},
+  {v:3,i:'📅',en:'9–14 hours',uz:'9–14 soat'},
+  {v:4,i:'🔥',en:'15+ hours',uz:'15+ soat'}]},
+ {id:'style',multi:3,en:"How do you like to study together?",uz:"Birga qanday o‘qishni yoqtirasiz?",opts:[
+  {v:'checkin',i:'✅',en:'Daily check-ins',uz:'Kundalik hisobot'},
+  {v:'calls',i:'📞',en:'Speaking calls',uz:'Speaking qo‘ng‘iroqlari'},
+  {v:'duels',i:'⚔️',en:'Mock-test duels',uz:'Mock-test bahslari'},
+  {v:'quiet',i:'🤫',en:'Quiet accountability',uz:'Jim, lekin mas’uliyat bilan'},
+  {v:'quiz',i:'❓',en:'Quizzing each other',uz:'Bir-biridan so‘rash'},
+  {v:'notes',i:'📝',en:'Sharing notes & resources',uz:'Konspekt va manbalar almashish'}]},
+ {id:'pref',multi:0,en:"Your ideal partner's level?",uz:"Hamrohingiz qaysi darajada bo‘lsin?",opts:[
+  {v:'same',i:'🤝',en:'Same level as me',uz:'Men bilan bir xil'},
+  {v:'higher',i:'📈',en:'A bit stronger — pull me up',uz:'Biroz kuchliroq — meni tortsin'},
+  {v:'any',i:'🌈',en:'Anyone motivated',uz:'Qaysi bo‘lsa ham, g‘ayratli bo‘lsa'}]},
+ {id:'interests',multi:5,grid:1,en:"What are you into?",uz:"Nimalarga qiziqasiz?",opts:[
+  {v:'tech',i:'💻',en:'Technology',uz:'Texnologiya'},
+  {v:'sports',i:'⚽',en:'Sports',uz:'Sport'},
+  {v:'music',i:'🎵',en:'Music',uz:'Musiqa'},
+  {v:'movies',i:'🎬',en:'Movies & series',uz:'Kino va seriallar'},
+  {v:'books',i:'📚',en:'Books',uz:'Kitoblar'},
+  {v:'travel',i:'✈️',en:'Travel',uz:'Sayohat'},
+  {v:'business',i:'💼',en:'Business',uz:'Biznes'},
+  {v:'gaming',i:'🎮',en:'Gaming',uz:'O‘yinlar'},
+  {v:'art',i:'🎨',en:'Art & design',uz:'San’at va dizayn'},
+  {v:'science',i:'🔬',en:'Science',uz:'Fan'},
+  {v:'fitness',i:'💪',en:'Fitness',uz:'Fitnes'},
+  {v:'food',i:'🍜',en:'Food',uz:'Taomlar'}]},
+ {id:'vibe',multi:0,en:"What partner vibe works for you?",uz:"Qanday hamroh sizga mos?",opts:[
+  {v:'cheer',i:'🎉',en:'Cheerleader',uz:'Ruhlantiruvchi'},
+  {v:'coach',i:'🧭',en:'Strict coach',uz:'Qattiq murabbiy'},
+  {v:'rival',i:'⚡',en:'Friendly rival',uz:'Do‘stona raqib'},
+  {v:'calm',i:'🌿',en:'Calm & steady',uz:'Sokin va barqaror'}]},
+ {id:'lang',multi:0,en:"Which language do you chat in?",uz:"Qaysi tilda suhbatlashasiz?",opts:[
+  {v:'uz',i:'🇺🇿',en:'Uzbek',uz:'O‘zbekcha'},
+  {v:'en',i:'🇬🇧',en:'English',uz:'Inglizcha'},
+  {v:'mix',i:'🔀',en:'Both / mixed',uz:'Aralash'}]}
+];
+const OPT = {}; Q.forEach(q=>{OPT[q.id]={}; q.opts.forEach(o=>OPT[q.id][o.v]=o)});
+const lab = (q,v)=>{const o=OPT[q][v]; return o?L(o):''};
+const ico = (q,v)=>{const o=OPT[q][v]; return o?o.i:''};
+
+/* ---------- demo students (replace with API data) ---------- */
+const STUDENTS = [
+ {id:'s1',n:'Dilnoza',age:19,hue:335,goal:'ielts',level:3,target:3,skills:['writing','speaking'],time:'evening',hours:3,style:['checkin','duels','notes'],interests:['books','travel','art'],vibe:'coach',lang:'mix',online:true,streak:12,
+  bio:{en:"Aiming for IELTS 7.0 for a scholarship. Writing is my weak spot — let's review each other's essays.",uz:"Stipendiya uchun IELTS 7.0 ni maqsad qilganman. Writing zaifroq — insholarni birga tekshiramiz."}},
+ {id:'s2',n:'Jasur',age:17,hue:210,goal:'ielts',level:2,target:2,skills:['listening','vocab'],time:'morning',hours:2,style:['quiz','checkin'],interests:['sports','gaming','music'],vibe:'rival',lang:'uz',online:false,streak:5,
+  bio:{en:"Football fan, learning for IELTS 6.0. I memorize better when someone quizzes me.",uz:"Futbol ixlosmandiman, IELTS 6.0 ga tayyorlanyapman. Kimdir so‘rasa, yaxshiroq yodlayman."}},
+ {id:'s3',n:'Madina',age:21,hue:20,goal:'multi',level:3,target:2,skills:['grammar','speaking'],time:'evening',hours:2,style:['calls','quiz'],interests:['movies','food','fitness'],vibe:'cheer',lang:'uz',online:true,streak:9,
+  bio:{en:"Preparing for the national certificate. I love practicing speaking out loud.",uz:"Milliy sertifikatga tayyorlanyapman. Ovoz chiqarib gapirib mashq qilishni yaxshi ko‘raman."}},
+ {id:'s4',n:'Sardor',age:18,hue:260,goal:'ielts',level:3,target:3,skills:['reading','listening'],time:'late',hours:3,style:['duels','quiet'],interests:['tech','science','gaming'],vibe:'rival',lang:'en',online:true,streak:21,
+  bio:{en:"Night owl, mock tests every Sunday. Looking for a rival who won't let me slack.",uz:"Tungi qush, har yakshanba mock test. Dangasa bo‘lishimga yo‘l qo‘ymaydigan raqib qidiryapman."}},
+ {id:'s5',n:'Aziza',age:16,hue:300,goal:'general',level:1,target:1,skills:['vocab','speaking'],time:'day',hours:1,style:['checkin','quiz'],interests:['music','art','movies'],vibe:'cheer',lang:'uz',online:false,streak:3,
+  bio:{en:"Just starting out! Want a kind partner to practice simple conversations.",uz:"Endi boshlayapman! Oddiy suhbatlarni mashq qilish uchun mehribon hamroh kerak."}},
+ {id:'s6',n:'Bekzod',age:20,hue:170,goal:'multi',level:2,target:2,skills:['writing','grammar'],time:'morning',hours:2,style:['notes','checkin'],interests:['business','tech'],vibe:'coach',lang:'uz',online:true,streak:14,
+  bio:{en:"Studying before work. I share grammar notes and like clear weekly plans.",uz:"Ishdan oldin o‘qiyman. Grammatika konspektlarimni ulashaman, haftalik aniq reja yoqadi."}},
+ {id:'s7',n:'Nodira',age:22,hue:45,goal:'speaking',level:3,target:4,skills:['speaking'],time:'evening',hours:2,style:['calls'],interests:['travel','books','food'],vibe:'calm',lang:'mix',online:false,streak:7,
+  bio:{en:"I want to speak English with confidence while traveling. Calm voice calls, no pressure.",uz:"Sayohatda ishonch bilan gapirmoqchiman. Sokin ovozli suhbatlar, bosimsiz."}},
+ {id:'s8',n:'Otabek',age:19,hue:5,goal:'ielts',level:2,target:2,skills:['listening','writing'],time:'evening',hours:3,style:['duels','notes'],interests:['sports','fitness','music'],vibe:'rival',lang:'mix',online:true,streak:10,
+  bio:{en:"Gym then books. Let's compete on listening scores every week.",uz:"Avval zal, keyin kitob. Har hafta listening ballarida bellashamiz."}},
+ {id:'s9',n:'Shahnoza',age:18,hue:190,goal:'general',level:2,target:2,skills:['vocab','grammar','reading'],time:'day',hours:2,style:['quiz','quiet'],interests:['books','science','art'],vibe:'calm',lang:'en',online:false,streak:16,
+  bio:{en:"Bookworm building vocabulary through reading. Quiet, steady progress is my style.",uz:"Kitobxonman, lug‘atni o‘qish orqali boyitaman. Sokin va barqaror taraqqiyot — mening uslubim."}},
+ {id:'s10',n:'Javohir',age:23,hue:240,goal:'ielts',level:4,target:3,skills:['writing','speaking'],time:'morning',hours:4,style:['duels','calls'],interests:['business','tech','travel'],vibe:'coach',lang:'en',online:true,streak:30,
+  bio:{en:"Band 7.5 target. Happy to mentor someone a level below while sharpening my own writing.",uz:"Maqsad — Band 7.5. O‘zimning writingni charxlab, bir pog‘ona pastroq o‘quvchiga yordam beraman."}},
+ {id:'s11',n:'Malika',age:17,hue:100,goal:'multi',level:2,target:2,skills:['reading','vocab'],time:'day',hours:2,style:['checkin','notes'],interests:['food','movies','music'],vibe:'cheer',lang:'uz',online:true,streak:6,
+  bio:{en:"Studying for the national certificate after school. Daily check-ins keep me going!",uz:"Maktabdan keyin milliy sertifikatga tayyorlanaman. Kundalik hisobot meni ruhlantiradi!"}},
+ {id:'s12',n:'Umid',age:20,hue:80,goal:'speaking',level:2,target:4,skills:['speaking','listening'],time:'evening',hours:2,style:['calls','quiz'],interests:['gaming','movies','sports'],vibe:'rival',lang:'mix',online:false,streak:4,
+  bio:{en:"I learn English from games and films. Want a partner for fun speaking duels.",uz:"Ingliz tilini o‘yin va filmlardan o‘rganaman. Quvnoq speaking bahslari uchun hamroh kerak."}}
+];
+const byId = id=>STUDENTS.find(s=>s.id===id);
+
+/* ---------- API layer (swap for real backend) ---------- */
+const API = {
+  students: ()=>STUDENTS,
+  // later: sendRequest(id), respond(id,ok), sendMessage(pid,text), createChallenge(...), logProgress(...)
+};
+
+/* ---------- state ---------- */
+const KEY='gt_state_v1';
+const fresh = ()=>({lang:(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code==='uz')?'uz':'en',
+  me:{name:'',bio:'',a:{}},done:false,req:{},hidden:[],chats:{},ch:[],xp:0});
+let S;
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ui={stage:S.done?'main':'welcome',qi:0,tab:'discover',filter:'all',sheet:null,newCh:null,chat:null,confirm:false};
+const tgUser = tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
+if(!S.me.name && tgUser) S.me.name = tgUser.first_name||'';
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const hhmm=ts=>{const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2300)}
+const avatar=(n,hue,cls='',photo)=>`<div class="av ${cls}" style="--h:${hue};${photo?`background-image:url('${esc(photo)}')`:''}">${photo?'':esc((n||'?')[0].toUpperCase())}</div>`;
+const myHue=()=>{let h=0;for(const c of (S.me.name||'me'))h=(h*31+c.charCodeAt(0))%360;return h};
+const ICON={
+ discover:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ partners:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4.5 2 4.5 4.5"/>',
+ challenges:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+ me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>'};
+
+/* ---------- matching ---------- */
+const dice=(a=[],b=[])=>(!a.length||!b.length)?0:2*a.filter(x=>b.includes(x)).length/(a.length+b.length);
+const GREL={'ielts|multi':.55,'general|speaking':.55,'multi|general':.3,'ielts|speaking':.3,'ielts|general':.2,'multi|speaking':.2};
+const goalSim=(x,y)=>x===y?1:(GREL[x+'|'+y]??GREL[y+'|'+x]??.2);
+const VIBE={'cheer|coach':.75,'coach|rival':.75,'cheer|calm':.75,'cheer|rival':.6,'calm|coach':.6,'calm|rival':.45};
+const vibeSim=(x,y)=>x===y?1:(VIBE[x+'|'+y]??VIBE[y+'|'+x]??.4);
+const langSim=(x,y)=>x===y?1:(x==='mix'||y==='mix')?.8:.3;
+const TI={morning:0,day:1,evening:2,late:3};
+function score(a,c){
+  const d=c.level-(a.level||2), ad=Math.abs(d); let Lv;
+  if(a.pref==='same') Lv=[1,.6,.2,0][ad];
+  else if(a.pref==='higher') Lv=d===1?1:d===0?.7:d===2?.55:d>2?.25:ad===1?.3:.1;
+  else Lv=ad<=1?.85:ad===2?.55:.3;
+  const g = 20*goalSim(a.goal,c.goal)+10*[1,.65,.3,0][Math.min(3,Math.abs((a.target||2)-c.target))]+12*dice(a.skills,c.skills);
+  const lv = 15*Lv;
+  const sc = 10*[1,.6,.25,0][Math.abs((TI[a.time]??2)-TI[c.time])]+8*[1,.65,.3,0][Math.min(3,Math.abs((a.hours||2)-c.hours))];
+  const st = 10*dice(a.style,c.style)+4*vibeSim(a.vibe,c.vibe)+3*langSim(a.lang,c.lang);
+  const it = 8*dice(a.interests,c.interests);
+  return {total:Math.round(g+lv+sc+st+it),g:Math.round(g/42*100),l:Math.round(lv/15*100),s:Math.round(sc/18*100),y:Math.round(st/17*100),i:Math.round(it/8*100)};
+}
+const inter=(a=[],b=[])=>a.filter(x=>b.includes(x));
+function ranked(){return STUDENTS.filter(s=>!S.hidden.includes(s.id)&&S.req[s.id]!=='partner'&&S.req[s.id]!=='declined').map(s=>({s,m:score(S.me.a,s)})).sort((x,y)=>y.m.total-x.m.total)}
+
+/* ---------- growth stages ---------- */
+const STG=[0,100,300,700,1500];
+function stage(){let i=0;STG.forEach((v,k)=>{if(S.xp>=v)i=k});return i}
+const addXp=n=>{S.xp+=n;save()};
+
+/* ---------- challenge types ---------- */
+const CH={
+ words:{i:'📖',presets:[30,60,100],steps:[5,10]},
+ listen:{i:'🎧',presets:[5,10,15],steps:[1,2]},
+ speak:{i:'🗣️',presets:[60,120,300],steps:[10,30]},
+ write:{i:'✍️',presets:[2,4,7],steps:[1]},
+ streak:{i:'🔥',presets:[3,7,14],steps:[1]}
+};
+const chName=k=>t('w_'+k), chUnit=k=>t('u_'+k);
+const pace=pid=>0.6+0.12*(parseInt(pid.slice(1))%5);
+function daysLeft(c){return Math.max(0,Math.ceil((c.created+c.days*864e5-Date.now())/864e5))}
+function expireChallenges(){let ch=false;S.ch.forEach(c=>{if(c.status==='active'&&Date.now()>c.created+c.days*864e5){c.status='done';c.result='expired';ch=true}});if(ch)save()}
+
+/* ---------- renderers ---------- */
+const langSwitch=()=>`<div class="lang"><button data-act="lang" data-v="en" class="${S.lang==='en'?'on':''}">EN</button><button data-act="lang" data-v="uz" class="${S.lang==='uz'?'on':''}">UZ</button></div>`;
+const logo=()=>`<div class="logo"><i>GT</i><span>Grow Together</span></div>`;
+
+function viewWelcome(){return `
+ <div class="top">${logo()}${langSwitch()}</div>
+ <div class="hero fade"><div class="blob">🌱</div><h1>${t('wh')}</h1><p>${t('wp')}</p></div>
+ <div class="steps fade" style="animation-delay:.08s">
+  <div class="step"><b>1</b><span>${t('s1')}</span></div>
+  <div class="step"><b>2</b><span>${t('s2')}</span></div>
+  <div class="step"><b>3</b><span>${t('s3')}</span></div>
+ </div>
+ <button class="btn pri block" data-act="start" style="padding:16px;font-size:16px">${t('start')} →</button>`}
+
+function viewSurvey(){
+  const q=Q[ui.qi], a=S.me.a, cur=a[q.id], n=Q.length;
+  const sel=v=>q.multi?(cur||[]).includes(v):cur===v;
+  const opts=q.opts.map(o=>`<button class="opt ${sel(o.v)?'on':''}" data-act="${q.multi?'tog':'pick'}" data-v="${o.v}">
+     <span class="ic">${o.i}</span><span>${L(o)}</span>${o.d?`<small>${o.d}</small>`:''}</button>`).join('');
+  const ok=q.multi?(cur||[]).length>0:cur!==undefined;
+  return `
+ <div class="top"><button class="btn sm ghost" data-act="prev">← ${t('back')}</button>${langSwitch()}</div>
+ <div class="prog"><i style="width:${(ui.qi+1)/n*100}%"></i></div>
+ <div class="q fade" key="${q.id}">
+  <p class="mute small" style="margin-top:14px;font-weight:700">${t('qof',{n:ui.qi+1,m:n})}</p>
+  <h2>${L(q)}</h2>
+  ${q.multi?`<p class="mute small">${t('upto',{n:q.multi})}</p>`:''}
+  <div class="opts ${q.grid?'grid':''}">${opts}</div>
+ </div>
+ ${q.multi?`<div class="foot"><button class="btn pri block" data-act="next" ${ok?'':'disabled'}>${t('next')} →</button></div>`:''}`}
+
+function viewProfileStep(){return `
+ <div class="top"><button class="btn sm ghost" data-act="prev">← ${t('back')}</button>${langSwitch()}</div>
+ <div class="prog"><i style="width:100%"></i></div>
+ <div class="q fade"><h2>${t('almost')}</h2><p class="mute">${t('almostp')}</p>
+  <div class="field"><label>${t('name')}</label><input class="inp" id="f-name" maxlength="24" value="${esc(S.me.name)}"></div>
+  <div class="field"><label>${t('bio')}</label><textarea class="inp" id="f-bio" rows="2" maxlength="90" placeholder="${esc(t('biop'))}">${esc(S.me.bio)}</textarea></div>
+ </div>
+ <div class="foot"><button class="btn pri block" id="f-go" data-act="finish">${t('find')} ✨</button></div>`}
+
+function viewAnalyzing(){return `<div class="hero" style="margin-top:34vh"><div class="spin"></div><p style="font-weight:700;color:var(--ink)">${t('analyzing',{n:STUDENTS.length})}</p></div>`}
+
+function studentCard(r,i){
+  const {s,m}=r, a=S.me.a, sharedI=inter(a.interests,s.interests);
+  const tags=[...sharedI.map(v=>`<span class="tag hit">${ico('interests',v)} ${lab('interests',v)}</span>`),
+              ...s.interests.filter(v=>!sharedI.includes(v)).slice(0,Math.max(0,4-sharedI.length)).map(v=>`<span class="tag">${ico('interests',v)} ${lab('interests',v)}</span>`)].join('');
+  const sent=S.req[s.id]==='sent';
+  return `<article class="card stu fade" style="animation-delay:${Math.min(i,8)*40}ms;${i===0?'margin-top:10px':''}" data-act="open" data-id="${s.id}" role="button" tabindex="0">
+   ${i===0&&m.total>=60?`<span class="badge">${t('best')}</span>`:''}
+   <div class="row">${avatar(s.n,s.hue)}
+    <div class="grow"><h3>${s.n}, ${s.age}<span class="dot ${s.online?'on':''}"></span></h3>
+     <p class="mute small">${ico('goal',s.goal)} ${lab('goal',s.goal).split(' (')[0]} · ${OPT.level[s.level].d} · ${ico('time',s.time)} ${lab('time',s.time)}</p></div>
+    <div class="ring" style="--p:${m.total}"><b>${m.total}%</b></div></div>
+   <p class="bio">${esc(L(s.bio))}</p>
+   <div class="tags">${tags}</div>
+   <div class="acts"><button class="btn sm" data-act="pass" data-id="${s.id}">${t('pass')}</button>
+    <button class="btn sm pri" data-act="ask" data-id="${s.id}" ${sent?'disabled':''}>${sent?t('sent'):t('ask')}</button></div>
+  </article>`}
+
+function viewDiscover(){
+  const a=S.me.a; let list=ranked();
+  const F=ui.filter;
+  if(F==='goal')list=list.filter(r=>r.s.goal===a.goal);
+  if(F==='level')list=list.filter(r=>Math.abs(r.s.level-a.level)<=1);
+  if(F==='time')list=list.filter(r=>r.s.time===a.time);
+  if(F==='online')list=list.filter(r=>r.s.online);
+  const fl=['all','goal','level','time','online'].map(f=>`<button class="chip ${F===f?'on':''}" data-act="filter" data-v="${f}">${t('f_'+f)}</button>`).join('');
+  return `<div class="top">${logo()}${langSwitch()}</div>
+   <div class="pagehead"><h1>${t('matches')}</h1><p class="mute">${t('ranked',{n:list.length})}</p></div>
+   <div class="filters">${fl}</div>
+   ${list.length?list.map(studentCard).join('<div style="height:14px"></div>'):`<div class="empty"><big>🔍</big>${t('nomatch')}</div>`}`}
+
+function viewPartners(){
+  const inc=Object.keys(S.req).filter(id=>S.req[id]==='incoming'), sent=Object.keys(S.req).filter(id=>S.req[id]==='sent'), par=Object.keys(S.req).filter(id=>S.req[id]==='partner');
+  const reqCard=(id,kind)=>{const s=byId(id),m=score(S.me.a,s);return `<div class="item" data-act="open" data-id="${id}">${avatar(s.n,s.hue)}<div class="grow"><h3>${s.n}, ${s.age}</h3>
+    <p class="mute small">${kind==='in'?t('wants'):t('waiting')} · ${m.total}% ${t('match')}</p></div>
+    ${kind==='in'?`<button class="btn sm pri" data-act="accept" data-id="${id}">${t('accept')}</button><button class="icon" data-act="decline" data-id="${id}">✕</button>`:'<span class="tag">…</span>'}</div>`};
+  const parCard=id=>{const s=byId(id),msgs=S.chats[id]||[],last=msgs.filter(x=>x.from!=='sys').slice(-1)[0];
+    const ac=S.ch.filter(c=>c.pid===id&&c.status==='active').length;
+    return `<div class="item" data-act="chat" data-id="${id}">${avatar(s.n,s.hue)}<div class="grow"><h3>${s.n}<span class="dot ${s.online?'on':''}"></span></h3>
+    <div class="last">${last?esc(last.text):'—'}</div></div>${ac?`<span class="tag hot">⚔️ ${ac}</span>`:''}</div>`};
+  return `<div class="top">${logo()}${langSwitch()}</div>
+   <div class="pagehead"><h1>${t('partners')}</h1></div>
+   ${inc.length?`<div class="sec">${t('requests')}</div>${inc.map(id=>reqCard(id,'in')).join('')}`:''}
+   <div class="sec">${t('mypartners')}</div>
+   ${par.length?par.map(parCard).join(''):`<div class="empty"><big>🤝</big>${esc(t('nopartners')).replace(/\n/g,'<br>')}</div>`}
+   ${sent.length?`<div class="sec">${t('waiting')}</div>${sent.map(id=>reqCard(id,'out')).join('')}`:''}`}
+
+function chCard(c){
+  const s=byId(c.pid), k=CH[c.type], active=c.status==='active';
+  const pm=clamp(c.mine/c.target*100,0,100), pt=clamp(c.theirs/c.target*100,0,100);
+  let note='';
+  if(c.status==='done'){
+    if(c.result==='won')note=`<div class="done-note">${t('won',{x:c.xp})}</div>`;
+    else if(c.result==='lost')note=`<div class="done-note lost">${t('lost',{x:c.xp})}</div>`;
+    else if(c.result==='team')note=`<div class="done-note">${t('teamdone',{x:c.xp})}</div>`;
+    else note=`<div class="done-note lost">${t('expired')}</div>`;
+  }
+  return `<div class="card ch fade">
+   <div class="row"><span style="font-size:28px">${k.i}</span><div class="grow"><h3>${c.target} ${chUnit(c.type)} · ${chName(c.type)}</h3>
+    <p class="mute small">${avatarInline(s)} ${s.n} · ${c.mode==='race'?t('mr'):t('mt')} · ${active?t('left',{n:daysLeft(c)}):t('ends')}</p></div></div>
+   <div class="prow"><span>${t('you')}</span><div class="bar you"><i style="width:${pm}%"></i></div><span>${c.mine}/${c.target}</span></div>
+   <div class="prow"><span>${s.n}</span><div class="bar"><i style="width:${pt}%"></i></div><span>${c.theirs}/${c.target}</span></div>
+   ${active?`<div class="quick">${k.steps.map(n=>`<button class="btn sm acc" data-act="log" data-id="${c.id}" data-n="${n}">+${n}</button>`).join('')}<span class="mute small" style="align-self:center">${t('log')}</span></div>`:note}
+  </div>`}
+const avatarInline=s=>`<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:hsl(${s.hue} 70% 50%)"></span>`;
+
+function viewChallenges(){
+  expireChallenges();
+  const act=S.ch.filter(c=>c.status==='active').sort((a,b)=>b.created-a.created), fin=S.ch.filter(c=>c.status==='done').sort((a,b)=>b.created-a.created);
+  const hasP=Object.values(S.req).includes('partner');
+  return `<div class="top">${logo()}${langSwitch()}</div>
+   <div class="pagehead row"><h1 class="grow">${t('challenges')}</h1><button class="btn sm pri" data-act="newch" ${hasP?'':'disabled'}>＋ ${t('chnew')}</button></div>
+   ${!hasP?`<p class="mute" style="margin-bottom:14px">${t('needp')}</p>`:''}
+   ${act.length?`<div class="sec">${t('chactive')}</div><div class="col">${act.map(chCard).join('')}</div>`:''}
+   ${fin.length?`<div class="sec">${t('chdone')}</div><div class="col">${fin.map(chCard).join('')}</div>`:''}
+   ${!act.length&&!fin.length?`<div class="empty"><big>🏁</big>${esc(t('chnone')).replace(/\n/g,'<br>')}</div>`:''}`}
+
+function viewMe(){
+  const a=S.me.a, si=stage(), nxt=STG[si+1], pct=nxt?clamp((S.xp-STG[si])/(nxt-STG[si])*100,0,100):100;
+  const emo=['🌱','🌿','🪴','🌳','🌲'][si];
+  const chips=[
+    `${ico('goal',a.goal)} ${lab('goal',a.goal)}`,`${ico('level',a.level)} ${OPT.level[a.level]?.d||''}`,`${ico('target',a.target)} ${lab('target',a.target)}`,
+    `${ico('time',a.time)} ${lab('time',a.time)}`,`${ico('hours',a.hours)} ${lab('hours',a.hours)}`,`${ico('vibe',a.vibe)} ${lab('vibe',a.vibe)}`,`${ico('lang',a.lang)} ${lab('lang',a.lang)}`,
+    ...(a.skills||[]).map(v=>`${ico('skills',v)} ${lab('skills',v)}`),...(a.style||[]).map(v=>`${ico('style',v)} ${lab('style',v)}`),...(a.interests||[]).map(v=>`${ico('interests',v)} ${lab('interests',v)}`)
+  ].map(x=>`<span class="tag">${x}</span>`).join('');
+  return `<div class="top">${logo()}${langSwitch()}</div>
+   <div class="card fade"><div class="row">${avatar(S.me.name,myHue(),'lg',tgUser&&tgUser.photo_url)}<div class="grow"><h2 style="font-size:22px;font-weight:850">${esc(S.me.name)}</h2><p class="mute">${esc(S.me.bio)||''}</p></div></div>
+    <div class="stage" style="margin-top:16px"><span class="big">${emo}</span><div class="grow"><b>${t('stage'+si)} · ${t('xp',{n:S.xp})}</b>
+     <div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div>
+     <p class="mute small">${nxt?t('tonext',{n:nxt-S.xp,s:t('stage'+(si+1))}):t('maxed')}</p></div></div></div>
+   <div class="sec">${t('myanswers')}</div><div class="tags">${chips}</div>
+   <div class="col" style="margin-top:22px">
+    <button class="btn block" data-act="retake">↻ ${t('retake')}</button>
+    <button class="btn block" data-act="showhidden">👁 ${t('showhidden')}</button>
+    <button class="btn block ghost" data-act="reset" style="color:var(--danger)">${ui.confirm?t('reset2'):t('reset')}</button>
+   </div>
+   <p class="mute small" style="margin-top:18px;text-align:center">${t('demo')}</p>`}
+
+function navHtml(){
+  const inc=Object.values(S.req).filter(v=>v==='incoming').length;
+  return `<nav><div class="in">${['discover','partners','challenges','me'].map(k=>`<button class="${ui.tab===k?'on':''}" data-act="tab" data-v="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${t(k)}${k==='partners'&&inc?`<span class="n">${inc}</span>`:''}</button>`).join('')}</div></nav>`}
+
+function render(){
+  const app=$('#app');
+  const flow=ui.stage!=='main';
+  app.className=flow?'flow':'';
+  let h='';
+  if(ui.stage==='welcome')h=viewWelcome();
+  else if(ui.stage==='survey')h=viewSurvey();
+  else if(ui.stage==='profile')h=viewProfileStep();
+  else if(ui.stage==='analyzing')h=viewAnalyzing();
+  else h=({discover:viewDiscover,partners:viewPartners,challenges:viewChallenges,me:viewMe})[ui.tab]()+navHtml();
+  const y=window.scrollY; app.innerHTML=h;
+  if(ui.stage==='main'&&app.dataset.tab===ui.tab)window.scrollTo(0,y); else window.scrollTo(0,0);
+  app.dataset.tab=ui.tab;
+  renderLayer(); syncBack();
+}
+
+/* ---------- sheets ---------- */
+function sheetStudent(s){
+  const a=S.me.a, m=score(a,s), st=S.req[s.id];
+  const common=[];
+  if(a.goal===s.goal)common.push(`<span class="tag hit">${ico('goal',s.goal)} ${lab('goal',s.goal)}</span>`);
+  if(a.time===s.time)common.push(`<span class="tag hit">${ico('time',s.time)} ${lab('time',s.time)}</span>`);
+  inter(a.skills,s.skills).forEach(v=>common.push(`<span class="tag hit">${ico('skills',v)} ${lab('skills',v)}</span>`));
+  inter(a.style,s.style).forEach(v=>common.push(`<span class="tag hit">${ico('style',v)} ${lab('style',v)}</span>`));
+  inter(a.interests,s.interests).forEach(v=>common.push(`<span class="tag hit">${ico('interests',v)} ${lab('interests',v)}</span>`));
+  if(a.vibe===s.vibe)common.push(`<span class="tag hit">${ico('vibe',s.vibe)} ${lab('vibe',s.vibe)}</span>`);
+  const bars=[['g_goals',m.g],['g_level',m.l],['g_schedule',m.s],['g_style',m.y],['g_interests',m.i]].map(([k,v])=>`<div class="brk"><span>${t(k)}</span><div class="bar"><i style="width:${v}%"></i></div><span>${v}%</span></div>`).join('');
+  const isP=st==='partner';
+  let cta='';
+  if(isP)cta=`<button class="btn pri block" data-act="chat" data-id="${s.id}">💬 ${t('msg').replace('…','')}</button>`;
+  else if(st==='incoming')cta=`<div class="acts"><button class="btn" data-act="decline" data-id="${s.id}">${t('decline')}</button><button class="btn pri" data-act="accept" data-id="${s.id}">${t('accept')}</button></div>`;
+  else cta=`<div class="acts"><button class="btn" data-act="pass" data-id="${s.id}">${t('pass')}</button><button class="btn pri" data-act="ask" data-id="${s.id}" ${st==='sent'?'disabled':''}>${st==='sent'?t('sent'):t('ask')}</button></div>`;
+  return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><div class="grab"></div>
+   <div class="row">${avatar(s.n,s.hue,'lg')}<div class="grow"><h2 style="font-size:22px;font-weight:850">${s.n}, ${s.age}<span class="dot ${s.online?'on':''}"></span></h2>
+    <p class="mute small">${ico('goal',s.goal)} ${lab('goal',s.goal)}</p><p class="mute small">🔥 ${t('streak',{n:s.streak})}</p></div>
+    <div class="ring lg" style="--p:${m.total}"><b>${m.total}%</b></div></div>
+   <p style="margin:16px 0 4px">${esc(L(s.bio))}</p>
+   <div class="sec">${t('common')}</div>
+   ${common.length?`<div class="tags">${common.join('')}</div>`:`<p class="mute">${t('nocommon')}</p>`}
+   <div class="sec">${t('match')}</div>${bars}
+   <div class="sec">${t('aboutthem')}</div>
+   <div class="tags">${[`${ico('level',s.level)} ${OPT.level[s.level].d}`,`${ico('target',s.target)} ${lab('target',s.target)}`,`${ico('hours',s.hours)} ${lab('hours',s.hours)}`,`${ico('vibe',s.vibe)} ${lab('vibe',s.vibe)}`,`${ico('lang',s.lang)} ${lab('lang',s.lang)}`,...s.skills.map(v=>`${ico('skills',v)} ${lab('skills',v)}`),...s.style.map(v=>`${ico('style',v)} ${lab('style',v)}`),...s.interests.map(v=>`${ico('interests',v)} ${lab('interests',v)}`)].map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+   <div style="margin-top:22px">${cta}</div></div></div>`}
+
+function sheetChallenge(){
+  const n=ui.newCh, ps=Object.keys(S.req).filter(id=>S.req[id]==='partner');
+  const k=CH[n.type];
+  return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><div class="grab"></div>
+   <h2 style="font-size:22px;font-weight:850">⚔️ ${t('chnew')}</h2>
+   <div class="field"><label>${t('cwith')}</label><select class="inp" id="ch-p" data-act="chPartner">${ps.map(id=>`<option value="${id}" ${id===n.pid?'selected':''}>${byId(id).n}</option>`).join('')}</select></div>
+   <div class="field"><label>${t('ctype')}</label><div class="seg">${Object.keys(CH).map(x=>`<button class="chip ${n.type===x?'on':''}" data-act="chType" data-v="${x}">${CH[x].i} ${chName(x)}</button>`).join('')}</div></div>
+   <div class="field"><label>${t('ctarget')} (${chUnit(n.type)})</label><div class="seg">${k.presets.map(x=>`<button class="chip ${n.target===x?'on':''}" data-act="chTarget" data-v="${x}">${x}</button>`).join('')}</div></div>
+   <div class="field"><label>${t('cdays')}</label><div class="seg">${[3,7,14,30].map(x=>`<button class="chip ${n.days===x?'on':''}" data-act="chDays" data-v="${x}">${x}</button>`).join('')}</div></div>
+   <div class="field"><label>${t('cmode')}</label>
+    <button class="mode ${n.mode==='race'?'on':''}" data-act="chMode" data-v="race">🏁 ${t('race')}</button>
+    <button class="mode ${n.mode==='team'?'on':''}" data-act="chMode" data-v="team" style="margin-top:8px">🤝 ${t('team')}</button></div>
+   <button class="btn pri block" style="margin-top:20px" data-act="chCreate">${t('send')} →</button></div></div>`}
+
+function renderLayer(){
+  const l=$('#layer'); let h='';
+  if(ui.newCh)h=sheetChallenge(); else if(ui.sheet)h=sheetStudent(byId(ui.sheet));
+  l.innerHTML=h; document.body.classList.toggle('lock',!!h||!!ui.chat);
+}
+
+/* ---------- back button ---------- */
+function closeTop(){
+  if(ui.newCh){ui.newCh=null;renderLayer();syncBack();return true}
+  if(ui.sheet){ui.sheet=null;renderLayer();syncBack();return true}
+  if(ui.chat){closeChat();return true}
+  if(ui.stage==='survey'||ui.stage==='profile'){prev();return true}
+  return false}
+function syncBack(){
+  if(!tg||!tg.BackButton)return;
+  const show=ui.newCh||ui.sheet||ui.chat||ui.stage==='survey'||ui.stage==='profile';
+  try{show?tg.BackButton.show():tg.BackButton.hide()}catch(e){}
+}
+try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>closeTop())}catch(e){}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTop()});
+
+/* ---------- survey flow ---------- */
+function prev(){
+  if(ui.stage==='profile'){ui.stage='survey';ui.qi=Q.length-1}
+  else if(ui.stage==='survey'){if(ui.qi>0)ui.qi--;else ui.stage=S.done?'main':'welcome'}
+  render()}
+function nextQ(){
+  if(ui.qi<Q.length-1)ui.qi++; else ui.stage='profile';
+  render()}
+function finishSurvey(){
+  S.me.name=($('#f-name').value||'').trim()||S.me.name||'Student';
+  S.me.bio=($('#f-bio').value||'').trim();
+  ui.stage='analyzing'; render();
+  setTimeout(()=>{
+    const first=!S.done; S.done=true;
+    if(first){addXp(20);
+      const r=ranked().filter(x=>!S.req[x.s.id]);
+      [1,3].forEach(i=>{if(r[i])S.req[r[i].s.id]='incoming'});
+    }
+    save(); ui.stage='main'; ui.tab='discover'; hapOk(); render();
+  },1700);
+}
+
+/* ---------- requests ---------- */
+function resolveSent(id){
+  setTimeout(()=>{
+    if(S.req[id]!=='sent')return;
+    makePartner(id);
+    toast(t('accepted',{n:byId(id).n})); hapOk();
+    if(!ui.chat)render();
+  },2500+Math.random()*2000);
+}
+function makePartner(id){
+  const s=byId(id); S.req[id]='partner'; addXp(30);
+  S.chats[id]=S.chats[id]||[];
+  if(!S.chats[id].length)S.chats[id].push({from:'them',text:t('hello',{me:S.me.name,goal:lab('goal',s.goal).split(' (')[0]}),ts:Date.now()});
+  save();
+}
+
+/* ---------- chat ---------- */
+let typingTimer;
+function openChat(pid){
+  ui.sheet=null; ui.chat=pid; renderLayer();
+  const s=byId(pid); $('#chat').hidden=false; document.body.classList.add('lock');
+  buildChat(); syncBack(); setTimeout(()=>$('#msgs').scrollTop=1e9,30);
+}
+function buildChat(){
+  const s=byId(ui.chat); if(!s)return;
+  $('#chead').innerHTML=`${avatar(s.n,s.hue,'sm')}<div class="grow"><b>${s.n}</b><div class="mute small" id="cstat">${s.online?t('online'):t('offline')}</div></div>`;
+  $('#cin').placeholder=t('msg');
+  renderMsgs();
+  const msgs=S.chats[ui.chat]||[];
+  $('#chips').innerHTML=msgs.filter(m=>m.from==='me').length?'':['ice1','ice2','ice3'].map(k=>`<button class="chip" data-act="ice" data-k="${k}">${t(k)}</button>`).join('');
+}
+function renderMsgs(extra){
+  const m=S.chats[ui.chat]||[];
+  $('#msgs').innerHTML=m.map(x=>x.from==='sys'?`<div class="msg sys">${esc(x.text)}</div>`:`<div class="msg ${x.from}">${esc(x.text)}<time>${hhmm(x.ts)}</time></div>`).join('')+(extra?`<div class="typing">${extra}</div>`:'');
+  $('#msgs').scrollTop=1e9;
+}
+function closeChat(){ui.chat=null;$('#chat').hidden=true;document.body.classList.remove('lock');render()}
+function pushMsg(pid,from,text){(S.chats[pid]=S.chats[pid]||[]).push({from,text,ts:Date.now()});save()}
+function sendMsg(text){
+  text=text.trim(); if(!text||!ui.chat)return;
+  const pid=ui.chat; pushMsg(pid,'me',text); $('#chips').innerHTML=''; renderMsgs(); hap();
+  const s=byId(pid);
+  clearTimeout(typingTimer);
+  typingTimer=setTimeout(()=>{renderMsgs(s.n+' '+t('typing'));
+    typingTimer=setTimeout(()=>{pushMsg(pid,'them',botReply(s,text)); if(ui.chat===pid)renderMsgs(); },1100+Math.random()*900)},500);
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function botReply(s,text){
+  const x=text.toLowerCase();
+  if(/challenge|musobaqa|poyga|bahs/.test(x))return pick(t('rs_chal'));
+  if(/when|time|qachon|vaqt/.test(x))return pick(t('rs_time')).replace('{slot}',lab('time',s.time).toLowerCase());
+  if(/exam|ielts|imtihon|test/.test(x))return pick(t('rs_exam'));
+  if(/\bhi\b|hello|hey|salom|assalom/.test(x))return pick(t('rs_greet'));
+  return pick(t('rs_misc'));
+}
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const i=$('#cin');sendMsg(i.value);i.value=''});
+
+/* ---------- challenges ---------- */
+function startNewCh(pid){
+  const ps=Object.keys(S.req).filter(id=>S.req[id]==='partner'); if(!ps.length)return;
+  ui.newCh={pid:pid||ps[0],type:'words',target:CH.words.presets[1],days:7,mode:'race'};
+  renderLayer();syncBack();
+}
+function createCh(){
+  const n=ui.newCh, s=byId(n.pid);
+  const c={id:'c'+Date.now(),pid:n.pid,type:n.type,target:n.target,days:n.days,mode:n.mode,mine:0,theirs:0,created:Date.now(),status:'active',xp:0};
+  S.ch.push(c);
+  pushMsg(n.pid,'sys',t('sys',{t:n.target,u:chUnit(n.type),d:n.days,m:n.mode==='race'?t('mr'):t('mt')}));
+  save(); ui.newCh=null;
+  const wasChat=ui.chat;
+  toast(t('chst',{n:s.n})); hapOk();
+  if(wasChat){ui.chat=null;$('#chat').hidden=true}
+  ui.tab='challenges'; render();
+  setTimeout(()=>{pushMsg(n.pid,'them',pick(t('rs_chal')))},1500);
+}
+function logProgress(id,n){
+  const c=S.ch.find(x=>x.id===id); if(!c||c.status!=='active')return;
+  c.mine+=n;
+  const add=c.type==='streak'?(Math.random()<.8?1:0):Math.max(0,Math.round(n*pace(c.pid)*(.7+Math.random()*.6)));
+  c.theirs+=add;
+  const me=c.mine>=c.target, they=c.theirs>=c.target;
+  if(c.mode==='race'){
+    if(me){c.status='done';c.result='won';c.xp=150}
+    else if(they){c.status='done';c.result='lost';c.xp=50}
+  }else if(me&&they){c.status='done';c.result='team';c.xp=120}
+  if(c.status==='done'){addXp(c.xp);hapOk();toast(c.result==='lost'?t('lost',{x:c.xp}):c.result==='won'?t('won',{x:c.xp}):t('teamdone',{x:c.xp}))}
+  else hap();
+  save(); render();
+}
+
+/* ---------- actions ---------- */
+const A={
+ lang(d){S.lang=d.v;save();document.documentElement.lang=S.lang;render();if(ui.chat)buildChat()},
+ start(){ui.stage='survey';ui.qi=0;render()},
+ prev(){prev()},
+ next(){nextQ()},
+ pick(d){const q=Q[ui.qi];const o=OPT[q.id][d.v];S.me.a[q.id]=o?o.v:d.v;save();hap();render();setTimeout(nextQ,170)},
+ tog(d){const q=Q[ui.qi];const arr=S.me.a[q.id]||[];const o=OPT[q.id][d.v];const v=o.v;
+   const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else if(arr.length<q.multi)arr.push(v);else{toast(t('upto',{n:q.multi}));return}
+   S.me.a[q.id]=arr;save();hap();render()},
+ finish(){finishSurvey()},
+ tab(d){ui.tab=d.v;render()},
+ filter(d){ui.filter=d.v;render()},
+ open(d){ui.sheet=d.id;renderLayer();syncBack()},
+ closeLayer(d,el,e){if(e.target===el){ui.sheet=null;ui.newCh=null;renderLayer();syncBack()}},
+ ask(d){S.req[d.id]='sent';ui.sheet=null;save();hap();toast(t('sentt',{n:byId(d.id).n}));resolveSent(d.id);render()},
+ pass(d){if(!S.hidden.includes(d.id))S.hidden.push(d.id);ui.sheet=null;save();render()},
+ accept(d){makePartner(d.id);hapOk();toast(t('accepted',{n:byId(d.id).n}).replace(/ accepted your request!| taklifingizni qabul qildi!/,'')+' 🤝');ui.sheet=null;render()},
+ decline(d){S.req[d.id]='declined';save();ui.sheet=null;render()},
+ chat(d){openChat(d.id)},
+ closeChat(){closeChat()},
+ ice(d){sendMsg(t(d.k))},
+ newch(d){startNewCh(ui.chat||d.id)},
+ chPartner(){},
+ chType(d){ui.newCh.type=d.v;ui.newCh.target=CH[d.v].presets[1];renderLayer()},
+ chTarget(d){ui.newCh.target=+d.v;renderLayer()},
+ chDays(d){ui.newCh.days=+d.v;renderLayer()},
+ chMode(d){ui.newCh.mode=d.v;renderLayer()},
+ chCreate(){createCh()},
+ log(d){logProgress(d.id,+d.n)},
+ retake(){ui.stage='survey';ui.qi=0;render()},
+ showhidden(){S.hidden=[];Object.keys(S.req).forEach(k=>{if(S.req[k]==='declined')delete S.req[k]});save();toast('✓');},
+ reset(){if(!ui.confirm){ui.confirm=true;render();setTimeout(()=>{ui.confirm=false;if(ui.stage==='main'&&ui.tab==='me')render()},3500);return}
+   try{localStorage.removeItem(KEY)}catch(e){};location.reload()}
+};
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]'))return;
+  const el=e.target.closest('[data-act]'); if(!el)return;
+  if(el.tagName==='SELECT')return;
+  const fn=A[el.dataset.act]; if(fn)fn(el.dataset,el,e);
+});
+document.addEventListener('change',e=>{if(e.target.id==='ch-p'&&ui.newCh)ui.newCh.pid=e.target.value});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.stu')){e.preventDefault();A.open(e.target.dataset)}});
+
+/* ---------- boot ---------- */
+try{
+  if(tg){tg.ready();tg.expand();try{tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
+  const dark=(tg&&tg.colorScheme)?tg.colorScheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  if(tg){const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();try{tg.setHeaderColor(bg);tg.setBackgroundColor(bg)}catch(e){}}
+}catch(e){}
+document.documentElement.lang=S.lang;
+// resume any pending demo requests after a reload
+Object.keys(S.req).forEach(id=>{if(S.req[id]==='sent')resolveSent(id)});
+if(S.done&&!S.me.a.goal){S.done=false;ui.stage='welcome'}
+render();
+</script>
+</body>
+</html>
