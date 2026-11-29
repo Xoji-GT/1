@@ -228,7 +228,7 @@ const hapOk = ()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}cat
                   NEVER put the secret / service_role key here.
    SHARE_LINK   : your mini app link, e.g. https://t.me/your_bot/gt (used by "Invite classmates")
    While SUPABASE_URL is empty, or when opened outside Telegram, the app runs in DEMO mode. */
-const CFG = { SUPABASE_URL:'', SUPABASE_KEY:'', SHARE_LINK:'' };
+const CFG = { SUPABASE_URL:'https://qdvuzebsvphffmuyjtsu.supabase.co', SUPABASE_KEY:'sb_publishable_fP06O5cpZ47Mwh4N9-mVwg_hmMEQ2au', SHARE_LINK:'' };
 const LIVE = !!(CFG.SUPABASE_URL && CFG.SUPABASE_KEY && tg && tg.initData);
 const isDesktop = ()=>!!tg && ['tdesktop','macos','weba','webk','web'].includes(tg.platform);
 function goFull(){try{if(tg&&tg.requestFullscreen&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0'))tg.requestFullscreen()}catch(e){}}
