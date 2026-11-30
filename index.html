@@ -30,6 +30,7 @@ h1,h2,h3,p{margin:0}
 .row{display:flex;align-items:center;gap:12px}.col{display:flex;flex-direction:column;gap:12px}
 .fade{animation:up .35s ease both}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app.still .fade,.nf .fade{animation:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* buttons */
@@ -174,6 +175,27 @@ select.inp{appearance:none}
 .fsb{width:36px;height:36px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:16px;display:grid;place-items:center}
 .tools{display:flex;align-items:center;gap:8px}
 
+/* groups, menu rows, guide, xp, invite */
+.gh{font-size:12.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--mute);margin:20px 0 -4px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);font-weight:700;margin-bottom:10px}
+.mi{font-size:20px;width:28px;text-align:center}
+.sw{flex:none;width:42px;height:24px;border-radius:999px;background:var(--line);position:relative;transition:.2s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--pri)}.sw.on::after{left:21px}
+.gs{display:flex;gap:14px;align-items:flex-start;margin:16px 0}
+.gs i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri);font-weight:900;font-style:normal}
+.gs h3{font-size:16px;font-weight:800;margin-bottom:2px}
+.why{background:var(--pri-soft);border-radius:16px;padding:14px;margin:6px 0 18px}
+.xrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.xrow span:first-child{font-size:20px;width:28px;text-align:center}.xrow b{margin-left:auto;color:var(--pri);white-space:nowrap}
+.stgs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;text-align:center;font-size:24px}
+.stg{padding:8px 2px;border-radius:14px;background:var(--card);border:2px solid transparent}
+.stg.on{border-color:var(--pri);background:var(--pri-soft)}
+.stg b{display:block;font-size:11px}.stg span{display:block;font-size:10.5px;color:var(--mute);font-weight:700}
+.linkbox{padding:12px 14px;border-radius:14px;background:var(--card);border:2px dashed var(--line);word-break:break-all;font-weight:650;font-size:13.5px;user-select:all;margin:14px 0 10px}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+textarea.inp{resize:none}
+
 /* ---- laptop / big screens: sidebar + two columns ---- */
 @media (min-width:860px){
   #app{max-width:none;margin:0;padding:0 36px 48px 296px}
@@ -226,9 +248,10 @@ const hapOk = ()=>{try{tg&&tg.HapticFeedback.notificationOccurred('success')}cat
    SUPABASE_URL : Project Settings → API → Project URL         (safe to be public)
    SUPABASE_KEY : the PUBLISHABLE key (sb_publishable_…) or legacy "anon" key.
                   NEVER put the secret / service_role key here.
-   SHARE_LINK   : your mini app link, e.g. https://t.me/your_bot/gt (used by "Invite classmates")
+   SHARE_LINK   : (optional) fallback link used by "Invite friends" if the bot is not set up yet
+   SUPPORT      : (optional) your Telegram username WITHOUT @, e.g. xoji  → shows a "Write to us" button
    While SUPABASE_URL is empty, or when opened outside Telegram, the app runs in DEMO mode. */
-const CFG = { SUPABASE_URL:'https://qdvuzebsvphffmuyjtsu.supabase.co', SUPABASE_KEY:'sb_publishable_fP06O5cpZ47Mwh4N9-mVwg_hmMEQ2au', SHARE_LINK:'' };
+const CFG = { SUPABASE_URL:'https://qdvuzebsvphffmuyjtsu.supabase.co', SUPABASE_KEY:'sb_publishable_fP06O5cpZ47Mwh4N9-mVwg_hmMEQ2au', SHARE_LINK:'', SUPPORT:'' };
 const LIVE = !!(CFG.SUPABASE_URL && CFG.SUPABASE_KEY && tg && tg.initData);
 const isDesktop = ()=>!!tg && ['tdesktop','macos','weba','webk','web'].includes(tg.platform);
 function goFull(){try{if(tg&&tg.requestFullscreen&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0'))tg.requestFullscreen()}catch(e){}}
@@ -238,7 +261,7 @@ const T = {
 en:{
  tagline:"Find a study partner who gets your goals.",
  wh:"Find your study partner",
- wp:"Answer 11 quick questions. We match you with students who share your goals, schedule and interests — then you choose who to study with.",
+ wp:"Answer {n} quick questions. We match you with students who share your goal, level and — above all — your study time. Then you choose who to study with.",
  s1:"Take a 2-minute survey",s2:"Pick a partner from your matches",s3:"Chat and set challenges together",
  start:"Start quick survey",qof:"Question {n} of {m}",next:"Next",back:"Back",upto:"Pick up to {n}",
  almost:"Almost done!",almostp:"This is how partners will see you.",name:"Your name",bio:"One line about you (optional)",biop:"e.g. Aiming for IELTS 7.0, need a speaking buddy",find:"Find my partners",
@@ -278,6 +301,27 @@ en:{
  privacy:"GT stores your name, photo, survey answers, requests, messages and challenges. Only your partners can read your messages.",
  chpending:"Invitation",chwait:"Waiting for {n} to accept",fsb:"Full screen",online2:"online now",
  e_not_partners:"You can only do this with your study partners.",e_rate_limited:"Slow down a little and try again.",e_too_many:"You already have 5 open challenges with this partner.",
+ howgt:"How GT works",gotit:"Got it — let's go",gtitle:"How GT works",
+ g1t:"Answer a short survey",g1d:"Your goal, level and when you study. It takes 2 minutes.",
+ g2t:"See your best matches",g2d:"Students are ranked by compatibility. People who study at the same time as you come first.",
+ g3t:"Ask to study together",g3d:"They get a message from the GT bot in Telegram. When they accept, you become study partners.",
+ g4t:"Chat and set challenges",g4d:"Agree on a time, quiz each other and race in challenges. Every win earns XP and grows your tree.",
+ gwhy:"Why bother?",gwhyd:"Studying alone is hard to keep up. A partner keeps you consistent, answers your questions and makes studying more fun.",
+ xpq:"How to earn XP",xptitle:"How to earn XP",
+ xp1:"Finish the survey",xp2:"A study partner accepts (each time)",xp3:"Win a challenge",xp4:"Lose a challenge (for trying)",xp5:"Finish a team challenge",xp6:"A friend joins through your link",
+ xpstages:"Growth stages",xpnow:"You have {n} XP",
+ fbmenu:"Feedback & support",fbtitle:"Feedback & support",fbsub:"Found a bug, have an idea or a question? Tell us — we read everything.",
+ fk_idea:"💡 Idea",fk_bug:"🐞 Bug",fk_question:"❓ Question",fk_other:"💬 Other",fbph:"Write your message…",fbsend:"Send",fbthanks:"Thank you! We got your message 🙌",fbchat:"Write to us in Telegram",
+ invtitle:"Invite friends",invsub:"Share your personal link. When a friend joins and finishes the survey, you get +25 XP.",invshare:"Send to a friend",invcopy:"Copy link",invcopied:"Link copied ✓",
+ invlist:"Friends you invited",invnone:"Nobody yet — share your link!",invdone:"joined",invwait:"hasn’t finished the survey",invcount:"{n} invited",invnobot:"Your personal link is not ready yet. Please try again in a moment.",
+ notif:"Telegram notifications",notifon:"On — we message you about requests and replies",notifoff:"Off",
+ sametime:"Same study time",closetime:"Close time",
+ gr_lang:"Languages",gr_subj:"School & exam subjects",gr_tech:"Technology",
+ cat_lang:"Languages",cat_subj:"Subjects",cat_tech:"Tech",cat_habit:"Habits",help:"Help",
+ w_read:"Reading passages",u_read:"passages",w_grammar:"Grammar exercises",u_grammar:"exercises",w_mock:"Mock tests",u_mock:"tests",w_arabic:"Arabic words",u_arabic:"words",
+ w_math:"Math problems",u_math:"problems",w_mother:"Mother-tongue exercises",u_mother:"exercises",w_history:"History topics",u_history:"topics",w_science:"Science tests",u_science:"tests",w_quiz:"Quiz questions",u_quiz:"questions",
+ w_code:"Coding tasks",u_code:"tasks",w_ai:"AI practice sessions",u_ai:"sessions",w_project:"Project steps",u_project:"steps",
+ w_early:"Early-bird days",u_early:"days",w_nophone:"Phone-free study days",u_nophone:"days",w_focus:"Focus minutes",u_focus:"min",w_pages:"Book pages",u_pages:"pages",w_teach:"Topics taught to a friend",u_teach:"topics",
  rs_greet:["Hey! Great to match with you 🙌","Hi! Happy we matched 😊"],
  rs_time:["I study best in the {slot}. You?","Mostly in the {slot}, but I can adjust!"],
  rs_chal:["I'm in! Send it and let's go 🔥","Challenge accepted 😎 loser buys chai"],
@@ -287,7 +331,7 @@ en:{
 uz:{
  tagline:"Maqsadingizni tushunadigan o‘quv hamrohini toping.",
  wh:"O‘quv hamrohingizni toping",
- wp:"11 ta qisqa savolga javob bering. Maqsadi, jadvali va qiziqishlari mos o‘quvchilarni topamiz — kim bilan o‘qishni o‘zingiz tanlaysiz.",
+ wp:"{n} ta qisqa savolga javob bering. Maqsadi, darajasi va eng muhimi — o‘qish vaqti mos o‘quvchilarni topamiz. Kim bilan o‘qishni o‘zingiz tanlaysiz.",
  s1:"2 daqiqalik so‘rovnoma",s2:"Mos o‘quvchilardan hamroh tanlang",s3:"Suhbatlashing va birga musobaqa qiling",
  start:"Qisqa so‘rovnomani boshlash",qof:"Savol {n} / {m}",next:"Keyingisi",back:"Orqaga",upto:"{n} tagacha tanlang",
  almost:"Deyarli tayyor!",almostp:"Hamrohlar sizni shunday ko‘radi.",name:"Ismingiz",bio:"O‘zingiz haqingizda bir qator (ixtiyoriy)",biop:"Masalan: IELTS 7.0 ni maqsad qilganman, speaking hamroh kerak",find:"Hamroh topish",
@@ -327,6 +371,27 @@ uz:{
  privacy:"GT ismingiz, rasmingiz, so‘rovnoma javoblari, takliflar, xabarlar va musobaqalarni saqlaydi. Xabarlaringizni faqat hamrohlaringiz o‘qiy oladi.",
  chpending:"Taklif",chwait:"{n} qabul qilishini kutyapmiz",fsb:"To‘liq ekran",online2:"hozir onlayn",
  e_not_partners:"Buni faqat hamrohlaringiz bilan qila olasiz.",e_rate_limited:"Biroz sekinroq, keyin qayta urinib ko‘ring.",e_too_many:"Bu hamroh bilan allaqachon 5 ta ochiq musobaqangiz bor.",
+ howgt:"GT qanday ishlaydi",gotit:"Tushunarli, boshladik",gtitle:"GT qanday ishlaydi",
+ g1t:"Qisqa savollarga javob bering",g1d:"Maqsadingiz, darajangiz va qachon o‘qishingiz. Atigi 2 daqiqa.",
+ g2t:"Eng mos o‘quvchilarni ko‘ring",g2d:"O‘quvchilar moslik bo‘yicha saralanadi. Siz bilan bir vaqtda o‘qiydiganlar eng tepada.",
+ g3t:"Birga o‘qishni taklif qiling",g3d:"Unga Telegramda GT botidan xabar boradi. Rozi bo‘lsa — siz hamrohsiz.",
+ g4t:"Suhbatlashing va musobaqa qiling",g4d:"Vaqtni kelishing, bir-biringizdan so‘rang, musobaqada bellashing. Har g‘alaba XP beradi va daraxtingizni o‘stiradi.",
+ gwhy:"Bundan nima foyda?",gwhyd:"Yolg‘iz o‘qishda reja tez buziladi. Hamroh bilan izchil o‘qiysiz, savollaringizga javob topiladi va o‘qish qiziqarli bo‘ladi.",
+ xpq:"XP qanday yig‘iladi",xptitle:"XP qanday yig‘iladi",
+ xp1:"So‘rovnomani to‘ldirish",xp2:"Hamroh taklifi qabul qilinsa (har safar)",xp3:"Musobaqada g‘alaba",xp4:"Musobaqada yutqazsangiz (harakat uchun)",xp5:"Jamoaviy musobaqani tugatish",xp6:"Do‘stingiz havolangiz orqali qo‘shilsa",
+ xpstages:"O‘sish bosqichlari",xpnow:"Sizda {n} XP bor",
+ fbmenu:"Fikr va yordam",fbtitle:"Fikr va yordam",fbsub:"Xato topdingizmi, taklifingiz yoki savolingiz bormi? Yozing — hammasini o‘qiymiz.",
+ fk_idea:"💡 Taklif",fk_bug:"🐞 Xato",fk_question:"❓ Savol",fk_other:"💬 Boshqa",fbph:"Xabaringizni yozing…",fbsend:"Yuborish",fbthanks:"Rahmat! Xabaringiz bizga yetdi 🙌",fbchat:"Telegramda yozish",
+ invtitle:"Do‘stlarni taklif qiling",invsub:"Shaxsiy havolangizni yuboring. Do‘stingiz qo‘shilib, so‘rovnomani to‘ldirsa, sizga +25 XP beriladi.",invshare:"Do‘stga yuborish",invcopy:"Havolani nusxalash",invcopied:"Havola nusxalandi ✓",
+ invlist:"Siz taklif qilganlar",invnone:"Hozircha hech kim yo‘q — havolani yuboring!",invdone:"qo‘shildi",invwait:"hali so‘rovnomani to‘ldirmagan",invcount:"{n} kishi taklif qilingan",invnobot:"Shaxsiy havola hali tayyor emas. Birozdan keyin qayta urinib ko‘ring.",
+ notif:"Telegram bildirishnomalari",notifon:"Yoqilgan — takliflar va javoblar haqida xabar beramiz",notifoff:"O‘chirilgan",
+ sametime:"O‘qish vaqti mos",closetime:"Vaqti yaqin",
+ gr_lang:"Tillar",gr_subj:"Maktab va imtihon fanlari",gr_tech:"Texnologiya",
+ cat_lang:"Tillar",cat_subj:"Fanlar",cat_tech:"IT",cat_habit:"Odatlar",help:"Yordam",
+ w_read:"Reading matnlari",u_read:"ta matn",w_grammar:"Grammatika mashqlari",u_grammar:"ta mashq",w_mock:"Mock testlar",u_mock:"ta test",w_arabic:"Arabcha so‘zlar",u_arabic:"ta so‘z",
+ w_math:"Matematika masalalari",u_math:"ta masala",w_mother:"Ona tili mashqlari",u_mother:"ta mashq",w_history:"Tarix mavzulari",u_history:"ta mavzu",w_science:"Fan testlari (kimyo, biologiya, fizika)",u_science:"ta test",w_quiz:"Test savollari",u_quiz:"ta savol",
+ w_code:"Kod masalalari",u_code:"ta masala",w_ai:"AI bilan mashqlar",u_ai:"ta mashq",w_project:"Loyiha qadamlari",u_project:"ta qadam",
+ w_early:"Erta turish kunlari",u_early:"kun",w_nophone:"Telefonsiz o‘qish kunlari",u_nophone:"kun",w_focus:"Diqqat daqiqalari",u_focus:"daq",w_pages:"Kitob sahifalari",u_pages:"bet",w_teach:"Do‘stga o‘rgatilgan mavzular",u_teach:"ta mavzu",
  rs_greet:["Salom! Mos kelganimizdan xursandman 🙌","Assalomu alaykum! Tanishganimdan xursandman 😊"],
  rs_time:["Men asosan {slot} o‘qiyman. Sen-chi?","Ko‘pincha {slot}, lekin moslasha olaman!"],
  rs_chal:["Qo‘shilaman! Yubor, boshladik 🔥","Musobaqa qabul 😎 yutqazgan choy beradi"],
@@ -338,11 +403,20 @@ const t = (k,v)=>{let s=(T[S.lang][k]??T.en[k]??k); if(typeof s!=='string')retur
 
 /* ---------- survey definition ---------- */
 const Q = [
- {id:'goal',multi:0,en:"What are you preparing for?",uz:"Nimaga tayyorlanyapsiz?",opts:[
-  {v:'ielts',i:'🎯',en:'IELTS',uz:'IELTS'},
-  {v:'multi',i:'📜',en:'National certificate (Multi Level)',uz:'Milliy sertifikat (Multi Level)'},
-  {v:'general',i:'📚',en:'General English',uz:'Umumiy ingliz tili'},
-  {v:'speaking',i:'🗣️',en:'Speaking fluency',uz:'Ravon gapirish'}]},
+ {id:'goal',multi:0,groups:['lang','subj','tech'],en:"What are you preparing for?",uz:"Nimaga tayyorlanyapsiz?",opts:[
+  {g:'lang',v:'ielts',i:'🎯',en:'IELTS',uz:'IELTS'},
+  {g:'lang',v:'multi',i:'📜',en:'National certificate — English (Multi Level)',uz:'Milliy sertifikat — ingliz tili (Multi Level)'},
+  {g:'lang',v:'general',i:'📚',en:'General English',uz:'Umumiy ingliz tili'},
+  {g:'lang',v:'speaking',i:'🗣️',en:'Speaking fluency',uz:'Ravon gapirish'},
+  {g:'lang',v:'arabic',i:'🕌',en:'Arabic language',uz:'Arab tili'},
+  {g:'lang',v:'otherlang',i:'🌍',en:'Another language (Russian, German, Korean…)',uz:'Boshqa chet tili (rus, nemis, koreys…)'},
+  {g:'subj',v:'math',i:'➗',en:'Mathematics (certificate / university entry)',uz:'Matematika (milliy sertifikat / DTM)'},
+  {g:'subj',v:'mother',i:'📝',en:'Mother tongue & literature',uz:'Ona tili va adabiyot'},
+  {g:'subj',v:'history',i:'🏛️',en:'History',uz:'Tarix'},
+  {g:'subj',v:'science',i:'🧪',en:'Chemistry / Biology / Physics',uz:'Kimyo / Biologiya / Fizika'},
+  {g:'subj',v:'dtm',i:'🎓',en:'University entrance exams (general)',uz:'Universitetga kirish imtihonlari (umumiy)'},
+  {g:'tech',v:'coding',i:'💻',en:'Coding & programming',uz:'Dasturlash (coding)'},
+  {g:'tech',v:'ai',i:'🤖',en:'Artificial intelligence (AI)',uz:'Sun’iy intellekt (AI)'}]},
  {id:'level',multi:0,en:"What is your current level?",uz:"Hozirgi darajangiz qanday?",opts:[
   {v:1,i:'🌱',en:'Beginner',uz:'Boshlang‘ich',d:'A1–A2'},
   {v:2,i:'🌿',en:'Intermediate',uz:'O‘rta',d:'B1'},
@@ -352,14 +426,29 @@ const Q = [
   {v:1,i:'✅',en:'Pass / basic level',uz:'O‘tish / asosiy daraja',d:'IELTS 5.0–5.5'},
   {v:2,i:'⭐',en:'Solid result',uz:'Yaxshi natija',d:'IELTS 6.0–6.5'},
   {v:3,i:'🏅',en:'High score',uz:'Yuqori ball',d:'IELTS 7.0+'},
-  {v:4,i:'💬',en:'Fluency, no exam',uz:'Imtihonsiz, ravonlik',d:''}]},
- {id:'skills',multi:3,en:"Which skills need the most work?",uz:"Qaysi ko‘nikmalar ko‘proq mashq talab qiladi?",grid:1,opts:[
+  {v:4,i:'💬',en:'Mastery / fluency',uz:'Mukammal natija / ravonlik',d:''}]},
+ {id:'skills',multi:3,en:"Which areas need the most work?",uz:"Qaysi yo‘nalishlar ko‘proq mashq talab qiladi?",grid:1,by:{
+  lang:[
   {v:'listening',i:'🎧',en:'Listening',uz:'Listening'},
   {v:'reading',i:'📖',en:'Reading',uz:'Reading'},
   {v:'writing',i:'✍️',en:'Writing',uz:'Writing'},
   {v:'speaking',i:'🗣️',en:'Speaking',uz:'Speaking'},
   {v:'vocab',i:'🔤',en:'Vocabulary',uz:'Lug‘at'},
-  {v:'grammar',i:'🧩',en:'Grammar',uz:'Grammatika'}]},
+  {v:'grammar',i:'🧩',en:'Grammar',uz:'Grammatika'}],
+  subj:[
+  {v:'problems',i:'🧮',en:'Solving problems',uz:'Masala yechish'},
+  {v:'theory',i:'📘',en:'Theory & rules',uz:'Nazariya va qoidalar'},
+  {v:'tests',i:'📝',en:'Practice tests',uz:'Test ishlash'},
+  {v:'memory',i:'🧠',en:'Memorizing',uz:'Yodlash'},
+  {v:'speed',i:'⏱️',en:'Working faster',uz:'Tezroq ishlash'},
+  {v:'essay',i:'✍️',en:'Essays & writing',uz:'Insho va yozma ish'}],
+  tech:[
+  {v:'basics',i:'🧱',en:'The basics',uz:'Asoslar'},
+  {v:'algo',i:'🧩',en:'Algorithms',uz:'Algoritmlar'},
+  {v:'projects',i:'🛠️',en:'Building projects',uz:'Loyiha qilish'},
+  {v:'prompts',i:'💬',en:'AI tools & prompting',uz:'AI vositalari va prompt'},
+  {v:'web',i:'🌐',en:'Web development',uz:'Veb dasturlash'},
+  {v:'data',i:'📊',en:'Data & analysis',uz:'Ma’lumot tahlili'}]}},
  {id:'time',multi:0,en:"When do you study best?",uz:"Qachon yaxshi o‘qiysiz?",opts:[
   {v:'morning',i:'🌅',en:'Morning',uz:'Ertalab',d:'06–11'},
   {v:'day',i:'☀️',en:'Afternoon',uz:'Tushdan keyin',d:'12–17'},
@@ -372,9 +461,9 @@ const Q = [
   {v:4,i:'🔥',en:'15+ hours',uz:'15+ soat'}]},
  {id:'style',multi:3,en:"How do you like to study together?",uz:"Birga qanday o‘qishni yoqtirasiz?",opts:[
   {v:'checkin',i:'✅',en:'Daily check-ins',uz:'Kundalik hisobot'},
-  {v:'calls',i:'📞',en:'Speaking calls',uz:'Speaking qo‘ng‘iroqlari'},
-  {v:'duels',i:'⚔️',en:'Mock-test duels',uz:'Mock-test bahslari'},
-  {v:'quiet',i:'🤫',en:'Quiet accountability',uz:'Jim, lekin mas’uliyat bilan'},
+  {v:'calls',i:'📞',en:'Voice calls',uz:'Ovozli qo‘ng‘iroqlar'},
+  {v:'duels',i:'⚔️',en:'Test duels',uz:'Test bahslari'},
+  {v:'quiet',i:'🤫',en:'Quiet study sessions',uz:'Sokin birga o‘qish'},
   {v:'quiz',i:'❓',en:'Quizzing each other',uz:'Bir-biridan so‘rash'},
   {v:'notes',i:'📝',en:'Sharing notes & resources',uz:'Konspekt va manbalar almashish'}]},
  {id:'pref',multi:0,en:"Your ideal partner's level?",uz:"Hamrohingiz qaysi darajada bo‘lsin?",opts:[
@@ -404,7 +493,10 @@ const Q = [
   {v:'en',i:'🇬🇧',en:'English',uz:'Inglizcha'},
   {v:'mix',i:'🔀',en:'Both / mixed',uz:'Aralash'}]}
 ];
-const OPT = {}; Q.forEach(q=>{OPT[q.id]={}; q.opts.forEach(o=>OPT[q.id][o.v]=o)});
+const OPT = {}; Q.forEach(q=>{OPT[q.id]={}; (q.opts||Object.values(q.by).flat()).forEach(o=>OPT[q.id][o.v]=o)});
+const GRP={ielts:'lang',multi:'lang',general:'lang',speaking:'lang',arabic:'lang',otherlang:'lang',math:'subj',mother:'subj',history:'subj',science:'subj',dtm:'subj',coding:'tech',ai:'tech'};
+const grp=g=>GRP[g]||'lang';
+const qOpts=q=>q.by?(q.by[grp(S.me.a.goal)]||q.by.lang):q.opts;
 const lab = (q,v)=>{const o=OPT[q][v]; return o?L(o):''};
 const ico = (q,v)=>{const o=OPT[q][v]; return o?o.i:''};
 
@@ -434,13 +526,21 @@ let STUDENTS = [
   bio:{en:"Studying for the national certificate after school. Daily check-ins keep me going!",uz:"Maktabdan keyin milliy sertifikatga tayyorlanaman. Kundalik hisobot meni ruhlantiradi!"}},
  {id:'s12',n:'Umid',age:20,hue:80,goal:'speaking',level:2,target:4,skills:['speaking','listening'],time:'evening',hours:2,style:['calls','quiz'],interests:['gaming','movies','sports'],vibe:'rival',lang:'mix',online:false,streak:4,
   bio:{en:"I learn English from games and films. Want a partner for fun speaking duels.",uz:"Ingliz tilini o‘yin va filmlardan o‘rganaman. Quvnoq speaking bahslari uchun hamroh kerak."}}
+
+ ,{id:'s13',n:'Behruz',age:18,hue:120,goal:'math',level:3,target:3,skills:['problems','tests'],time:'evening',hours:3,style:['duels','checkin'],interests:['tech','science'],vibe:'rival',lang:'uz',online:true,streak:8,
+  bio:{en:"Practising math for the national certificate. I solve 30 problems a night — want someone to race with.",uz:"Milliy sertifikat uchun matematikani mashq qilyapman. Kechasi 30 ta masala yechaman — bellashadigan hamroh kerak."}},
+ {id:'s14',n:'Kamola',age:19,hue:350,goal:'coding',level:2,target:2,skills:['basics','projects'],time:'evening',hours:2,style:['checkin','notes'],interests:['tech','art'],vibe:'cheer',lang:'mix',online:false,streak:5,
+  bio:{en:"Learning Python from zero. Building small projects and would love a coding buddy.",uz:"Pythonni noldan o‘rganyapman. Kichik loyihalar qilaman, coding hamroh qidiryapman."}},
+ {id:'s15',n:'Ibrohim',age:20,hue:35,goal:'arabic',level:1,target:2,skills:['vocab','grammar'],time:'morning',hours:2,style:['quiz','quiet'],interests:['books','travel'],vibe:'calm',lang:'uz',online:true,streak:11,
+  bio:{en:"Learning Arabic every morning — words first, then grammar. Quiet and steady.",uz:"Har ertalab arab tilini o‘rganaman — avval so‘zlar, keyin grammatika. Sokin va barqaror."}}
 ];
 if(LIVE) STUDENTS = [];                       // real students come from the database
 const hueOf = id=>{let x=0;for(const c of String(id))x=(x*31+c.charCodeAt(0))%360;return x};
 const byId = id=>STUDENTS.find(s=>s.id===id)||{id,n:'Student',hue:hueOf(id),skills:[],style:[],interests:[],bio:''};
 const avS=(s,cls='')=>avatar(s.n,s.hue,cls,s.photo);
 const nameAge=s=>esc(s.n)+(s.age?', '+s.age:'');
-const lv=s=>(OPT.level[s.level]&&OPT.level[s.level].d)||'';
+const lvOf=(goal,level)=>{const o=OPT.level[level];return o?(grp(goal)==='lang'?(o.d||''):L(o)):''};
+const lv=s=>lvOf(s.goal,s.level);
 const bioOf=s=>typeof s.bio==='string'?s.bio:L(s.bio);
 const STG0=[0,100,300,700,1500];
 const stageOf=xp=>{let i=0;STG0.forEach((v,k)=>{if(xp>=v)i=k});return i};
@@ -458,8 +558,8 @@ const fresh = ()=>({lang:(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user&&tg.init
   me:{name:'',bio:'',a:{}},done:false,req:{},hidden:[],chats:{},ch:[],xp:0});
 let S;
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(LIVE?{lang:S.lang,hidden:S.hidden}:S))}catch(e){}};
-const ui={stage:LIVE?'connect':(S.done?'main':'welcome'),qi:0,tab:'discover',filter:'all',sheet:null,newCh:null,chat:null,confirm:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(LIVE?{lang:S.lang,hidden:S.hidden,guideSeen:S.guideSeen,wa:S.wa}:S))}catch(e){}};
+const ui={stage:LIVE?'connect':(S.done?'main':'welcome'),qi:0,tab:'discover',filter:'all',sheet:null,newCh:null,chat:null,confirm:false,modal:null,fbKind:'idea',fbText:'',inv:null};
 const tgUser = tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
 if(!S.me.name && tgUser) S.me.name = tgUser.first_name||'';
 
@@ -479,23 +579,28 @@ const ICON={
 
 /* ---------- matching ---------- */
 const dice=(a=[],b=[])=>(!a.length||!b.length)?0:2*a.filter(x=>b.includes(x)).length/(a.length+b.length);
-const GREL={'ielts|multi':.55,'general|speaking':.55,'multi|general':.3,'ielts|speaking':.3,'ielts|general':.2,'multi|speaking':.2};
-const goalSim=(x,y)=>x===y?1:(GREL[x+'|'+y]??GREL[y+'|'+x]??.2);
+const GREL={'ielts|multi':.55,'general|speaking':.55,'multi|general':.3,'ielts|speaking':.3,'ielts|general':.2,'multi|speaking':.2,
+ 'arabic|otherlang':.5,'arabic|speaking':.3,'otherlang|speaking':.35,'otherlang|general':.35,'math|science':.5,'math|dtm':.6,'science|dtm':.5,'mother|dtm':.5,'history|dtm':.5,'mother|history':.45,'coding|ai':.6};
+const goalSim=(x,y)=>x===y?1:(GREL[x+'|'+y]??GREL[y+'|'+x]??(grp(x)===grp(y)?.3:.05));
 const VIBE={'cheer|coach':.75,'coach|rival':.75,'cheer|calm':.75,'cheer|rival':.6,'calm|coach':.6,'calm|rival':.45};
 const vibeSim=(x,y)=>x===y?1:(VIBE[x+'|'+y]??VIBE[y+'|'+x]??.4);
 const langSim=(x,y)=>x===y?1:(x==='mix'||y==='mix')?.8:.3;
 const TI={morning:0,day:1,evening:2,late:3};
+/* Study time matters most (30 of 100 points), and a time mismatch also lowers the whole score:
+   same slot x1.00 · next slot x0.78 · two slots x0.55 · opposite x0.40 */
+const TSIM=[1,.3,.05,0], TGATE=[1,.78,.55,.4];
 function score(a,c){
-  const d=c.level-(a.level||2), ad=Math.abs(d); let Lv;
-  if(a.pref==='same') Lv=[1,.6,.2,0][ad];
+  const d=(c.level||2)-(a.level||2), ad=Math.abs(d); let Lv;
+  if(a.pref==='same') Lv=[1,.6,.2,0][Math.min(3,ad)];
   else if(a.pref==='higher') Lv=d===1?1:d===0?.7:d===2?.55:d>2?.25:ad===1?.3:.1;
   else Lv=ad<=1?.85:ad===2?.55:.3;
-  const g = 20*goalSim(a.goal,c.goal)+10*[1,.65,.3,0][Math.min(3,Math.abs((a.target||2)-c.target))]+12*dice(a.skills,c.skills);
-  const lv = 15*Lv;
-  const sc = 10*[1,.6,.25,0][Math.abs((TI[a.time]??2)-TI[c.time])]+8*[1,.65,.3,0][Math.min(3,Math.abs((a.hours||2)-c.hours))];
-  const st = 10*dice(a.style,c.style)+4*vibeSim(a.vibe,c.vibe)+3*langSim(a.lang,c.lang);
-  const it = 8*dice(a.interests,c.interests);
-  return {total:Math.round(g+lv+sc+st+it),g:Math.round(g/42*100),l:Math.round(lv/15*100),s:Math.round(sc/18*100),y:Math.round(st/17*100),i:Math.round(it/8*100)};
+  const td=Math.min(3,Math.abs((TI[a.time]??2)-(TI[c.time]??2)));
+  const tm=30*TSIM[td], hr=7*[1,.65,.3,0][Math.min(3,Math.abs((a.hours||2)-(c.hours||2)))];
+  const gl=17*goalSim(a.goal,c.goal), tr=5*[1,.65,.3,0][Math.min(3,Math.abs((a.target||2)-(c.target||2)))], sk=7*dice(a.skills,c.skills);
+  const lv=14*Lv, stl=7*dice(a.style,c.style), vb=3*vibeSim(a.vibe,c.vibe), lg=3*langSim(a.lang,c.lang), it=7*dice(a.interests,c.interests);
+  const raw=tm+hr+gl+tr+sk+lv+stl+vb+lg+it;
+  const gs=goalSim(a.goal,c.goal), GG=gs>=.5?1:(grp(a.goal)===grp(c.goal)?.92:.6);   // a completely different subject area also lowers the score
+  return {total:Math.round(raw*TGATE[td]*GG),td,g:Math.round((gl+tr+sk)/29*100),l:Math.round(lv/14*100),s:Math.round((tm+hr)/37*100),y:Math.round((stl+vb+lg)/13*100),i:Math.round(it/7*100)};
 }
 const inter=(a=[],b=[])=>a.filter(x=>b.includes(x));
 function ranked(){return STUDENTS.filter(s=>!S.hidden.includes(s.id)&&S.req[s.id]!=='partner'&&S.req[s.id]!=='declined').map(s=>({s,m:score(S.me.a,s)})).sort((x,y)=>y.m.total-x.m.total)}
@@ -507,36 +612,57 @@ const addXp=n=>{S.xp+=n;save()};
 
 /* ---------- challenge types ---------- */
 const CH={
- words:{i:'📖',presets:[30,60,100],steps:[5,10]},
- listen:{i:'🎧',presets:[5,10,15],steps:[1,2]},
- speak:{i:'🗣️',presets:[60,120,300],steps:[10,30]},
- write:{i:'✍️',presets:[2,4,7],steps:[1]},
- streak:{i:'🔥',presets:[3,7,14],steps:[1]}
+ words:{c:'lang',i:'📖',presets:[30,60,100],steps:[5,10]},
+ listen:{c:'lang',i:'🎧',presets:[5,10,15],steps:[1,2]},
+ speak:{c:'lang',i:'🗣️',presets:[60,120,300],steps:[10,30]},
+ write:{c:'lang',i:'✍️',presets:[2,4,7],steps:[1]},
+ read:{c:'lang',i:'📰',presets:[3,6,10],steps:[1]},
+ grammar:{c:'lang',i:'🧩',presets:[10,20,40],steps:[2,5]},
+ mock:{c:'lang',i:'🎯',presets:[1,2,4],steps:[1]},
+ arabic:{c:'lang',i:'🕌',presets:[30,60,100],steps:[5,10]},
+ math:{c:'subj',i:'➗',presets:[20,50,100],steps:[5,10]},
+ mother:{c:'subj',i:'📝',presets:[10,20,40],steps:[2,5]},
+ history:{c:'subj',i:'🏛️',presets:[5,10,20],steps:[1,2]},
+ science:{c:'subj',i:'🧪',presets:[20,50,100],steps:[5,10]},
+ quiz:{c:'subj',i:'❓',presets:[50,100,200],steps:[10,20]},
+ code:{c:'tech',i:'💻',presets:[5,10,20],steps:[1,2]},
+ ai:{c:'tech',i:'🤖',presets:[3,7,14],steps:[1]},
+ project:{c:'tech',i:'🛠️',presets:[5,10,20],steps:[1,2]},
+ streak:{c:'habit',i:'🔥',presets:[3,7,14],steps:[1]},
+ early:{c:'habit',i:'🌅',presets:[3,7,14],steps:[1]},
+ nophone:{c:'habit',i:'📵',presets:[3,7,14],steps:[1]},
+ focus:{c:'habit',i:'⏱️',presets:[120,300,600],steps:[25,50]},
+ pages:{c:'habit',i:'📘',presets:[30,100,200],steps:[10,25]},
+ teach:{c:'habit',i:'🎓',presets:[3,5,10],steps:[1]}
 };
+const CHCATS=['lang','subj','tech','habit'], HABIT=new Set(['streak','early','nophone']);
 const chName=k=>t('w_'+k), chUnit=k=>t('u_'+k);
 const pace=pid=>0.6+0.12*(parseInt(pid.slice(1))%5);
 function daysLeft(c){return Math.max(0,Math.ceil((c.created+c.days*864e5-Date.now())/864e5))}
 function expireChallenges(){let ch=false;S.ch.forEach(c=>{if(c.status==='active'&&Date.now()>c.created+c.days*864e5){c.status='done';c.result='expired';ch=true}});if(ch)save()}
 
 /* ---------- renderers ---------- */
-const langSwitch=()=>`<div class="tools">${isDesktop()?`<button class="fsb" data-act="fs" title="${t('fsb')}" aria-label="${t('fsb')}">⛶</button>`:''}<div class="lang"><button data-act="lang" data-v="en" class="${S.lang==='en'?'on':''}">EN</button><button data-act="lang" data-v="uz" class="${S.lang==='uz'?'on':''}">UZ</button></div></div>`;
+const langSwitch=()=>`<div class="tools"><button class="fsb" data-act="guide" title="${t('howgt')}" aria-label="${t('howgt')}" style="font-weight:850">?</button>${isDesktop()?`<button class="fsb" data-act="fs" title="${t('fsb')}" aria-label="${t('fsb')}">⛶</button>`:''}<div class="lang"><button data-act="lang" data-v="en" class="${S.lang==='en'?'on':''}">EN</button><button data-act="lang" data-v="uz" class="${S.lang==='uz'?'on':''}">UZ</button></div></div>`;
 const logo=()=>`<div class="logo"><i>GT</i><span>Grow Together</span></div>`;
 
 function viewWelcome(){return `
  <div class="top">${logo()}${langSwitch()}</div>
- <div class="hero fade"><div class="blob">🌱</div><h1>${t('wh')}</h1><p>${t('wp')}</p></div>
+ <div class="hero fade"><div class="blob">🌱</div><h1>${t('wh')}</h1><p>${t('wp',{n:Q.length})}</p></div>
  <div class="steps fade" style="animation-delay:.08s">
   <div class="step"><b>1</b><span>${t('s1')}</span></div>
   <div class="step"><b>2</b><span>${t('s2')}</span></div>
   <div class="step"><b>3</b><span>${t('s3')}</span></div>
  </div>
- <button class="btn pri block" data-act="start" style="padding:16px;font-size:16px">${t('start')} →</button>`}
+ <button class="btn pri block" data-act="start" style="padding:16px;font-size:16px">${t('start')} →</button>
+ <button class="btn ghost block" data-act="guide" style="margin-top:10px">📖 ${t('howgt')}</button>`}
 
 function viewSurvey(){
-  const q=Q[ui.qi], a=S.me.a, cur=a[q.id], n=Q.length;
+  const q=Q[ui.qi], a=S.me.a, cur=a[q.id], n=Q.length, list=qOpts(q);
   const sel=v=>q.multi?(cur||[]).includes(v):cur===v;
-  const opts=q.opts.map(o=>`<button class="opt ${sel(o.v)?'on':''}" data-act="${q.multi?'tog':'pick'}" data-v="${o.v}">
-     <span class="ic">${o.i}</span><span>${L(o)}</span>${o.d?`<small>${o.d}</small>`:''}</button>`).join('');
+  const hint=o=>o.d&&((q.id!=='level'&&q.id!=='target')||grp(a.goal)==='lang')?`<small>${o.d}</small>`:'';
+  const btn=o=>`<button class="opt ${sel(o.v)?'on':''}" data-act="${q.multi?'tog':'pick'}" data-v="${o.v}">
+     <span class="ic">${o.i}</span><span>${L(o)}</span>${hint(o)}</button>`;
+  const body=q.groups?q.groups.map(g=>`<div class="gh">${t('gr_'+g)}</div><div class="opts">${list.filter(o=>o.g===g).map(btn).join('')}</div>`).join(''):`<div class="opts ${q.grid?'grid':''}">${list.map(btn).join('')}</div>`;
   const ok=q.multi?(cur||[]).length>0:cur!==undefined;
   return `
  <div class="top"><button class="btn sm ghost" data-act="prev">← ${t('back')}</button>${langSwitch()}</div>
@@ -545,7 +671,7 @@ function viewSurvey(){
   <p class="mute small" style="margin-top:14px;font-weight:700">${t('qof',{n:ui.qi+1,m:n})}</p>
   <h2>${L(q)}</h2>
   ${q.multi?`<p class="mute small">${t('upto',{n:q.multi})}</p>`:''}
-  <div class="opts ${q.grid?'grid':''}">${opts}</div>
+  ${body}
  </div>
  ${q.multi?`<div class="foot"><button class="btn pri block" data-act="next" ${ok?'':'disabled'}>${t('next')} →</button></div>`:''}`}
 
@@ -564,10 +690,10 @@ function viewConnect(){return `<div class="hero" style="margin-top:34vh"><div cl
 function viewError(){return `<div class="hero" style="margin-top:26vh"><div class="blob" style="width:96px;height:96px;font-size:40px">⚠️</div><h1 style="font-size:22px">${t('connfail')}</h1><p class="small">${esc(ui.err||'')}</p><div style="margin-top:18px"><button class="btn pri" data-act="retry">${t('retry')}</button></div></div>`}
 function studentCard(r,i){
   const {s,m}=r, a=S.me.a, sharedI=inter(a.interests,s.interests);
-  const tags=[...sharedI.map(v=>`<span class="tag hit">${ico('interests',v)} ${lab('interests',v)}</span>`),
+  const tags=[...(m.td===0?[`<span class="tag hit">⏰ ${t('sametime')}</span>`]:[]),...sharedI.map(v=>`<span class="tag hit">${ico('interests',v)} ${lab('interests',v)}</span>`),
               ...s.interests.filter(v=>!sharedI.includes(v)).slice(0,Math.max(0,4-sharedI.length)).map(v=>`<span class="tag">${ico('interests',v)} ${lab('interests',v)}</span>`)].join('');
   const sent=S.req[s.id]==='sent';
-  return `<article class="card stu fade" style="animation-delay:${Math.min(i,8)*40}ms" data-act="open" data-id="${s.id}" role="button" tabindex="0">
+  return `<article class="card stu fade" style="animation-delay:${Math.min(i,5)*30}ms" data-act="open" data-id="${s.id}" role="button" tabindex="0">
    ${i===0&&m.total>=60?`<span class="badge">${t('best')}</span>`:''}
    <div class="row">${avS(s)}
     <div class="grow"><h3>${nameAge(s)}<span class="dot ${s.online?'on':''}"></span></h3>
@@ -579,19 +705,23 @@ function studentCard(r,i){
     <button class="btn sm pri" data-act="ask" data-id="${s.id}" ${sent?'disabled':''}>${sent?t('sent'):t('ask')}</button></div>
   </article>`}
 
-function viewDiscover(){
-  const a=S.me.a; let list=ranked();
-  const F=ui.filter;
+function discoverList(){
+  const a=S.me.a; let list=ranked(); const F=ui.filter;
   if(F==='goal')list=list.filter(r=>r.s.goal===a.goal);
-  if(F==='level')list=list.filter(r=>Math.abs(r.s.level-a.level)<=1);
+  if(F==='level')list=list.filter(r=>Math.abs((r.s.level||2)-(a.level||2))<=1);
   if(F==='time')list=list.filter(r=>r.s.time===a.time);
   if(F==='online')list=list.filter(r=>r.s.online);
+  return list}
+function discoverBody(list){
+  return list.length?`<div class="list">${list.map(studentCard).join('')}</div>`:`<div class="empty"><big>🔍</big>${LIVE&&ui.filter==='all'?t('firstone'):t('nomatch')}</div>`}
+function viewDiscover(){
+  const list=discoverList(), F=ui.filter;
   const fl=['all','goal','level','time','online'].map(f=>`<button class="chip ${F===f?'on':''}" data-act="filter" data-v="${f}">${t('f_'+f)}</button>`).join('');
   return `<div class="top">${logo()}${langSwitch()}</div>
-   <div class="pagehead"><h1>${t('matches')}</h1><p class="mute">${t('ranked',{n:list.length})}</p></div>
+   <div class="pagehead"><h1>${t('matches')}</h1><p class="mute" id="disc-n">${t('ranked',{n:list.length})}</p></div>
    <div class="filters">${fl}</div>
-   ${list.length?`<div class="list">${list.map(studentCard).join('')}</div>`:`<div class="empty"><big>🔍</big>${LIVE&&F==='all'?t('firstone'):t('nomatch')}</div>`}
-   ${LIVE?`<div class="card invite" style="margin-top:22px"><b>${t('invite')}</b><p class="mute small">${t('firstone')}</p><button class="btn pri" data-act="invite">📨 ${t('invite')}</button></div>`:''}`}
+   <div id="disc">${discoverBody(list)}</div>
+   ${LIVE?`<div class="card invite" style="margin-top:22px"><b>${t('invite')}</b><p class="mute small">${t('firstone')}</p><button class="btn pri" data-act="inviteOpen">📨 ${t('invite')}</button></div>`:''}`}
 
 function viewPartners(){
   const inc=Object.keys(S.req).filter(id=>S.req[id]==='incoming'), sent=Object.keys(S.req).filter(id=>S.req[id]==='sent'), par=Object.keys(S.req).filter(id=>S.req[id]==='partner');
@@ -643,16 +773,26 @@ function viewChallenges(){
 function viewMe(){
   const a=S.me.a, si=stage(), nxt=STG[si+1], pct=nxt?clamp((S.xp-STG[si])/(nxt-STG[si])*100,0,100):100;
   const emo=['🌱','🌿','🪴','🌳','🌲'][si];
+  const lvTxt=lvOf(a.goal,a.level);
   const chips=[
-    `${ico('goal',a.goal)} ${lab('goal',a.goal)}`,`${ico('level',a.level)} ${OPT.level[a.level]?.d||''}`,`${ico('target',a.target)} ${lab('target',a.target)}`,
+    `${ico('goal',a.goal)} ${lab('goal',a.goal)}`,`${ico('level',a.level)} ${lvTxt}`,`${ico('target',a.target)} ${lab('target',a.target)}`,
     `${ico('time',a.time)} ${lab('time',a.time)}`,`${ico('hours',a.hours)} ${lab('hours',a.hours)}`,`${ico('vibe',a.vibe)} ${lab('vibe',a.vibe)}`,`${ico('lang',a.lang)} ${lab('lang',a.lang)}`,
     ...(a.skills||[]).map(v=>`${ico('skills',v)} ${lab('skills',v)}`),...(a.style||[]).map(v=>`${ico('style',v)} ${lab('style',v)}`),...(a.interests||[]).map(v=>`${ico('interests',v)} ${lab('interests',v)}`)
   ].map(x=>`<span class="tag">${x}</span>`).join('');
+  const row=(ic,tx,act,extra='')=>`<button class="mrow" data-act="${act}"><span class="mi">${ic}</span><span class="grow">${tx}</span>${extra||'<span class="mute">›</span>'}</button>`;
   return `<div class="top">${logo()}${langSwitch()}</div>
    <div class="card fade"><div class="row">${avatar(S.me.name,myHue(),'lg',tgUser&&tgUser.photo_url)}<div class="grow"><h2 style="font-size:22px;font-weight:850">${esc(S.me.name)}</h2><p class="mute">${esc(S.me.bio)||''}</p></div></div>
-    <div class="stage" style="margin-top:16px"><span class="big">${emo}</span><div class="grow"><b>${t('stage'+si)} · ${t('xp',{n:S.xp})}</b>
+    <div class="stage" style="margin-top:16px;cursor:pointer" data-act="xpinfo"><span class="big">${emo}</span><div class="grow"><b>${t('stage'+si)} · ${t('xp',{n:S.xp})}</b>
      <div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div>
-     <p class="mute small">${nxt?t('tonext',{n:nxt-S.xp,s:t('stage'+(si+1))}):t('maxed')}</p></div></div></div>
+     <p class="mute small">${nxt?t('tonext',{n:nxt-S.xp,s:t('stage'+(si+1))}):t('maxed')}</p>
+     <p class="small" style="margin-top:6px;font-weight:750;color:var(--pri)">ⓘ ${t('xpq')}</p></div></div></div>
+   <div class="col" style="margin-top:18px;gap:0">
+    ${row('📖',t('howgt'),'guide')}
+    ${row('⭐',t('xpq'),'xpinfo')}
+    ${row('📨',t('invtitle'),'inviteOpen')}
+    ${row('💬',t('fbmenu'),'feedbackOpen')}
+    ${LIVE?row('🔔',`${t('notif')}<div class="mute small" style="font-weight:600">${S.notify===false?t('notifoff'):t('notifon')}</div>`,'notif',`<span class="sw ${S.notify===false?'':'on'}"></span>`):''}
+   </div>
    <div class="sec">${t('myanswers')}</div><div class="tags">${chips}</div>
    <div class="col" style="margin-top:22px">
     <button class="btn block" data-act="retake">↻ ${t('retake')}</button>
@@ -665,10 +805,12 @@ function navHtml(){
   const inc=Object.values(S.req).filter(v=>v==='incoming').length;
   return `<nav><div class="in">${['discover','partners','challenges','me'].map(k=>`<button class="${ui.tab===k?'on':''}" data-act="tab" data-v="${k}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${t(k)}${k==='partners'&&inc?`<span class="n">${inc}</span>`:''}</button>`).join('')}</div></nav>`}
 
-function render(){
+function render(still){
   const app=$('#app');
   const flow=ui.stage!=='main';
-  app.className=flow?'flow':'';
+  const key=ui.stage+'|'+(ui.stage==='survey'?ui.qi:'')+'|'+ui.tab;
+  if(still===undefined)still=(app.dataset.key===key);
+  app.className=(flow?'flow':'')+(still?' still':'');
   let h='';
   if(ui.stage==='welcome')h=viewWelcome();
   else if(ui.stage==='survey')h=viewSurvey();
@@ -677,9 +819,10 @@ function render(){
   else if(ui.stage==='connect')h=viewConnect();
   else if(ui.stage==='error')h=viewError();
   else h=({discover:viewDiscover,partners:viewPartners,challenges:viewChallenges,me:viewMe})[ui.tab]()+navHtml();
-  const y=window.scrollY; app.innerHTML=h;
-  if(ui.stage==='main'&&app.dataset.tab===ui.tab)window.scrollTo(0,y); else window.scrollTo(0,0);
-  app.dataset.tab=ui.tab;
+  const y=window.scrollY, fx=document.querySelector('.filters'), fxl=fx?fx.scrollLeft:0; app.innerHTML=h;
+  if(still)window.scrollTo(0,y); else window.scrollTo(0,0);
+  const nf=document.querySelector('.filters'); if(nf&&fxl)nf.scrollLeft=fxl;
+  app.dataset.key=key; app.dataset.tab=ui.tab;
   renderLayer(); syncBack();
 }
 
@@ -718,7 +861,9 @@ function sheetChallenge(){
   return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><div class="grab"></div>
    <h2 style="font-size:22px;font-weight:850">⚔️ ${t('chnew')}</h2>
    <div class="field"><label>${t('cwith')}</label><select class="inp" id="ch-p" data-act="chPartner">${ps.map(id=>`<option value="${id}" ${id===n.pid?'selected':''}>${byId(id).n}</option>`).join('')}</select></div>
-   <div class="field"><label>${t('ctype')}</label><div class="seg">${Object.keys(CH).map(x=>`<button class="chip ${n.type===x?'on':''}" data-act="chType" data-v="${x}">${CH[x].i} ${chName(x)}</button>`).join('')}</div></div>
+   <div class="field"><label>${t('ctype')}</label>
+    <div class="cats">${CHCATS.map(c=>`<button class="chip ${n.cat===c?'on':''}" data-act="chCat" data-v="${c}">${t('cat_'+c)}</button>`).join('')}</div>
+    <div class="seg" style="margin-top:8px">${Object.keys(CH).filter(x=>CH[x].c===n.cat).map(x=>`<button class="chip ${n.type===x?'on':''}" data-act="chType" data-v="${x}">${CH[x].i} ${chName(x)}</button>`).join('')}</div></div>
    <div class="field"><label>${t('ctarget')} (${chUnit(n.type)})</label><div class="seg">${k.presets.map(x=>`<button class="chip ${n.target===x?'on':''}" data-act="chTarget" data-v="${x}">${x}</button>`).join('')}</div></div>
    <div class="field"><label>${t('cdays')}</label><div class="seg">${[3,7,14,30].map(x=>`<button class="chip ${n.days===x?'on':''}" data-act="chDays" data-v="${x}">${x}</button>`).join('')}</div></div>
    <div class="field"><label>${t('cmode')}</label>
@@ -726,14 +871,49 @@ function sheetChallenge(){
     <button class="mode ${n.mode==='team'?'on':''}" data-act="chMode" data-v="team" style="margin-top:8px">🤝 ${t('team')}</button></div>
    <button class="btn pri block" style="margin-top:20px" data-act="chCreate">${t('send')} →</button></div></div>`}
 
+function sheetModal(){
+  const m=ui.modal; let inner='';
+  const H=(e,k)=>`<h2 style="font-size:23px;font-weight:850">${e} ${t(k)}</h2>`;
+  if(m==='guide'){
+    const st=[['1','g1'],['2','g2'],['3','g3'],['4','g4']].map(([n,k])=>`<div class="gs"><i>${n}</i><div><h3>${t(k+'t')}</h3><p class="mute">${t(k+'d')}</p></div></div>`).join('');
+    inner=`${H('📖','gtitle')}${st}<div class="why"><b>${t('gwhy')}</b><p style="margin-top:4px">${t('gwhyd')}</p></div>
+     <button class="btn pri block" data-act="closeModal">${t('gotit')}</button>
+     <button class="btn ghost block" style="margin-top:8px" data-act="xpinfo">⭐ ${t('xpq')}</button>`;
+  }else if(m==='xp'){
+    const rows=[['📝','xp1',20],['🤝','xp2',30],['🏆','xp3',150],['🎯','xp4',50],['🎉','xp5',120],['📨','xp6',25]].map(([e,k,v])=>`<div class="xrow"><span>${e}</span><span>${t(k)}</span><b>+${v} XP</b></div>`).join('');
+    const cur=stage();
+    const stg=['🌱','🌿','🪴','🌳','🌲'].map((e,i)=>`<div class="stg ${i===cur?'on':''}">${e}<b>${t('stage'+i)}</b><span>${STG[i]}</span></div>`).join('');
+    inner=`${H('⭐','xptitle')}<p class="mute" style="margin-top:4px">${t('xpnow',{n:S.xp})}</p><div style="margin-top:8px">${rows}</div>
+     <div class="sec">${t('xpstages')}</div><div class="stgs">${stg}</div>
+     <button class="btn pri block" style="margin-top:20px" data-act="closeModal">${t('gotit')}</button>`;
+  }else if(m==='fb'){
+    const kinds=['idea','bug','question','other'].map(k=>`<button class="chip ${ui.fbKind===k?'on':''}" data-act="fbKind" data-v="${k}">${t('fk_'+k)}</button>`).join('');
+    inner=`${H('💬','fbtitle')}<p class="mute" style="margin-top:4px">${t('fbsub')}</p><div class="seg" style="margin-top:14px">${kinds}</div>
+     <div class="field"><textarea class="inp" id="fb-text" rows="5" maxlength="1000" placeholder="${esc(t('fbph'))}">${esc(ui.fbText)}</textarea></div>
+     <button class="btn pri block" style="margin-top:14px" data-act="fbSend">${t('fbsend')} →</button>
+     ${CFG.SUPPORT?`<button class="btn block" style="margin-top:10px" data-act="fbSupport">✈️ ${t('fbchat')} (@${esc(CFG.SUPPORT)})</button>`:''}`;
+  }else if(m==='inv'){
+    const I=ui.inv||{loading:1};
+    let body;
+    if(I.loading)body=`<div class="spin" style="margin:30px auto 10px"></div>`;
+    else{
+      const list=(I.list||[]).map(f=>`<div class="item" style="cursor:default">${avatar(f.name,hueOf(f.name),'sm',f.photo)}<div class="grow"><h3>${esc(f.name)}</h3><p class="mute small">${f.done?'✅ '+t('invdone'):'⏳ '+t('invwait')}</p></div></div>`).join('');
+      body=I.link?`<div class="linkbox">${esc(I.link)}</div><div class="acts"><button class="btn pri" data-act="invShare">📤 ${t('invshare')}</button><button class="btn" data-act="invCopy">📋 ${t('invcopy')}</button></div>`:`<p class="mute" style="margin:14px 0">${t('invnobot')}</p>`;
+      body+=`<div class="sec">${t('invlist')}${I.list&&I.list.length?' · '+t('invcount',{n:I.list.length}):''}</div>${list||`<p class="mute">${t('invnone')}</p>`}`;
+    }
+    inner=`${H('📨','invtitle')}<p class="mute" style="margin-top:4px">${t('invsub')}</p>${body}`;
+  }
+  return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><div class="grab"></div>${inner}</div></div>`}
+
 function renderLayer(){
   const l=$('#layer'); let h='';
-  if(ui.newCh)h=sheetChallenge(); else if(ui.sheet)h=sheetStudent(byId(ui.sheet));
+  if(ui.modal)h=sheetModal(); else if(ui.newCh)h=sheetChallenge(); else if(ui.sheet)h=sheetStudent(byId(ui.sheet));
   l.innerHTML=h; document.body.classList.toggle('lock',!!h||!!ui.chat);
 }
 
 /* ---------- back button ---------- */
 function closeTop(){
+  if(ui.modal){ui.modal=null;renderLayer();syncBack();return true}
   if(ui.newCh){ui.newCh=null;renderLayer();syncBack();return true}
   if(ui.sheet){ui.sheet=null;renderLayer();syncBack();return true}
   if(ui.chat){closeChat();return true}
@@ -741,7 +921,7 @@ function closeTop(){
   return false}
 function syncBack(){
   if(!tg||!tg.BackButton)return;
-  const show=ui.newCh||ui.sheet||ui.chat||ui.stage==='survey'||ui.stage==='profile';
+  const show=ui.modal||ui.newCh||ui.sheet||ui.chat||ui.stage==='survey'||ui.stage==='profile';
   try{show?tg.BackButton.show():tg.BackButton.hide()}catch(e){}
 }
 try{tg&&tg.BackButton&&tg.BackButton.onClick(()=>closeTop())}catch(e){}
@@ -761,7 +941,7 @@ function finishSurvey(){
   if(LIVE){
     ui.stage='analyzing'; render();
     BE.rpc('save_profile',{p_name:S.me.name,p_bio:S.me.bio,p_lang:S.lang,p_answers:S.me.a})
-      .then(()=>syncAll()).then(()=>{ui.stage='main';ui.tab='discover';hapOk();render()})
+      .then(()=>syncAll()).then(()=>{ui.stage='main';ui.tab='discover';hapOk();if(!S.guideSeen){S.guideSeen=1;save();ui.modal='guide'}render()})
       .catch(e=>{ui.stage='profile';render();toast(errText(e))});
     return;
   }
@@ -772,6 +952,7 @@ function finishSurvey(){
       const r=ranked().filter(x=>!S.req[x.s.id]);
       [1,3].forEach(i=>{if(r[i])S.req[r[i].s.id]='incoming'});
     }
+    if(!S.guideSeen){S.guideSeen=1;ui.modal='guide'}
     save(); ui.stage='main'; ui.tab='discover'; hapOk(); render();
   },1700);
 }
@@ -838,7 +1019,8 @@ $('#cform').addEventListener('submit',e=>{e.preventDefault();const i=$('#cin');s
 /* ---------- challenges ---------- */
 function startNewCh(pid){
   const ps=Object.keys(S.req).filter(id=>S.req[id]==='partner'); if(!ps.length)return;
-  ui.newCh={pid:pid||ps[0],type:'words',target:CH.words.presets[1],days:7,mode:'race'};
+  const g=grp(S.me.a.goal), cat=g==='subj'?'subj':g==='tech'?'tech':'lang', type=Object.keys(CH).find(x=>CH[x].c===cat);
+  ui.newCh={pid:pid||ps[0],type,cat,target:CH[type].presets[1],days:7,mode:'race'};
   renderLayer();syncBack();
 }
 function createCh(){
@@ -858,7 +1040,7 @@ function logProgress(id,n){
   if(LIVE){liveLog(id,n);return}
   const c=S.ch.find(x=>x.id===id); if(!c||c.status!=='active')return;
   c.mine+=n;
-  const add=c.type==='streak'?(Math.random()<.8?1:0):Math.max(0,Math.round(n*pace(c.pid)*(.7+Math.random()*.6)));
+  const add=HABIT.has(c.type)?(Math.random()<.8?1:0):Math.max(0,Math.round(n*pace(c.pid)*(.7+Math.random()*.6)));
   c.theirs+=add;
   const me=c.mine>=c.target, they=c.theirs>=c.target;
   if(c.mode==='race'){
@@ -876,15 +1058,33 @@ const A={
  start(){ui.stage='survey';ui.qi=0;render()},
  prev(){prev()},
  next(){nextQ()},
- pick(d){const q=Q[ui.qi];const o=OPT[q.id][d.v];S.me.a[q.id]=o?o.v:d.v;save();hap();render();setTimeout(nextQ,170)},
+ pick(d){const q=Q[ui.qi];const o=OPT[q.id][d.v];const was=S.me.a[q.id];S.me.a[q.id]=o?o.v:d.v;
+   if(q.id==='goal'&&grp(was)!==grp(S.me.a.goal))S.me.a.skills=[];
+   save();hap();render();setTimeout(nextQ,170)},
  tog(d){const q=Q[ui.qi];const arr=S.me.a[q.id]||[];const o=OPT[q.id][d.v];const v=o.v;
    const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else if(arr.length<q.multi)arr.push(v);else{toast(t('upto',{n:q.multi}));return}
    S.me.a[q.id]=arr;save();hap();render()},
  finish(){finishSurvey()},
- tab(d){ui.tab=d.v;render();if(LIVE)syncAll().then(ch=>{if(ch&&!ui.chat&&!ui.sheet&&!ui.newCh)render()}).catch(()=>{})},
- filter(d){ui.filter=d.v;render()},
+ tab(d){ui.tab=d.v;render();if(LIVE&&Date.now()-lastSyncAt>12000)syncAll().then(ch=>{if(ch&&canRender())render(true)}).catch(()=>{})},
+ filter(d){ui.filter=d.v;const box=$('#disc');
+   if(!box||ui.stage!=='main'||ui.tab!=='discover'){render();return}
+   const list=discoverList();box.className='nf';box.innerHTML=discoverBody(list);
+   const n=$('#disc-n');if(n)n.textContent=t('ranked',{n:list.length});
+   document.querySelectorAll('.filters .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.filter))},
  open(d){ui.sheet=d.id;renderLayer();syncBack()},
- closeLayer(d,el,e){if(e.target===el){ui.sheet=null;ui.newCh=null;renderLayer();syncBack()}},
+ closeLayer(d,el,e){if(e.target===el){ui.sheet=null;ui.newCh=null;ui.modal=null;renderLayer();syncBack()}},
+ closeModal(){ui.modal=null;renderLayer();syncBack()},
+ guide(){ui.modal='guide';renderLayer();syncBack()},
+ xpinfo(){ui.modal='xp';renderLayer();syncBack()},
+ feedbackOpen(){ui.modal='fb';ui.fbText='';ui.fbKind='idea';renderLayer();syncBack()},
+ fbKind(d){ui.fbText=(($('#fb-text')||{}).value)||'';ui.fbKind=d.v;renderLayer()},
+ fbSend(){sendFeedback()},
+ fbSupport(){openTg('https://t.me/'+CFG.SUPPORT)},
+ inviteOpen(){openInvite()},
+ invShare(){shareInvite()},
+ invCopy(){copyInvite()},
+ notif(){toggleNotify()},
+ chCat(d){const f=Object.keys(CH).find(x=>CH[x].c===d.v);ui.newCh.cat=d.v;ui.newCh.type=f;ui.newCh.target=CH[f].presets[1];renderLayer()},
  ask(d){if(LIVE){liveAsk(d.id);return}S.req[d.id]='sent';ui.sheet=null;save();hap();toast(t('sentt',{n:byId(d.id).n}));resolveSent(d.id);render()},
  pass(d){if(!S.hidden.includes(d.id))S.hidden.push(d.id);ui.sheet=null;save();render()},
  accept(d){if(LIVE){liveRespond(d.id,true);return}makePartner(d.id);hapOk();toast(t('accepted',{n:byId(d.id).n}).replace(/ accepted your request!| taklifingizni qabul qildi!/,'')+' 🤝');ui.sheet=null;render()},
@@ -901,7 +1101,6 @@ const A={
  chCreate(){createCh()},
  fs(){if(!tg)return;try{tg.isFullscreen?tg.exitFullscreen():tg.requestFullscreen()}catch(e){}},
  retry(){liveBoot()},
- invite(){shareInvite()},
  report(d){liveReport(d.id)},
  chAccept(d){liveChResp(d.id,true)},
  chDecline(d){liveChResp(d.id,false)},
@@ -921,21 +1120,45 @@ document.addEventListener('change',e=>{if(e.target.id==='ch-p'&&ui.newCh)ui.newC
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.stu')){e.preventDefault();A.open(e.target.dataset)}});
 
 /* ---------- LIVE MODE (Supabase) ---------- */
+const SESS_KEY='gt_sess_v2';
 const BE={
-  token:null,uid:null,exp:0,
-  async login(){
+  token:null,uid:null,exp:0,rt:null,p:null,
+  restore(){
+    try{const s=JSON.parse(localStorage.getItem(SESS_KEY)||'null');
+      if(s&&s.uid&&s.tg===(tgUser&&tgUser.id)){this.uid=s.uid;this.rt=s.rt||null;if(s.token&&Date.now()<s.exp){this.token=s.token;this.exp=s.exp}return s}}catch(e){}
+    return null},
+  persist(){try{localStorage.setItem(SESS_KEY,JSON.stringify({tg:tgUser&&tgUser.id,uid:this.uid,rt:this.rt,token:this.token,exp:this.exp}))}catch(e){}},
+  forget(){this.token=null;this.exp=0;this.rt=null;try{localStorage.removeItem(SESS_KEY)}catch(e){}},
+  // fast path: trade the saved refresh token for a new access token (no Telegram check needed)
+  async refresh(){
+    if(!this.rt)return false;
+    try{
+      const r=await fetch(CFG.SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_KEY},body:JSON.stringify({refresh_token:this.rt})});
+      if(!r.ok)return false;
+      const s=await r.json(); if(!s.access_token)return false;
+      this.token=s.access_token;this.rt=s.refresh_token||this.rt;this.exp=Date.now()+(s.expires_in||3600)*1000-60000;
+      if(s.user&&s.user.id)this.uid=s.user.id;
+      this.persist();return true}catch(e){return false}
+  },
+  // slow path: prove who we are with the signed Telegram data
+  async full(){
     const r=await fetch(CFG.SUPABASE_URL+'/functions/v1/telegram-login',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_KEY},body:JSON.stringify({initData:tg.initData})});
     if(!r.ok){let m='';try{m=(await r.json()).error||''}catch(e){} throw new Error('login: '+(m||r.status))}
     const d=await r.json();
     const v=await fetch(CFG.SUPABASE_URL+'/auth/v1/verify',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.SUPABASE_KEY},body:JSON.stringify({type:'magiclink',token_hash:d.token_hash})});
     if(!v.ok)throw new Error('verify: '+v.status);
     const s=await v.json();
-    this.token=s.access_token;this.uid=d.uid;this.exp=Date.now()+(s.expires_in||3600)*1000-60000;
+    this.token=s.access_token;this.rt=s.refresh_token||null;this.uid=d.uid;this.exp=Date.now()+(s.expires_in||3600)*1000-60000;
+    this.persist();
   },
+  ensure(){
+    if(this.token&&Date.now()<this.exp)return Promise.resolve();
+    if(!this.p)this.p=(async()=>{if(!(await this.refresh()))await this.full()})().finally(()=>{this.p=null});
+    return this.p},
   async call(path,opt={},retry=true){
-    if(!this.token||Date.now()>this.exp)await this.login();
+    await this.ensure();
     const r=await fetch(CFG.SUPABASE_URL+path,{...opt,headers:{apikey:CFG.SUPABASE_KEY,Authorization:'Bearer '+this.token,'Content-Type':'application/json',...(opt.headers||{})}});
-    if(r.status===401&&retry){this.token=null;return this.call(path,opt,false)}
+    if(r.status===401&&retry){this.forget();return this.call(path,opt,false)}
     const tx=await r.text();
     if(!r.ok){let m='';try{m=JSON.parse(tx).message||''}catch(e){} throw new Error(m||('HTTP '+r.status))}
     return tx?JSON.parse(tx):null;
@@ -943,6 +1166,16 @@ const BE={
   rpc(fn,args={}){return this.call('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(args)})},
   get(q){return this.call('/rest/v1/'+q)}
 };
+/* saved copy of the last data, so the app opens instantly and refreshes in the background */
+const CK=()=>'gt_cache_v2_'+(tgUser?tgUser.id:0);
+function saveCache(){try{localStorage.setItem(CK(),JSON.stringify({uid:BE.uid,STUDENTS,req:S.req,ch:S.ch,chats:S.chats,me:S.me,xp:S.xp,done:S.done,notify:S.notify}))}catch(e){}}
+function loadCache(){
+  try{const c=JSON.parse(localStorage.getItem(CK())||'null');
+    if(!c||!c.uid||(BE.uid&&c.uid!==BE.uid))return false;
+    STUDENTS=c.STUDENTS||[];S.req=c.req||{};S.ch=c.ch||[];S.chats=c.chats||{};S.me=Object.assign(S.me,c.me||{});S.xp=c.xp||0;S.done=!!c.done;S.notify=c.notify;return true}catch(e){return false}
+}
+let lastSyncAt=0;
+const canRender=()=>ui.stage==='main'&&!ui.chat&&!ui.sheet&&!ui.newCh&&!ui.modal;
 const errText=e=>{const m=String((e&&e.message)||e);for(const k of ['not_partners','rate_limited','too_many'])if(m.includes(k))return t('e_'+k);return t('err')};
 function mapProfile(p){
   const a=p.answers||{};
@@ -953,12 +1186,12 @@ const RANK={accepted:3,pending:2,declined:1};
 let lastSig='';
 async function syncAll(){
   const [profs,reqs,chs,msgs]=await Promise.all([
-    BE.get('profiles?select=id,name,photo_url,bio,answers,xp,last_seen&order=last_seen.desc&limit=300'),
+    BE.get('profiles?select=id,name,photo_url,bio,answers,xp,last_seen,notify&order=last_seen.desc&limit=300'),
     BE.get('requests?select=*&order=created_at.desc&limit=500'),
     BE.get('challenges?select=*&order=created_at.desc&limit=100'),
     BE.get('messages?select=*&order=id.desc&limit=300')]);
   const me=profs.find(p=>p.id===BE.uid);
-  if(me){S.me.name=me.name;S.me.bio=me.bio;S.me.a=me.answers||{};S.xp=me.xp;S.done=!!(me.answers&&me.answers.goal)}
+  if(me){S.me.name=me.name;S.me.bio=me.bio;S.me.a=me.answers||{};S.xp=me.xp;S.done=!!(me.answers&&me.answers.goal);S.notify=me.notify!==false}
   let list=profs.filter(p=>p.id!==BE.uid&&p.answers&&p.answers.goal).map(mapProfile);
   // requests: best status per other person (accepted > pending > declined)
   const best={};
@@ -984,6 +1217,7 @@ async function syncAll(){
             created:begin,status,result,xp:result==='won'?150:result==='lost'?50:result==='team'?120:0,invitee:!iA&&c.status==='pending'};
   });
   const sig=JSON.stringify([list.map(s=>s.id+(s.online?1:0)+s.xp),reqs.map(r=>r.id+r.status),chs.map(c=>c.id+c.status+c.a_progress+c.b_progress),msgs.length?msgs[0].id:0,S.xp,S.done]);
+  lastSyncAt=Date.now();saveCache();
   const changed=sig!==lastSig;lastSig=sig;return changed;
 }
 let chatPoll=null;
@@ -1030,24 +1264,77 @@ function liveReport(id){
 }
 function liveDelete(){
   if(!ui.confirm){ui.confirm=true;render();setTimeout(()=>{ui.confirm=false;if(ui.stage==='main'&&ui.tab==='me')render()},3500);return}
-  BE.rpc('delete_my_account').then(()=>{try{localStorage.removeItem(KEY)}catch(e){};toast(t('deleted'));setTimeout(()=>{try{tg.close()}catch(e){location.reload()}},1200)}).catch(e=>toast(errText(e)));
+  BE.rpc('delete_my_account').then(()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(CK());BE.forget()}catch(e){};toast(t('deleted'));setTimeout(()=>{try{tg.close()}catch(e){location.reload()}},1200)}).catch(e=>toast(errText(e)));
+}
+function openTg(url){
+  try{if(tg&&tg.openTelegramLink&&/^https:\/\/t\.me\//.test(url)){tg.openTelegramLink(url);return}}catch(e){}
+  try{window.open(url,'_blank')}catch(e){}
+}
+async function openInvite(){
+  ui.modal='inv';ui.inv={loading:1};renderLayer();syncBack();
+  try{
+    if(LIVE){const r=await BE.rpc('my_invites');const bot=r.bot||'';
+      ui.inv={link:bot?`https://t.me/${bot}?start=ref_${r.code}`:(CFG.SHARE_LINK||''),list:r.list||[]}}
+    else ui.inv={link:CFG.SHARE_LINK||'https://t.me/your_bot?start=ref_demo',list:[]};
+  }catch(e){ui.inv={link:CFG.SHARE_LINK||'',list:[]};toast(errText(e))}
+  if(ui.modal==='inv')renderLayer();
 }
 function shareInvite(){
-  const link=CFG.SHARE_LINK||location.href.split('#')[0];
-  const url='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(t('invitetext'));
-  try{if(tg&&tg.openTelegramLink){tg.openTelegramLink(url);return}}catch(e){}
-  try{if(navigator.share){navigator.share({text:t('invitetext'),url:link});return}}catch(e){}
-  try{navigator.clipboard.writeText(link);toast('✓ '+link)}catch(e){}
+  const link=ui.inv&&ui.inv.link; if(!link){toast(t('invnobot'));return}
+  openTg('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(t('invitetext')));
+}
+function copyInvite(){
+  const link=ui.inv&&ui.inv.link; if(!link)return;
+  const done=()=>{hap();toast(t('invcopied'))};
+  try{navigator.clipboard.writeText(link).then(done,fallback)}catch(e){fallback()}
+  function fallback(){try{const x=document.createElement('textarea');x.value=link;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();done()}catch(e){toast(link)}}
+}
+async function sendFeedback(){
+  const txt=(($('#fb-text')||{}).value||'').trim();
+  if(txt.length<3){toast(t('fbph'));return}
+  if(LIVE){try{await BE.rpc('send_feedback',{p_kind:ui.fbKind,p_text:txt})}catch(e){toast(errText(e));return}}
+  hapOk();toast(t('fbthanks'));ui.modal=null;renderLayer();syncBack();
+}
+async function toggleNotify(){
+  const on=S.notify===false;S.notify=on;render(true);
+  try{await BE.rpc('set_notify',{p_on:on});saveCache()}catch(e){S.notify=!on;render(true);toast(errText(e))}
+}
+function applyGo(){
+  let go='';try{go=new URLSearchParams(location.search).get('go')||''}catch(e){}
+  if(!go||ui.stage!=='main')return;
+  if(['discover','partners','challenges','me'].includes(go)){ui.tab=go;render()}
+  else if(go==='invite'){ui.tab='me';render();openInvite()}
+  else if(go.startsWith('chat:')){const id=go.slice(5);ui.tab='partners';render();if(S.req[id]==='partner')openChat(id)}
+}
+function maybeClaim(){
+  const sp=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'';
+  if(/^ref_[0-9a-f]{32}$/.test(sp)&&!S.done)BE.rpc('claim_invite',{p_code:sp.slice(4)}).catch(()=>{});
+}
+function askWrite(){   // lets the bot message this student even if they never pressed /start
+  try{if(tg&&tg.requestWriteAccess&&tgUser&&tgUser.allows_write_to_pm===false&&!S.wa){S.wa=1;save();setTimeout(()=>{try{tg.requestWriteAccess()}catch(e){}},2500)}}catch(e){}
+}
+function afterBoot(){
+  if(liveBoot.started)return; liveBoot.started=true;
+  setInterval(()=>{if(document.hidden||!canRender())return;syncAll().then(ch=>{if(ch&&canRender())render(true)}).catch(()=>{})},15000);
+  setInterval(()=>{if(!document.hidden&&BE.token)BE.rpc('heartbeat').catch(()=>{})},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&BE.token&&Date.now()-lastSyncAt>20000)syncAll().then(ch=>{if(ch&&canRender())render(true)}).catch(()=>{})});
+  maybeClaim();askWrite();applyGo();
 }
 async function liveBoot(){
-  ui.stage='connect';render();
+  const sess=BE.restore(), hot=!!sess&&loadCache();
+  if(hot){ui.stage=S.done?'main':'welcome'}else ui.stage='connect';
+  render();
   try{
-    await BE.login();await syncAll();
-    ui.stage=S.done?'main':'welcome';render();
-    if(!liveBoot.started){liveBoot.started=true;
-      setInterval(()=>{if(document.hidden||ui.stage!=='main'||ui.chat||ui.sheet||ui.newCh)return;syncAll().then(ch=>{if(ch)render()}).catch(()=>{})},15000);
-      setInterval(()=>{if(!document.hidden&&BE.token)BE.rpc('heartbeat').catch(()=>{})},60000)}
-  }catch(e){console.error(e);ui.stage='error';ui.err=String((e&&e.message)||e);render()}
+    await BE.ensure();
+    const changed=await syncAll();
+    if(ui.stage==='connect'||ui.stage==='error'||(ui.stage==='welcome'&&S.done)){ui.stage=S.done?'main':'welcome';render()}
+    else if(changed&&canRender())render(true);
+    afterBoot();
+  }catch(e){
+    console.error(e);
+    if(hot){toast(t('connfail'));afterBoot();return}   // keep showing the saved data
+    ui.stage='error';ui.err=String((e&&e.message)||e);render()
+  }
 }
 
 /* ---------- boot ---------- */
