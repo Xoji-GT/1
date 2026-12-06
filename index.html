@@ -1086,7 +1086,7 @@ const logo=()=>`<div class="logo"><i>GT</i><span>Grow Together</span></div>`;
 
 function viewWelcome(){return `
  <div class="top">${logo()}${langSwitch()}</div>
- <div class="hero fade"><div style="position:relative"><span class="floaty" style="left:12%;top:6px"></span><span class="floaty" style="right:12%;top:24px;animation-delay:-1.4s"></span><span class="floaty" style="left:20%;top:112px;animation-delay:-2.6s"></span><span class="floaty" style="right:18%;top:124px;animation-delay:-3.5s"></span><div class="blob"><span><svg class="bi" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V22"/><path d="M24 26c0-7-5-12-14-12 0 8 5 12 14 12z"/><path d="M24 22c0-7 5-12 14-12 0 8-5 12-14 12z"/></svg></span></div></div><h1>${t('wh')}</h1><p>${t('wp',{n:Q.length})}</p></div>
+ <div class="hero fade"><div style="position:relative"><span class="floaty" style="left:12%;top:6px"></span><span class="floaty" style="right:12%;top:24px;animation-delay:-1.4s"></span><span class="floaty" style="left:20%;top:112px;animation-delay:-2.6s"></span><span class="floaty" style="right:18%;top:124px;animation-delay:-3.5s"></span><img class="hero-logo" src="gt_logo.jpg" alt="Grow Together" width="150" height="150"></div><h1>${t('wh')}</h1><p>${t('wp',{n:Q.length})}</p></div>
  <div class="steps fade" style="animation-delay:.08s">
   <div class="step"><b>1</b><span>${t('s1')}</span></div>
   <div class="step"><b>2</b><span>${t('s2')}</span></div>
