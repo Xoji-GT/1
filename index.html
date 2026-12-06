@@ -1158,7 +1158,7 @@ function viewDiscover(){
   const fl=['all','goal','level','time','online'].map(f=>`<button class="chip ${F===f?'on':''}" data-act="filter" data-v="${f}">${t('f_'+f)}</button>`).join('');
   return `<div class="top">${logo()}${langSwitch()}</div>
    <div class="pagehead"><h1>${t('matches')}</h1><p class="mute" id="disc-n">${t('disc_sub',{n:list.length})}</p></div>
-   ${LIVE&&!G.v2?`<div class="done-note lost" style="margin-bottom:12px">${t('v2warn')}</div>`:''}${S.banned?`<div class="done-note lost" style="margin-bottom:12px">${t('banned')}</div>`:''}${bannerHtml()}${headsUp()}${ckCard()}
+   ${LIVE&&!G.v2?`<div class="done-note lost" style="margin-bottom:12px">${t('v2warn')}</div>`:''}${S.banned?`<div class="done-note lost" style="margin-bottom:12px">${t('banned')}</div>`:''}${bannerHtml()}
    <div class="filters">${fl}</div>
    <div id="disc">${discoverBody(list)}</div>
    ${LIVE?`<div class="card invite" style="margin-top:22px"><b>${t('invite')}</b><p class="mute small">${t('firstone')}</p><button class="btn pri" data-act="inviteOpen">${t('invite')}</button></div>`:''}`}
@@ -3439,5 +3439,6 @@ else{
   render();
 }
 </script>
+<script src="musobaqa.js"></script>
 </body>
 </html>
