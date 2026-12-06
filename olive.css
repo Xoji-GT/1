@@ -148,3 +148,67 @@ body.scrolled .top{background:rgba(250,246,234,.62);box-shadow:0 1px 0 rgba(255,
   #nav .in{background:rgba(255,253,245,.6)}
 }
 .av{background:hsl(var(--h) 16% 42%)}
+
+/* ===== Prototip ko'rinishi (Topish, Hamrohlar, chat, Musobaqa) ===== */
+/* yozuv: og'ir 800/850 o'rniga 600 */
+.pagehead h1,.hero h1,.q h2{font-weight:700;letter-spacing:-.8px}
+h2,h3,.stu h3,.item h3,.ch h3,.btn,.chip,.tag,.sec,#nav button,.logo{font-weight:600!important}
+.sec{letter-spacing:.4px;font-size:11.5px;text-transform:none;font-size:13px;color:var(--mute)}
+/* tugmalar: dumaloq "pill" */
+.btn{border-radius:999px;font-weight:500!important}
+.btn.sm{border-radius:999px;height:34px;padding:0 14px}
+.chip{border-radius:999px}
+/* chiziqli ikonkalar */
+.si{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.icon{border-radius:50%}
+/* avatarlar: dumaloq, och rang, to'q harf */
+.av{border-radius:50%!important;background-color:hsl(var(--h) 30% 86%);background-size:cover;background-position:center;color:hsl(var(--h) 28% 28%);font-weight:600;box-shadow:none}
+.av.sm{width:36px;height:36px;font-size:15px}
+.av:not(.lg):not(.sm){width:42px;height:42px;font-size:17px}
+/* foiz doirachalari va bezaklar yo'q */
+.ring,.stu .badge,.swipehint,.floaty,.stage .big,.emos,.fire:empty{display:none!important}
+.mi:empty,.empty big:empty{display:none}
+.stu.best::after{display:none}
+
+/* Topish kartasi */
+.pgrid{display:grid;gap:12px}
+@media (min-width:700px){.pgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+.pc{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,.55)}
+.pc-h{display:flex;gap:12px;align-items:center}
+.pc-n{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:6px}
+.pc-on{width:6px;height:6px;border-radius:50%;background:#5B8A2E;display:inline-block}
+.pc-m{color:#6B6A55;font-size:12.5px;margin-top:1px}
+.pc-tag{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#3F4A16;border:1px solid #C9CFA2;background:#E6E9C9;border-radius:999px;padding:3px 8px}
+.pc-tag .si{width:13px;height:13px}
+.pc-q{margin:0;font-size:15.5px;font-weight:500;line-height:1.45;letter-spacing:-.1px;color:#2B2E1A}
+.pc-why{color:#6B6A55;font-size:12.5px;line-height:1.5}
+.pc-a{display:flex;gap:8px;margin-top:auto}
+.pc-a .btn{height:36px;padding:0 14px;font-size:14px}
+.pc-a .btn.pri{flex:1}
+.pc-a .btn:not(.pri){background:rgba(255,255,250,.35);color:#55543F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65)}
+
+/* Hamrohlar ro'yxati */
+.item{border-radius:16px;padding:12px 14px;gap:12px;border:1px solid rgba(255,255,255,.55)}
+.item h3{font-size:14.5px}
+.item .last{font-size:13px;color:#6B6A55}
+.pi-t{flex:none;align-self:flex-start;font-size:11.5px;color:#8A8870;margin-top:2px}
+.pi-a{display:flex;gap:8px;margin-top:10px}
+.pi-a .btn{height:32px}
+.pi-a .btn:not(.pri){background:rgba(255,255,250,.35);color:#55543F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65)}
+
+/* chat */
+.chat header .icon{width:36px;height:36px;background:rgba(255,253,245,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.msg{border-radius:18px;font-size:14.5px;line-height:1.45}
+.msg.me{border-bottom-right-radius:6px}.msg.them{border-bottom-left-radius:6px}
+#cform input{border-radius:999px}
+#cform button{border-radius:50%}
+
+/* Musobaqa kartalari */
+.ch{border-radius:16px;border:1px solid rgba(255,255,255,.55)}
+.ch h3{font-size:15px}
+.bar,.prog{height:6px}
+.seg2{border-radius:999px;padding:4px}
+.seg2 button{border-radius:999px}
+.pc-a .btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pc-h{flex-wrap:wrap}
+.pc-h .grow{min-width:120px}

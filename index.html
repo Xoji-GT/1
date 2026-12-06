@@ -585,10 +585,10 @@ nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 14px calc(va
 <div id="layer"></div>
 <section class="chat" id="chat" hidden>
   <header>
-    <button class="icon" data-act="closeChat" aria-label="Back">←</button>
+    <button class="icon" data-act="closeChat" aria-label="Back"><svg class="si" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div id="chead" class="row grow"></div>
-    <button class="icon" data-act="planOpen" id="planbtn" aria-label="Plan">🧭</button>
-    <button class="icon" data-act="newch" id="chbtn" aria-label="Challenge">⚔️</button>
+    <button class="icon" data-act="planOpen" id="planbtn" aria-label="Plan"><svg class="si" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
+    <button class="icon" data-act="newch" id="chbtn" aria-label="Challenge"><svg class="si" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg></button>
   </header>
   <div id="msgs"></div>
   <div id="chips"></div>
@@ -635,7 +635,7 @@ en:{
  discover:"Discover",partners:"Partners",challenges:"Challenges",me:"Me",
  matches:"Your matches",ranked:"{n} students ranked by compatibility",
  f_all:"All",f_goal:"Same goal",f_level:"Similar level",f_time:"Same time",f_online:"Online now",
- match:"match",best:"★ Best match",ask:"Ask to study together",pass:"Not for me",sent:"Request sent ✓",view:"View",
+ match:"match",best:"Best match",ask:"Ask to study together",pass:"Not for me",sent:"Request sent ✓",view:"View",
  g_goals:"Goals",g_level:"Level",g_schedule:"Schedule",g_style:"Study style",g_interests:"Interests",
  common:"What you have in common",nocommon:"Different strengths — you could balance each other.",
  aboutthem:"About",streak:"{n}-day streak",
@@ -649,7 +649,7 @@ en:{
  cwith:"Challenge with",ctype:"What to do",ctarget:"Target",cdays:"Duration (days)",cmode:"Mode",
  race:"Race — first to finish wins",team:"Team — both must finish",send:"Send challenge",
  left:"{n}d left",ends:"Ended",you:"You",log:"Log progress",
- won:"🏆 You won! +{x} XP",lost:"They got there first. +{x} XP for trying",teamdone:"🎉 Team goal reached! +{x} XP",expired:"Time ran out — try a shorter goal next time",
+ won:"You won! +{x} XP",lost:"They got there first. +{x} XP for trying",teamdone:"Team goal reached! +{x} XP",expired:"Time ran out — try a shorter goal next time",
  w_words:"New words",w_listen:"Listening sessions",w_speak:"Speaking minutes",w_write:"Essays written",w_streak:"Study days",
  u_words:"words",u_listen:"sessions",u_speak:"min",u_write:"essays",u_streak:"days",
  myanswers:"My study profile",retake:"Retake survey",language:"Language",showhidden:"Show hidden students again",reset:"Reset app data",reset2:"Tap again to confirm",
@@ -657,7 +657,7 @@ en:{
  xp:"{n} XP",stage0:"Seed",stage1:"Sprout",stage2:"Sapling",stage3:"Tree",stage4:"Forest",tonext:"{n} XP to {s}",maxed:"Fully grown!",
  accepted:"{n} accepted your request!",sentt:"Request sent to {n}",chst:"Challenge started with {n}",
  hello:"Hi {me}! I saw we're both into {goal}. When do you usually study?",
- sys:"⚔️ New challenge: {t} {u} in {d} days · {m}",
+ sys:"New challenge: {t} {u} in {d} days · {m}",
  mr:"Race",mt:"Team",
  connecting:"Connecting…",connfail:"Could not connect. Please close and reopen GT.",retry:"Try again",err:"Something went wrong. Please try again.",
  invite:"Invite classmates",invitetext:"Join me on GT — find a study partner and grow together!",
@@ -677,7 +677,7 @@ en:{
  xp1:"Finish the survey",xp2:"A study partner accepts (each time)",xp3:"Win a challenge",xp4:"Lose a challenge (for trying)",xp5:"Finish a team challenge",xp6:"A friend joins through your link",
  xpstages:"Growth stages",xpnow:"You have {n} XP",
  fbmenu:"Feedback & support",fbtitle:"Feedback & support",fbsub:"Found a bug, have an idea or a question? Tell us — we read everything.",
- fk_idea:"💡 Idea",fk_bug:"🐞 Bug",fk_question:"❓ Question",fk_other:"💬 Other",fbph:"Write your message…",fbsend:"Send",fbthanks:"Thank you! We got your message 🙌",fbchat:"Write to us in Telegram",
+ fk_idea:"Idea",fk_bug:"Bug",fk_question:"Question",fk_other:"Other",fbph:"Write your message…",fbsend:"Send",fbthanks:"Thank you! We got your message ",fbchat:"Write to us in Telegram",
  invtitle:"Invite friends",invsub:"Share your personal link. When a friend joins and finishes the survey, you get +25 XP.",invshare:"Send to a friend",invcopy:"Copy link",invcopied:"Link copied ✓",
  invlist:"Friends you invited",invnone:"Nobody yet — share your link!",invdone:"joined",invwait:"hasn’t finished the survey",invcount:"{n} invited",invnobot:"Your personal link is not ready yet. Please try again in a moment.",
  notif:"Telegram notifications",notifon:"On — we message you about requests and replies",notifoff:"Off",
@@ -688,29 +688,29 @@ en:{
  w_math:"Math problems",u_math:"problems",w_mother:"Mother-tongue exercises",u_mother:"exercises",w_history:"History topics",u_history:"topics",w_science:"Science tests",u_science:"tests",w_quiz:"Quiz questions",u_quiz:"questions",
  w_code:"Coding tasks",u_code:"tasks",w_ai:"AI practice sessions",u_ai:"sessions",w_project:"Project steps",u_project:"steps",
  w_early:"Early-bird days",u_early:"days",w_nophone:"Phone-free study days",u_nophone:"days",w_focus:"Focus minutes",u_focus:"min",w_pages:"Book pages",u_pages:"pages",w_teach:"Topics taught to a friend",u_teach:"topics",
- rs_greet:["Hey! Great to match with you 🙌","Hi! Happy we matched 😊"],
+ rs_greet:["Hey! Great to match with you ","Hi! Happy we matched "],
  rs_time:["I study best in the {slot}. You?","Mostly in the {slot}, but I can adjust!"],
- rs_chal:["I'm in! Send it and let's go 🔥","Challenge accepted 😎 loser buys chai"],
+ rs_chal:["I'm in! Send it and let's go ","Challenge accepted loser buys chai"],
  rs_exam:["I'm preparing hard — mock tests every weekend. Join me?","Still a few months to go, but I'm trying to study daily."],
  disc_sub:"{n} students with a 75%+ match",disc_none:"No 75%+ matches yet",disc_none_d:"GT only shows people who really fit you. New students join every day — invite friends, or look someone up by name in Community.",findppl:"Find someone by name",
  editprof:"Edit profile",nick:"Nickname",nickph:"letters, numbers, _",nickhint:"3–20 characters. This is how people tell you apart from others with the same name.",city:"City",school:"School / university",schoolph:"e.g. WIUT, School 12",saveprof:"Save",profsaved:"Profile saved ✓",nickfree:"Available ✓",nicktaken:"Already taken",nickbad:"Use 3–20 letters, numbers or _",
  b_founder:"Founder",b_mod:"Moderator",b_star:"Star student",
- ck_title:"Daily check-in",ck_sub:"Open GT every day to grow your streak",ck_btn:"Check in",ck_done:"Checked in today ✓",ck_streak:"{n}-day streak",ck_gain:"+{n} XP · {s}-day streak 🔥",
+ ck_title:"Daily check-in",ck_sub:"Open GT every day to grow your streak",ck_btn:"Check in",ck_done:"Checked in today ✓",ck_streak:"{n}-day streak",ck_gain:"+{n} XP · {s}-day streak ",
  c_1v1:"With a partner",c_group:"Group",c_custom:"My own",cname:"Challenge name",cnameph:"e.g. Gym visits",cunit:"What do you count?",cunitph:"e.g. visits",cpick:"Quick ideas",cown:"Or type your own",ctargetin:"Your number",cdaysin:"Your days",
  id_gym:"Gym",id_run:"Running",id_water:"Water",id_book:"Read a book",id_med:"Meditate",id_sleep:"Sleep early",id_draw:"Draw",
  u_gym:"visits",u_run:"km",u_water:"glasses",u_book:"pages",u_med:"sessions",u_sleep:"nights",u_draw:"drawings",
  lg_title:"Log progress",lg_add:"Add",lg_sub:"Remove",lg_set:"Set my total",lg_amount:"Amount",lg_note:"Note (optional)",lg_save:"Save",lg_undo:"Undo last entry",lg_hist:"Activity",lg_none:"Nothing logged yet.",
- lg_pace:"About {n} {u} a day to finish on time",lg_ahead:"You are ahead of the pace 🔥",lg_behind:"A little behind — you can catch up!",
- lg_end:"End this challenge",lg_end2:"Tap again to end it",lg_cancel:"Withdraw invitation",lg_rematch:"Rematch",lg_added:"+{n} saved",lg_removed:"{n} removed",lg_setok:"Total is now {n}",lg_undone:"Last entry undone ↩",lg_full:"You already reached the goal",lg_cancelled:"Challenge ended",lg_total:"Your total",lg_big:"The goal is {n} — try a smaller number",
- ewon:"⏰ Time is up — you were ahead! +{x} XP",elost:"⏰ Time is up — they were ahead. +{x} XP for trying",eteam:"⏰ Time is up — you both passed halfway. +{x} XP",cancelled:"Challenge ended",
+ lg_pace:"About {n} {u} a day to finish on time",lg_ahead:"You are ahead of the pace ",lg_behind:"A little behind — you can catch up!",
+ lg_end:"End this challenge",lg_end2:"Tap again to end it",lg_cancel:"Withdraw invitation",lg_rematch:"Rematch",lg_added:"+{n} saved",lg_removed:"{n} removed",lg_setok:"Total is now {n}",lg_undone:"Last entry undone ",lg_full:"You already reached the goal",lg_cancelled:"Challenge ended",lg_total:"Your total",lg_big:"The goal is {n} — try a smaller number",
+ ewon:"Time is up — you were ahead! +{x} XP",elost:"Time is up — they were ahead. +{x} XP for trying",eteam:"Time is up — you both passed halfway. +{x} XP",cancelled:"Challenge ended",
  g_title:"Group challenges",g_new:"Start a group challenge",g_sub:"Open to everyone. Join, log your progress, climb the leaderboard and chat together.",
- g_none:"No group challenges yet.\nStart the first one — reading, gym, coding… anyone can join!",g_members:"{n} joined",g_join:"Join challenge",g_leave:"Leave",g_joined:"You joined 🎉",g_left:"You left the challenge",
+ g_none:"No group challenges yet.\nStart the first one — reading, gym, coding… anyone can join!",g_members:"{n} joined",g_join:"Join challenge",g_leave:"Leave",g_joined:"You joined ",g_left:"You left the challenge",
  g_lb:"Leaderboard",g_chat:"Group chat",g_share:"Invite people",g_by:"by {n}",g_close:"Close challenge",g_close2:"Tap again to close",g_closed:"Closed",g_ended:"Finished",g_full:"Full",
  g_gname:"Challenge name",g_gnameph:"e.g. Read a book in 30 days",g_gdesc:"Description (optional)",g_gdescph:"What are the rules? Why should people join?",g_gmax:"Max people",g_create:"Create challenge",g_goal:"Goal for each person",
- g_done:"Goal reached! +100 XP 🎉",g_mine:"My challenges",g_open:"Open to join",g_past:"Finished",g_donen:"{n} reached the goal",g_you:"you",g_made:"Challenge created 🎉",g_link:"Link copied ✓",g_days:"Days",
+ g_done:"Goal reached! +100 XP ",g_mine:"My challenges",g_open:"Open to join",g_past:"Finished",g_donen:"{n} reached the goal",g_you:"you",g_made:"Challenge created ",g_link:"Link copied ✓",g_days:"Days",
  community:"Community",cm_sub:"Chat with everyone, ask for advice, share your wins.",
  room_lounge:"Lounge",room_lounge_d:"Say hi and chat about anything",room_advice:"Ask & advise",room_advice_d:"Study questions, tips, exam advice",room_wins:"Wins",room_wins_d:"Share your progress and celebrate",room_resources:"Resources",room_resources_d:"Books, links and notes worth sharing",
- people:"Find people",peopleph:"Search by name or @nickname",nores:"Nobody found",lbtitle:"Top students",lbsub:"Ranked by XP",cm_rules:"Be kind. No spam. Study first 🌱",noroom:"Be the first to write here 👋",
+ people:"Find people",peopleph:"Search by name or @nickname",nores:"Nobody found",lbtitle:"Top students",lbsub:"Ranked by XP",cm_rules:"Be kind. No spam. Study first ",noroom:"Be the first to write here ",
  reply:"Reply",copy:"Copy",copied:"Copied ✓",del:"Delete",delmsg:"Deleted message",replying:"Replying to {n}",report_msg:"Report this person",
  ceo:"Founder panel",ceo_ov:"Overview",ceo_users:"Students",ceo_pairs:"Partners",ceo_fb:"Feedback",ceo_rep:"Reports",ceo_bc:"Announce",
  k_users:"Students",k_surveyed:"Finished the survey",k_new24:"Joined today",k_new7:"Joined this week",k_act24:"Active in 24h",k_act7:"Active in 7 days",k_online:"Online now",k_pairs:"Partner pairs",k_reqp:"Waiting requests",k_msgs24:"Messages today",k_msgs:"Messages total",k_room24:"Community posts today",k_chact:"Active challenges",k_chdone:"Finished challenges",k_gch:"Open group challenges",k_gm:"Group participants",k_fbnew:"New feedback",k_rep:"Reports",k_inv:"Joined by invite",
@@ -722,7 +722,7 @@ en:{
  fb_mine:"Your messages",fb_reply:"Reply from the GT team",
  e_nick_taken:"That nickname is taken.",e_nick_cooldown:"You can change your nickname once a week.",e_bad_nick:"Nickname: 3–20 letters, numbers or _",e_nick_reserved:"That nickname is reserved.",e_muted:"You are muted for a while.",e_full:"This challenge is full.",e_closed:"This challenge is closed.",e_duplicate:"You just sent that.",e_no_change:"Nothing to change.",e_nothing_to_undo:"Nothing to undo.",e_bad_amount:"Enter a valid number.",e_not_active:"This challenge is not active.",e_expired:"This challenge has ended.",e_bad_title:"Give your challenge a name (3+ letters).",e_not_admin:"Only the founder can do this.",e_g_too_many:"You are in too many open group challenges (or started 3 already).",e_no_access:"You are not allowed here.",e_bad_unit:"Unit is too long.",e_bad_target:"Check the target number.",e_bad_days:"Check the number of days.",
  g_newb:"New group",v2warn:"The database update is missing — ask the app admin to run 5-update2.sql in Supabase.",
- rs_misc:["Sounds good!","Haha yes, exactly 😄","Let's do it together 💪","Nice! Tell me more.","Agreed — let's keep each other on track."]
+ rs_misc:["Sounds good!","Haha yes, exactly ","Let's do it together ","Nice! Tell me more.","Agreed — let's keep each other on track."]
 },
 uz:{
  tagline:"Maqsadingizni tushunadigan o‘quv hamrohini toping.",
@@ -735,7 +735,7 @@ uz:{
  discover:"Topish",partners:"Hamrohlar",challenges:"Musobaqalar",me:"Men",
  matches:"Sizga mos o‘quvchilar",ranked:"{n} ta o‘quvchi moslik bo‘yicha saralangan",
  f_all:"Hammasi",f_goal:"Maqsad bir xil",f_level:"Daraja yaqin",f_time:"Vaqt mos",f_online:"Hozir onlayn",
- match:"moslik",best:"★ Eng mos",ask:"Birga o‘qishni taklif qilish",pass:"Menga mos emas",sent:"Taklif yuborildi ✓",view:"Ko‘rish",
+ match:"moslik",best:"Eng mos",ask:"Birga o‘qishni taklif qilish",pass:"Menga mos emas",sent:"Taklif yuborildi ✓",view:"Ko‘rish",
  g_goals:"Maqsadlar",g_level:"Daraja",g_schedule:"Jadval",g_style:"O‘qish uslubi",g_interests:"Qiziqishlar",
  common:"Sizda umumiy jihatlar",nocommon:"Kuchli tomonlaringiz boshqacha — bir-biringizni to‘ldirasiz.",
  aboutthem:"Haqida",streak:"{n} kunlik seriya",
@@ -749,7 +749,7 @@ uz:{
  cwith:"Kim bilan",ctype:"Nima qilamiz",ctarget:"Maqsad",cdays:"Muddat (kun)",cmode:"Rejim",
  race:"Poyga — birinchi tugatgan yutadi",team:"Jamoa — ikkalangiz ham tugatishingiz kerak",send:"Musobaqa yuborish",
  left:"{n} kun qoldi",ends:"Tugadi",you:"Siz",log:"Natijani kiritish",
- won:"🏆 Siz yutdingiz! +{x} XP",lost:"Hamroh birinchi bo‘ldi. Harakat uchun +{x} XP",teamdone:"🎉 Jamoa maqsadi bajarildi! +{x} XP",expired:"Vaqt tugadi — keyingi safar qisqaroq maqsad qo‘ying",
+ won:"Siz yutdingiz! +{x} XP",lost:"Hamroh birinchi bo‘ldi. Harakat uchun +{x} XP",teamdone:"Jamoa maqsadi bajarildi! +{x} XP",expired:"Vaqt tugadi — keyingi safar qisqaroq maqsad qo‘ying",
  w_words:"Yangi so‘zlar",w_listen:"Listening mashqlari",w_speak:"Speaking daqiqalari",w_write:"Yozilgan insholar",w_streak:"O‘qigan kunlar",
  u_words:"ta so‘z",u_listen:"ta mashq",u_speak:"daq",u_write:"ta insho",u_streak:"kun",
  myanswers:"Mening o‘quv profilim",retake:"So‘rovnomani qayta o‘tish",language:"Til",showhidden:"Yashirilgan o‘quvchilarni qaytarish",reset:"Barcha ma’lumotni tozalash",reset2:"Tasdiqlash uchun yana bosing",
@@ -757,7 +757,7 @@ uz:{
  xp:"{n} XP",stage0:"Urug‘",stage1:"Nihol",stage2:"Ko‘chat",stage3:"Daraxt",stage4:"O‘rmon",tonext:"{s} gacha {n} XP",maxed:"To‘liq o‘sdingiz!",
  accepted:"{n} taklifingizni qabul qildi!",sentt:"{n} ga taklif yuborildi",chst:"{n} bilan musobaqa boshlandi",
  hello:"Salom {me}! Ikkalamiz ham {goal} bilan shug‘ullanarkanmiz. Odatda qachon o‘qiysan?",
- sys:"⚔️ Yangi musobaqa: {d} kunda {t} {u} · {m}",
+ sys:"Yangi musobaqa: {d} kunda {t} {u} · {m}",
  mr:"Poyga",mt:"Jamoa",
  connecting:"Ulanmoqda…",connfail:"Ulanib bo‘lmadi. GT ni yopib, qayta oching.",retry:"Qayta urinish",err:"Xatolik yuz berdi. Qayta urinib ko‘ring.",
  invite:"Sinfdoshlarni taklif qiling",invitetext:"GT da menga qo‘shiling — o‘quv hamroh toping, birga o‘sing!",
@@ -777,7 +777,7 @@ uz:{
  xp1:"So‘rovnomani to‘ldirish",xp2:"Hamroh taklifi qabul qilinsa (har safar)",xp3:"Musobaqada g‘alaba",xp4:"Musobaqada yutqazsangiz (harakat uchun)",xp5:"Jamoaviy musobaqani tugatish",xp6:"Do‘stingiz havolangiz orqali qo‘shilsa",
  xpstages:"O‘sish bosqichlari",xpnow:"Sizda {n} XP bor",
  fbmenu:"Fikr va yordam",fbtitle:"Fikr va yordam",fbsub:"Xato topdingizmi, taklifingiz yoki savolingiz bormi? Yozing — hammasini o‘qiymiz.",
- fk_idea:"💡 Taklif",fk_bug:"🐞 Xato",fk_question:"❓ Savol",fk_other:"💬 Boshqa",fbph:"Xabaringizni yozing…",fbsend:"Yuborish",fbthanks:"Rahmat! Xabaringiz bizga yetdi 🙌",fbchat:"Telegramda yozish",
+ fk_idea:"Taklif",fk_bug:"Xato",fk_question:"Savol",fk_other:"Boshqa",fbph:"Xabaringizni yozing…",fbsend:"Yuborish",fbthanks:"Rahmat! Xabaringiz bizga yetdi ",fbchat:"Telegramda yozish",
  invtitle:"Do‘stlarni taklif qiling",invsub:"Shaxsiy havolangizni yuboring. Do‘stingiz qo‘shilib, so‘rovnomani to‘ldirsa, sizga +25 XP beriladi.",invshare:"Do‘stga yuborish",invcopy:"Havolani nusxalash",invcopied:"Havola nusxalandi ✓",
  invlist:"Siz taklif qilganlar",invnone:"Hozircha hech kim yo‘q — havolani yuboring!",invdone:"qo‘shildi",invwait:"hali so‘rovnomani to‘ldirmagan",invcount:"{n} kishi taklif qilingan",invnobot:"Shaxsiy havola hali tayyor emas. Birozdan keyin qayta urinib ko‘ring.",
  notif:"Telegram bildirishnomalari",notifon:"Yoqilgan — takliflar va javoblar haqida xabar beramiz",notifoff:"O‘chirilgan",
@@ -788,29 +788,29 @@ uz:{
  w_math:"Matematika masalalari",u_math:"ta masala",w_mother:"Ona tili mashqlari",u_mother:"ta mashq",w_history:"Tarix mavzulari",u_history:"ta mavzu",w_science:"Fan testlari (kimyo, biologiya, fizika)",u_science:"ta test",w_quiz:"Test savollari",u_quiz:"ta savol",
  w_code:"Kod masalalari",u_code:"ta masala",w_ai:"AI bilan mashqlar",u_ai:"ta mashq",w_project:"Loyiha qadamlari",u_project:"ta qadam",
  w_early:"Erta turish kunlari",u_early:"kun",w_nophone:"Telefonsiz o‘qish kunlari",u_nophone:"kun",w_focus:"Diqqat daqiqalari",u_focus:"daq",w_pages:"Kitob sahifalari",u_pages:"bet",w_teach:"Do‘stga o‘rgatilgan mavzular",u_teach:"ta mavzu",
- rs_greet:["Salom! Mos kelganimizdan xursandman 🙌","Assalomu alaykum! Tanishganimdan xursandman 😊"],
+ rs_greet:["Salom! Mos kelganimizdan xursandman ","Assalomu alaykum! Tanishganimdan xursandman "],
  rs_time:["Men asosan {slot} o‘qiyman. Sen-chi?","Ko‘pincha {slot}, lekin moslasha olaman!"],
- rs_chal:["Qo‘shilaman! Yubor, boshladik 🔥","Musobaqa qabul 😎 yutqazgan choy beradi"],
+ rs_chal:["Qo‘shilaman! Yubor, boshladik ","Musobaqa qabul yutqazgan choy beradi"],
  rs_exam:["Qattiq tayyorlanyapman — har haftaoxiri mock test. Qo‘shilasanmi?","Hali bir necha oy bor, lekin har kuni o‘qishga harakat qilyapman."],
  disc_sub:"{n} ta o‘quvchi, moslik 75%+",disc_none:"75%+ mos o‘quvchi hali yo‘q",disc_none_d:"GT faqat sizga haqiqatan mos odamlarni ko‘rsatadi. Har kuni yangi o‘quvchilar qo‘shiladi — do‘stlarni taklif qiling yoki Hamjamiyatda ism bo‘yicha qidiring.",findppl:"Ism bo‘yicha qidirish",
  editprof:"Profilni tahrirlash",nick:"Taxallus",nickph:"harf, raqam, _",nickhint:"3–20 belgi. Ismi bir xil odamlardan ajralib turishingiz uchun.",city:"Shahar",school:"Maktab / universitet",schoolph:"masalan, WIUT, 12-maktab",saveprof:"Saqlash",profsaved:"Profil saqlandi ✓",nickfree:"Bo‘sh ✓",nicktaken:"Band",nickbad:"3–20 ta harf, raqam yoki _ kiriting",
  b_founder:"Asoschi",b_mod:"Moderator",b_star:"Yulduz o‘quvchi",
- ck_title:"Kundalik belgilanish",ck_sub:"Har kuni GT ga kiring — seriya o‘sadi",ck_btn:"Belgilash",ck_done:"Bugun belgilandi ✓",ck_streak:"{n} kunlik seriya",ck_gain:"+{n} XP · {s} kunlik seriya 🔥",
+ ck_title:"Kundalik belgilanish",ck_sub:"Har kuni GT ga kiring — seriya o‘sadi",ck_btn:"Belgilash",ck_done:"Bugun belgilandi ✓",ck_streak:"{n} kunlik seriya",ck_gain:"+{n} XP · {s} kunlik seriya ",
  c_1v1:"Hamroh bilan",c_group:"Guruh",c_custom:"O‘zimniki",cname:"Musobaqa nomi",cnameph:"masalan, Zalga borish",cunit:"Nimani sanaysiz?",cunitph:"masalan, marta",cpick:"Tayyor g‘oyalar",cown:"Yoki o‘zingiz yozing",ctargetin:"O‘z sonim",cdaysin:"O‘z kunlarim",
  id_gym:"Sport zali",id_run:"Yugurish",id_water:"Suv ichish",id_book:"Kitob o‘qish",id_med:"Meditatsiya",id_sleep:"Erta uxlash",id_draw:"Rasm chizish",
  u_gym:"marta",u_run:"km",u_water:"stakan",u_book:"bet",u_med:"seans",u_sleep:"kecha",u_draw:"rasm",
  lg_title:"Natijani yozish",lg_add:"Qo‘shish",lg_sub:"Ayirish",lg_set:"Jami sonni belgilash",lg_amount:"Miqdor",lg_note:"Izoh (ixtiyoriy)",lg_save:"Saqlash",lg_undo:"Oxirgi yozuvni bekor qilish",lg_hist:"Faoliyat",lg_none:"Hali hech narsa yozilmagan.",
- lg_pace:"Vaqtida tugatish uchun kuniga taxminan {n} {u}",lg_ahead:"Siz tezlikdan oldindasiz 🔥",lg_behind:"Biroz orqadasiz — yetib olasiz!",
- lg_end:"Musobaqani tugatish",lg_end2:"Tugatish uchun yana bosing",lg_cancel:"Taklifni qaytarib olish",lg_rematch:"Revansh",lg_added:"+{n} saqlandi",lg_removed:"{n} ayirildi",lg_setok:"Jami endi {n}",lg_undone:"Oxirgi yozuv bekor qilindi ↩",lg_full:"Maqsadga allaqachon yetgansiz",lg_cancelled:"Musobaqa tugatildi",lg_total:"Sizning jami natijangiz",lg_big:"Maqsad {n} — kichikroq son kiriting",
- ewon:"⏰ Vaqt tugadi — siz oldinda edingiz! +{x} XP",elost:"⏰ Vaqt tugadi — hamrohingiz oldinda edi. Harakat uchun +{x} XP",eteam:"⏰ Vaqt tugadi — ikkovingiz yarmidan o‘tdingiz. +{x} XP",cancelled:"Musobaqa tugatildi",
+ lg_pace:"Vaqtida tugatish uchun kuniga taxminan {n} {u}",lg_ahead:"Siz tezlikdan oldindasiz ",lg_behind:"Biroz orqadasiz — yetib olasiz!",
+ lg_end:"Musobaqani tugatish",lg_end2:"Tugatish uchun yana bosing",lg_cancel:"Taklifni qaytarib olish",lg_rematch:"Revansh",lg_added:"+{n} saqlandi",lg_removed:"{n} ayirildi",lg_setok:"Jami endi {n}",lg_undone:"Oxirgi yozuv bekor qilindi ",lg_full:"Maqsadga allaqachon yetgansiz",lg_cancelled:"Musobaqa tugatildi",lg_total:"Sizning jami natijangiz",lg_big:"Maqsad {n} — kichikroq son kiriting",
+ ewon:"Vaqt tugadi — siz oldinda edingiz! +{x} XP",elost:"Vaqt tugadi — hamrohingiz oldinda edi. Harakat uchun +{x} XP",eteam:"Vaqt tugadi — ikkovingiz yarmidan o‘tdingiz. +{x} XP",cancelled:"Musobaqa tugatildi",
  g_title:"Guruh musobaqalari",g_new:"Guruh musobaqasini boshlash",g_sub:"Hamma uchun ochiq. Qo‘shiling, natijangizni yozing, reytingda ko‘tariling va birga suhbatlashing.",
- g_none:"Hali guruh musobaqalari yo‘q.\nBirinchisini boshlang — kitob o‘qish, sport, coding… istagan kishi qo‘shiladi!",g_members:"{n} kishi qo‘shilgan",g_join:"Qo‘shilish",g_leave:"Chiqish",g_joined:"Qo‘shildingiz 🎉",g_left:"Musobaqadan chiqdingiz",
+ g_none:"Hali guruh musobaqalari yo‘q.\nBirinchisini boshlang — kitob o‘qish, sport, coding… istagan kishi qo‘shiladi!",g_members:"{n} kishi qo‘shilgan",g_join:"Qo‘shilish",g_leave:"Chiqish",g_joined:"Qo‘shildingiz ",g_left:"Musobaqadan chiqdingiz",
  g_lb:"Reyting",g_chat:"Guruh chati",g_share:"Odamlarni taklif qilish",g_by:"{n} tomonidan",g_close:"Musobaqani yopish",g_close2:"Yopish uchun yana bosing",g_closed:"Yopilgan",g_ended:"Tugagan",g_full:"To‘lgan",
  g_gname:"Musobaqa nomi",g_gnameph:"masalan, 30 kunda kitob o‘qish",g_gdesc:"Tavsif (ixtiyoriy)",g_gdescph:"Qoidalar qanday? Nega qo‘shilish kerak?",g_gmax:"Maksimal odam soni",g_create:"Musobaqani yaratish",g_goal:"Har bir kishi uchun maqsad",
- g_done:"Maqsadga erishdingiz! +100 XP 🎉",g_mine:"Mening musobaqalarim",g_open:"Qo‘shilish mumkin",g_past:"Tugagan",g_donen:"{n} kishi maqsadga yetdi",g_you:"siz",g_made:"Musobaqa yaratildi 🎉",g_link:"Havola nusxalandi ✓",g_days:"Kun",
+ g_done:"Maqsadga erishdingiz! +100 XP ",g_mine:"Mening musobaqalarim",g_open:"Qo‘shilish mumkin",g_past:"Tugagan",g_donen:"{n} kishi maqsadga yetdi",g_you:"siz",g_made:"Musobaqa yaratildi ",g_link:"Havola nusxalandi ✓",g_days:"Kun",
  community:"Hamjamiyat",cm_sub:"Hamma bilan suhbat, maslahat so‘rang, yutuqlaringizni ulashing.",
  room_lounge:"Umumiy xona",room_lounge_d:"Salomlashing, istalgan mavzuda gaplashing",room_advice:"Savol va maslahat",room_advice_d:"Dars savollari, maslahatlar, imtihon haqida",room_wins:"Yutuqlar",room_wins_d:"Natijalaringizni ulashing, birga quvoning",room_resources:"Manbalar",room_resources_d:"Kitoblar, havolalar, konspektlar",
- people:"Odamlarni topish",peopleph:"Ism yoki @taxallus bo‘yicha qidiring",nores:"Hech kim topilmadi",lbtitle:"Eng yaxshi o‘quvchilar",lbsub:"XP bo‘yicha",cm_rules:"Mehribon bo‘ling. Spam yo‘q. Avval o‘qish 🌱",noroom:"Bu yerda birinchi bo‘lib yozing 👋",
+ people:"Odamlarni topish",peopleph:"Ism yoki @taxallus bo‘yicha qidiring",nores:"Hech kim topilmadi",lbtitle:"Eng yaxshi o‘quvchilar",lbsub:"XP bo‘yicha",cm_rules:"Mehribon bo‘ling. Spam yo‘q. Avval o‘qish ",noroom:"Bu yerda birinchi bo‘lib yozing ",
  reply:"Javob berish",copy:"Nusxalash",copied:"Nusxalandi ✓",del:"O‘chirish",delmsg:"O‘chirilgan xabar",replying:"{n} ga javob",report_msg:"Shikoyat qilish",
  ceo:"Asoschi paneli",ceo_ov:"Umumiy",ceo_users:"O‘quvchilar",ceo_pairs:"Hamrohlar",ceo_fb:"Fikrlar",ceo_rep:"Shikoyatlar",ceo_bc:"E’lon",
  k_users:"O‘quvchilar",k_surveyed:"So‘rovnomani tugatgan",k_new24:"Bugun qo‘shilgan",k_new7:"Shu hafta qo‘shilgan",k_act24:"24 soatda faol",k_act7:"7 kunda faol",k_online:"Hozir onlayn",k_pairs:"Hamroh juftliklar",k_reqp:"Kutayotgan so‘rovlar",k_msgs24:"Bugungi xabarlar",k_msgs:"Jami xabarlar",k_room24:"Bugungi hamjamiyat xabarlari",k_chact:"Faol musobaqalar",k_chdone:"Tugagan musobaqalar",k_gch:"Ochiq guruh musobaqalari",k_gm:"Guruh ishtirokchilari",k_fbnew:"Yangi fikrlar",k_rep:"Shikoyatlar",k_inv:"Taklif orqali kelgan",
@@ -822,7 +822,7 @@ uz:{
  fb_mine:"Sizning xabarlaringiz",fb_reply:"GT jamoasidan javob",
  e_nick_taken:"Bu taxallus band.",e_nick_cooldown:"Taxallusni haftada bir marta o‘zgartirish mumkin.",e_bad_nick:"Taxallus: 3–20 ta harf, raqam yoki _",e_nick_reserved:"Bu taxallus band qilingan.",e_muted:"Siz vaqtincha jim qilingansiz.",e_full:"Bu musobaqa to‘lgan.",e_closed:"Bu musobaqa yopilgan.",e_duplicate:"Buni hozirgina yuborgansiz.",e_no_change:"O‘zgartirish kerak emas.",e_nothing_to_undo:"Bekor qiladigan narsa yo‘q.",e_bad_amount:"To‘g‘ri son kiriting.",e_not_active:"Bu musobaqa faol emas.",e_expired:"Bu musobaqa tugagan.",e_bad_title:"Musobaqaga nom bering (kamida 3 harf).",e_not_admin:"Buni faqat asoschi qila oladi.",e_g_too_many:"Siz juda ko‘p ochiq guruh musobaqalaridasiz (yoki 3 ta boshlab bo‘lgansiz).",e_no_access:"Bu yerga kirishga ruxsat yo‘q.",e_bad_unit:"Birlik juda uzun.",e_bad_target:"Maqsad sonini tekshiring.",e_bad_days:"Kunlar sonini tekshiring.",
  g_newb:"Yangi guruh",v2warn:"Ma’lumotlar bazasi yangilanmagan — ilova adminidan Supabase’da 5-update2.sql ni ishga tushirishni so‘rang.",
- rs_misc:["Zo‘r ekan!","Ha, aynan shunday 😄","Birga qilamiz 💪","Qiziq! Yana ayt.","Kelishdik — bir-birimizni rejada ushlab turamiz."]
+ rs_misc:["Zo‘r ekan!","Ha, aynan shunday ","Birga qilamiz ","Qiziq! Yana ayt.","Kelishdik — bir-birimizni rejada ushlab turamiz."]
 }};
 const L = o => (o && (o[S.lang] || o.en)) || '';
 const t = (k,v)=>{let s=(T[S.lang][k]??T.en[k]??k); if(typeof s!=='string')return s; if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]); return s};
@@ -830,94 +830,94 @@ const t = (k,v)=>{let s=(T[S.lang][k]??T.en[k]??k); if(typeof s!=='string')retur
 /* ---------- survey definition ---------- */
 const Q = [
  {id:'goal',multi:0,groups:['lang','subj','tech'],en:"What are you preparing for?",uz:"Nimaga tayyorlanyapsiz?",opts:[
-  {g:'lang',v:'ielts',i:'🎯',en:'IELTS',uz:'IELTS'},
-  {g:'lang',v:'multi',i:'📜',en:'National certificate — English (Multi Level)',uz:'Milliy sertifikat — ingliz tili (Multi Level)'},
-  {g:'lang',v:'general',i:'📚',en:'General English',uz:'Umumiy ingliz tili'},
-  {g:'lang',v:'speaking',i:'🗣️',en:'Speaking fluency',uz:'Ravon gapirish'},
-  {g:'lang',v:'arabic',i:'🕌',en:'Arabic language',uz:'Arab tili'},
-  {g:'lang',v:'otherlang',i:'🌍',en:'Another language (Russian, German, Korean…)',uz:'Boshqa chet tili (rus, nemis, koreys…)'},
-  {g:'subj',v:'math',i:'➗',en:'Mathematics (certificate / university entry)',uz:'Matematika (milliy sertifikat / DTM)'},
-  {g:'subj',v:'mother',i:'📝',en:'Mother tongue & literature',uz:'Ona tili va adabiyot'},
-  {g:'subj',v:'history',i:'🏛️',en:'History',uz:'Tarix'},
-  {g:'subj',v:'science',i:'🧪',en:'Chemistry / Biology / Physics',uz:'Kimyo / Biologiya / Fizika'},
-  {g:'subj',v:'dtm',i:'🎓',en:'University entrance exams (general)',uz:'Universitetga kirish imtihonlari (umumiy)'},
-  {g:'tech',v:'coding',i:'💻',en:'Coding & programming',uz:'Dasturlash (coding)'},
-  {g:'tech',v:'ai',i:'🤖',en:'Artificial intelligence (AI)',uz:'Sun’iy intellekt (AI)'}]},
+  {g:'lang',v:'ielts',i:'',en:'IELTS',uz:'IELTS'},
+  {g:'lang',v:'multi',i:'',en:'National certificate — English (Multi Level)',uz:'Milliy sertifikat — ingliz tili (Multi Level)'},
+  {g:'lang',v:'general',i:'',en:'General English',uz:'Umumiy ingliz tili'},
+  {g:'lang',v:'speaking',i:'',en:'Speaking fluency',uz:'Ravon gapirish'},
+  {g:'lang',v:'arabic',i:'',en:'Arabic language',uz:'Arab tili'},
+  {g:'lang',v:'otherlang',i:'',en:'Another language (Russian, German, Korean…)',uz:'Boshqa chet tili (rus, nemis, koreys…)'},
+  {g:'subj',v:'math',i:'',en:'Mathematics (certificate / university entry)',uz:'Matematika (milliy sertifikat / DTM)'},
+  {g:'subj',v:'mother',i:'',en:'Mother tongue & literature',uz:'Ona tili va adabiyot'},
+  {g:'subj',v:'history',i:'',en:'History',uz:'Tarix'},
+  {g:'subj',v:'science',i:'',en:'Chemistry / Biology / Physics',uz:'Kimyo / Biologiya / Fizika'},
+  {g:'subj',v:'dtm',i:'',en:'University entrance exams (general)',uz:'Universitetga kirish imtihonlari (umumiy)'},
+  {g:'tech',v:'coding',i:'',en:'Coding & programming',uz:'Dasturlash (coding)'},
+  {g:'tech',v:'ai',i:'',en:'Artificial intelligence (AI)',uz:'Sun’iy intellekt (AI)'}]},
  {id:'level',multi:0,en:"What is your current level?",uz:"Hozirgi darajangiz qanday?",opts:[
-  {v:1,i:'🌱',en:'Beginner',uz:'Boshlang‘ich',d:'A1–A2'},
-  {v:2,i:'🌿',en:'Intermediate',uz:'O‘rta',d:'B1'},
-  {v:3,i:'🌳',en:'Upper-intermediate',uz:'O‘rtadan yuqori',d:'B2'},
-  {v:4,i:'🚀',en:'Advanced',uz:'Ilg‘or',d:'C1+'}]},
+  {v:1,i:'',en:'Beginner',uz:'Boshlang‘ich',d:'A1–A2'},
+  {v:2,i:'',en:'Intermediate',uz:'O‘rta',d:'B1'},
+  {v:3,i:'',en:'Upper-intermediate',uz:'O‘rtadan yuqori',d:'B2'},
+  {v:4,i:'',en:'Advanced',uz:'Ilg‘or',d:'C1+'}]},
  {id:'target',multi:0,en:"What is your target?",uz:"Maqsadli natijangiz?",opts:[
-  {v:1,i:'✅',en:'Pass / basic level',uz:'O‘tish / asosiy daraja',d:'IELTS 5.0–5.5'},
-  {v:2,i:'⭐',en:'Solid result',uz:'Yaxshi natija',d:'IELTS 6.0–6.5'},
-  {v:3,i:'🏅',en:'High score',uz:'Yuqori ball',d:'IELTS 7.0+'},
-  {v:4,i:'💬',en:'Mastery / fluency',uz:'Mukammal natija / ravonlik',d:''}]},
+  {v:1,i:'',en:'Pass / basic level',uz:'O‘tish / asosiy daraja',d:'IELTS 5.0–5.5'},
+  {v:2,i:'',en:'Solid result',uz:'Yaxshi natija',d:'IELTS 6.0–6.5'},
+  {v:3,i:'',en:'High score',uz:'Yuqori ball',d:'IELTS 7.0+'},
+  {v:4,i:'',en:'Mastery / fluency',uz:'Mukammal natija / ravonlik',d:''}]},
  {id:'skills',multi:3,en:"Which areas need the most work?",uz:"Qaysi yo‘nalishlar ko‘proq mashq talab qiladi?",grid:1,by:{
   lang:[
-  {v:'listening',i:'🎧',en:'Listening',uz:'Listening'},
-  {v:'reading',i:'📖',en:'Reading',uz:'Reading'},
-  {v:'writing',i:'✍️',en:'Writing',uz:'Writing'},
-  {v:'speaking',i:'🗣️',en:'Speaking',uz:'Speaking'},
-  {v:'vocab',i:'🔤',en:'Vocabulary',uz:'Lug‘at'},
-  {v:'grammar',i:'🧩',en:'Grammar',uz:'Grammatika'}],
+  {v:'listening',i:'',en:'Listening',uz:'Listening'},
+  {v:'reading',i:'',en:'Reading',uz:'Reading'},
+  {v:'writing',i:'',en:'Writing',uz:'Writing'},
+  {v:'speaking',i:'',en:'Speaking',uz:'Speaking'},
+  {v:'vocab',i:'',en:'Vocabulary',uz:'Lug‘at'},
+  {v:'grammar',i:'',en:'Grammar',uz:'Grammatika'}],
   subj:[
-  {v:'problems',i:'🧮',en:'Solving problems',uz:'Masala yechish'},
-  {v:'theory',i:'📘',en:'Theory & rules',uz:'Nazariya va qoidalar'},
-  {v:'tests',i:'📝',en:'Practice tests',uz:'Test ishlash'},
-  {v:'memory',i:'🧠',en:'Memorizing',uz:'Yodlash'},
-  {v:'speed',i:'⏱️',en:'Working faster',uz:'Tezroq ishlash'},
-  {v:'essay',i:'✍️',en:'Essays & writing',uz:'Insho va yozma ish'}],
+  {v:'problems',i:'',en:'Solving problems',uz:'Masala yechish'},
+  {v:'theory',i:'',en:'Theory & rules',uz:'Nazariya va qoidalar'},
+  {v:'tests',i:'',en:'Practice tests',uz:'Test ishlash'},
+  {v:'memory',i:'',en:'Memorizing',uz:'Yodlash'},
+  {v:'speed',i:'',en:'Working faster',uz:'Tezroq ishlash'},
+  {v:'essay',i:'',en:'Essays & writing',uz:'Insho va yozma ish'}],
   tech:[
-  {v:'basics',i:'🧱',en:'The basics',uz:'Asoslar'},
-  {v:'algo',i:'🧩',en:'Algorithms',uz:'Algoritmlar'},
-  {v:'projects',i:'🛠️',en:'Building projects',uz:'Loyiha qilish'},
-  {v:'prompts',i:'💬',en:'AI tools & prompting',uz:'AI vositalari va prompt'},
-  {v:'web',i:'🌐',en:'Web development',uz:'Veb dasturlash'},
-  {v:'data',i:'📊',en:'Data & analysis',uz:'Ma’lumot tahlili'}]}},
+  {v:'basics',i:'',en:'The basics',uz:'Asoslar'},
+  {v:'algo',i:'',en:'Algorithms',uz:'Algoritmlar'},
+  {v:'projects',i:'',en:'Building projects',uz:'Loyiha qilish'},
+  {v:'prompts',i:'',en:'AI tools & prompting',uz:'AI vositalari va prompt'},
+  {v:'web',i:'',en:'Web development',uz:'Veb dasturlash'},
+  {v:'data',i:'',en:'Data & analysis',uz:'Ma’lumot tahlili'}]}},
  {id:'time',multi:0,en:"When do you study best?",uz:"Qachon yaxshi o‘qiysiz?",opts:[
-  {v:'morning',i:'🌅',en:'Morning',uz:'Ertalab',d:'06–11'},
-  {v:'day',i:'☀️',en:'Afternoon',uz:'Tushdan keyin',d:'12–17'},
-  {v:'evening',i:'🌆',en:'Evening',uz:'Kechqurun',d:'18–22'},
-  {v:'late',i:'🌙',en:'Late night',uz:'Kech tunda',d:'22+'}]},
+  {v:'morning',i:'',en:'Morning',uz:'Ertalab',d:'06–11'},
+  {v:'day',i:'',en:'Afternoon',uz:'Tushdan keyin',d:'12–17'},
+  {v:'evening',i:'',en:'Evening',uz:'Kechqurun',d:'18–22'},
+  {v:'late',i:'',en:'Late night',uz:'Kech tunda',d:'22+'}]},
  {id:'hours',multi:0,en:"How many hours a week can you commit?",uz:"Haftasiga necha soat ajrata olasiz?",opts:[
-  {v:1,i:'⏱️',en:'2–4 hours',uz:'2–4 soat'},
-  {v:2,i:'⏳',en:'5–8 hours',uz:'5–8 soat'},
-  {v:3,i:'📅',en:'9–14 hours',uz:'9–14 soat'},
-  {v:4,i:'🔥',en:'15+ hours',uz:'15+ soat'}]},
+  {v:1,i:'',en:'2–4 hours',uz:'2–4 soat'},
+  {v:2,i:'',en:'5–8 hours',uz:'5–8 soat'},
+  {v:3,i:'',en:'9–14 hours',uz:'9–14 soat'},
+  {v:4,i:'',en:'15+ hours',uz:'15+ soat'}]},
  {id:'style',multi:3,en:"How do you like to study together?",uz:"Birga qanday o‘qishni yoqtirasiz?",opts:[
-  {v:'checkin',i:'✅',en:'Daily check-ins',uz:'Kundalik hisobot'},
-  {v:'calls',i:'📞',en:'Voice calls',uz:'Ovozli qo‘ng‘iroqlar'},
-  {v:'duels',i:'⚔️',en:'Test duels',uz:'Test bahslari'},
-  {v:'quiet',i:'🤫',en:'Quiet study sessions',uz:'Sokin birga o‘qish'},
-  {v:'quiz',i:'❓',en:'Quizzing each other',uz:'Bir-biridan so‘rash'},
-  {v:'notes',i:'📝',en:'Sharing notes & resources',uz:'Konspekt va manbalar almashish'}]},
+  {v:'checkin',i:'',en:'Daily check-ins',uz:'Kundalik hisobot'},
+  {v:'calls',i:'',en:'Voice calls',uz:'Ovozli qo‘ng‘iroqlar'},
+  {v:'duels',i:'',en:'Test duels',uz:'Test bahslari'},
+  {v:'quiet',i:'',en:'Quiet study sessions',uz:'Sokin birga o‘qish'},
+  {v:'quiz',i:'',en:'Quizzing each other',uz:'Bir-biridan so‘rash'},
+  {v:'notes',i:'',en:'Sharing notes & resources',uz:'Konspekt va manbalar almashish'}]},
  {id:'pref',multi:0,en:"Your ideal partner's level?",uz:"Hamrohingiz qaysi darajada bo‘lsin?",opts:[
-  {v:'same',i:'🤝',en:'Same level as me',uz:'Men bilan bir xil'},
-  {v:'higher',i:'📈',en:'A bit stronger — pull me up',uz:'Biroz kuchliroq — meni tortsin'},
-  {v:'any',i:'🌈',en:'Anyone motivated',uz:'Qaysi bo‘lsa ham, g‘ayratli bo‘lsa'}]},
+  {v:'same',i:'',en:'Same level as me',uz:'Men bilan bir xil'},
+  {v:'higher',i:'',en:'A bit stronger — pull me up',uz:'Biroz kuchliroq — meni tortsin'},
+  {v:'any',i:'',en:'Anyone motivated',uz:'Qaysi bo‘lsa ham, g‘ayratli bo‘lsa'}]},
  {id:'interests',multi:5,grid:1,en:"What are you into?",uz:"Nimalarga qiziqasiz?",opts:[
-  {v:'tech',i:'💻',en:'Technology',uz:'Texnologiya'},
-  {v:'sports',i:'⚽',en:'Sports',uz:'Sport'},
-  {v:'music',i:'🎵',en:'Music',uz:'Musiqa'},
-  {v:'movies',i:'🎬',en:'Movies & series',uz:'Kino va seriallar'},
-  {v:'books',i:'📚',en:'Books',uz:'Kitoblar'},
-  {v:'travel',i:'✈️',en:'Travel',uz:'Sayohat'},
-  {v:'business',i:'💼',en:'Business',uz:'Biznes'},
-  {v:'gaming',i:'🎮',en:'Gaming',uz:'O‘yinlar'},
-  {v:'art',i:'🎨',en:'Art & design',uz:'San’at va dizayn'},
-  {v:'science',i:'🔬',en:'Science',uz:'Fan'},
-  {v:'fitness',i:'💪',en:'Fitness',uz:'Fitnes'},
-  {v:'food',i:'🍜',en:'Food',uz:'Taomlar'}]},
+  {v:'tech',i:'',en:'Technology',uz:'Texnologiya'},
+  {v:'sports',i:'',en:'Sports',uz:'Sport'},
+  {v:'music',i:'',en:'Music',uz:'Musiqa'},
+  {v:'movies',i:'',en:'Movies & series',uz:'Kino va seriallar'},
+  {v:'books',i:'',en:'Books',uz:'Kitoblar'},
+  {v:'travel',i:'',en:'Travel',uz:'Sayohat'},
+  {v:'business',i:'',en:'Business',uz:'Biznes'},
+  {v:'gaming',i:'',en:'Gaming',uz:'O‘yinlar'},
+  {v:'art',i:'',en:'Art & design',uz:'San’at va dizayn'},
+  {v:'science',i:'',en:'Science',uz:'Fan'},
+  {v:'fitness',i:'',en:'Fitness',uz:'Fitnes'},
+  {v:'food',i:'',en:'Food',uz:'Taomlar'}]},
  {id:'vibe',multi:0,en:"What partner vibe works for you?",uz:"Qanday hamroh sizga mos?",opts:[
-  {v:'cheer',i:'🎉',en:'Cheerleader',uz:'Ruhlantiruvchi'},
-  {v:'coach',i:'🧭',en:'Strict coach',uz:'Qattiq murabbiy'},
-  {v:'rival',i:'⚡',en:'Friendly rival',uz:'Do‘stona raqib'},
-  {v:'calm',i:'🌿',en:'Calm & steady',uz:'Sokin va barqaror'}]},
+  {v:'cheer',i:'',en:'Cheerleader',uz:'Ruhlantiruvchi'},
+  {v:'coach',i:'',en:'Strict coach',uz:'Qattiq murabbiy'},
+  {v:'rival',i:'',en:'Friendly rival',uz:'Do‘stona raqib'},
+  {v:'calm',i:'',en:'Calm & steady',uz:'Sokin va barqaror'}]},
  {id:'lang',multi:0,en:"Which language do you chat in?",uz:"Qaysi tilda suhbatlashasiz?",opts:[
-  {v:'uz',i:'🇺🇿',en:'Uzbek',uz:'O‘zbekcha'},
-  {v:'en',i:'🇬🇧',en:'English',uz:'Inglizcha'},
-  {v:'mix',i:'🔀',en:'Both / mixed',uz:'Aralash'}]}
+  {v:'uz',i:'',en:'Uzbek',uz:'O‘zbekcha'},
+  {v:'en',i:'',en:'English',uz:'Inglizcha'},
+  {v:'mix',i:'',en:'Both / mixed',uz:'Aralash'}]}
 ];
 const OPT = {}; Q.forEach(q=>{OPT[q.id]={}; (q.opts||Object.values(q.by).flat()).forEach(o=>OPT[q.id][o.v]=o)});
 const GRP={ielts:'lang',multi:'lang',general:'lang',speaking:'lang',arabic:'lang',otherlang:'lang',math:'subj',mother:'subj',history:'subj',science:'subj',dtm:'subj',coding:'tech',ai:'tech'};
@@ -970,7 +970,7 @@ const lv=s=>lvOf(s.goal,s.level);
 const bioOf=s=>typeof s.bio==='string'?s.bio:L(s.bio);
 const STG0=[0,100,300,700,1500];
 const stageOf=xp=>{let i=0;STG0.forEach((v,k)=>{if(xp>=v)i=k});return i};
-const statLine=s=>s.streak?`🔥 ${t('streak',{n:s.streak})}`:(s.xp!=null?`${['🌱','🌿','🪴','🌳','🌲'][stageOf(s.xp)]} ${t('xp',{n:s.xp})}`:'');
+const statLine=s=>s.streak?`${t('streak',{n:s.streak})}`:(s.xp!=null?`${['','','','',''][stageOf(s.xp)]} ${t('xp',{n:s.xp})}`:'');
 
 /* ---------- API layer (swap for real backend) ---------- */
 const API = {
@@ -1002,7 +1002,11 @@ const ICON={
  discover:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
  partners:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4.5 2 4.5 4.5"/>',
  challenges:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
- me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>'};
+ me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+ plan:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ close:'<path d="M6 6l12 12M18 6L6 18"/>'};
+const svgI=k=>`<svg class="si" viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
 /* ---------- matching ---------- */
 const dice=(a=[],b=[])=>(!a.length||!b.length)?0:2*a.filter(x=>b.includes(x)).length/(a.length+b.length);
@@ -1046,29 +1050,29 @@ const addXp=n=>{S.xp+=n;save()};
 
 /* ---------- challenge types ---------- */
 const CH={
- words:{c:'lang',i:'📖',presets:[30,60,100],steps:[5,10]},
- listen:{c:'lang',i:'🎧',presets:[5,10,15],steps:[1,2]},
- speak:{c:'lang',i:'🗣️',presets:[60,120,300],steps:[10,30]},
- write:{c:'lang',i:'✍️',presets:[2,4,7],steps:[1]},
- read:{c:'lang',i:'📰',presets:[3,6,10],steps:[1]},
- grammar:{c:'lang',i:'🧩',presets:[10,20,40],steps:[2,5]},
- mock:{c:'lang',i:'🎯',presets:[1,2,4],steps:[1]},
- arabic:{c:'lang',i:'🕌',presets:[30,60,100],steps:[5,10]},
- math:{c:'subj',i:'➗',presets:[20,50,100],steps:[5,10]},
- mother:{c:'subj',i:'📝',presets:[10,20,40],steps:[2,5]},
- history:{c:'subj',i:'🏛️',presets:[5,10,20],steps:[1,2]},
- science:{c:'subj',i:'🧪',presets:[20,50,100],steps:[5,10]},
- quiz:{c:'subj',i:'❓',presets:[50,100,200],steps:[10,20]},
- code:{c:'tech',i:'💻',presets:[5,10,20],steps:[1,2]},
- ai:{c:'tech',i:'🤖',presets:[3,7,14],steps:[1]},
- project:{c:'tech',i:'🛠️',presets:[5,10,20],steps:[1,2]},
- streak:{c:'habit',i:'🔥',presets:[3,7,14],steps:[1]},
- early:{c:'habit',i:'🌅',presets:[3,7,14],steps:[1]},
- nophone:{c:'habit',i:'📵',presets:[3,7,14],steps:[1]},
- focus:{c:'habit',i:'⏱️',presets:[120,300,600],steps:[25,50]},
- pages:{c:'habit',i:'📘',presets:[30,100,200],steps:[10,25]},
- teach:{c:'habit',i:'🎓',presets:[3,5,10],steps:[1]},
- custom:{c:'custom',i:'🎯',presets:[10,30,100],steps:[1,5]}
+ words:{c:'lang',i:'',presets:[30,60,100],steps:[5,10]},
+ listen:{c:'lang',i:'',presets:[5,10,15],steps:[1,2]},
+ speak:{c:'lang',i:'',presets:[60,120,300],steps:[10,30]},
+ write:{c:'lang',i:'',presets:[2,4,7],steps:[1]},
+ read:{c:'lang',i:'',presets:[3,6,10],steps:[1]},
+ grammar:{c:'lang',i:'',presets:[10,20,40],steps:[2,5]},
+ mock:{c:'lang',i:'',presets:[1,2,4],steps:[1]},
+ arabic:{c:'lang',i:'',presets:[30,60,100],steps:[5,10]},
+ math:{c:'subj',i:'',presets:[20,50,100],steps:[5,10]},
+ mother:{c:'subj',i:'',presets:[10,20,40],steps:[2,5]},
+ history:{c:'subj',i:'',presets:[5,10,20],steps:[1,2]},
+ science:{c:'subj',i:'',presets:[20,50,100],steps:[5,10]},
+ quiz:{c:'subj',i:'',presets:[50,100,200],steps:[10,20]},
+ code:{c:'tech',i:'',presets:[5,10,20],steps:[1,2]},
+ ai:{c:'tech',i:'',presets:[3,7,14],steps:[1]},
+ project:{c:'tech',i:'',presets:[5,10,20],steps:[1,2]},
+ streak:{c:'habit',i:'',presets:[3,7,14],steps:[1]},
+ early:{c:'habit',i:'',presets:[3,7,14],steps:[1]},
+ nophone:{c:'habit',i:'',presets:[3,7,14],steps:[1]},
+ focus:{c:'habit',i:'',presets:[120,300,600],steps:[25,50]},
+ pages:{c:'habit',i:'',presets:[30,100,200],steps:[10,25]},
+ teach:{c:'habit',i:'',presets:[3,5,10],steps:[1]},
+ custom:{c:'custom',i:'',presets:[10,30,100],steps:[1,5]}
 };
 const CHCATS=['lang','subj','tech','habit','custom'], HABIT=new Set(['streak','early','nophone']);
 const chName=k=>k==='custom'?t('c_custom'):t('w_'+k), chUnit=k=>k==='custom'?'':t('u_'+k);
@@ -1077,19 +1081,19 @@ function daysLeft(c){return Math.max(0,Math.ceil((c.created+c.days*864e5-Date.no
 function expireChallenges(){let ch=false;S.ch.forEach(c=>{if(c.status==='active'&&Date.now()>c.created+c.days*864e5){c.status='done';c.result='expired';ch=true}});if(ch&&!LIVE)save()}
 
 /* ---------- renderers ---------- */
-const langSwitch=()=>`<div class="tools"><button class="fsb" data-act="guide" title="${t('howgt')}" aria-label="${t('howgt')}" style="font-weight:850">?</button>${isDesktop()?`<button class="fsb" data-act="fs" title="${t('fsb')}" aria-label="${t('fsb')}">⛶</button>`:''}<div class="lang"><button data-act="lang" data-v="en" class="${S.lang==='en'?'on':''}">EN</button><button data-act="lang" data-v="uz" class="${S.lang==='uz'?'on':''}">UZ</button></div></div>`;
+const langSwitch=()=>`<div class="tools"><button class="fsb" data-act="guide" title="${t('howgt')}" aria-label="${t('howgt')}" style="font-weight:850">?</button>${isDesktop()?`<button class="fsb" data-act="fs" title="${t('fsb')}" aria-label="${t('fsb')}"></button>`:''}<div class="lang"><button data-act="lang" data-v="en" class="${S.lang==='en'?'on':''}">EN</button><button data-act="lang" data-v="uz" class="${S.lang==='uz'?'on':''}">UZ</button></div></div>`;
 const logo=()=>`<div class="logo"><i>GT</i><span>Grow Together</span></div>`;
 
 function viewWelcome(){return `
  <div class="top">${logo()}${langSwitch()}</div>
- <div class="hero fade"><div style="position:relative"><span class="floaty" style="left:12%;top:6px">📚</span><span class="floaty" style="right:12%;top:24px;animation-delay:-1.4s">🎧</span><span class="floaty" style="left:20%;top:112px;animation-delay:-2.6s">✍️</span><span class="floaty" style="right:18%;top:124px;animation-delay:-3.5s">🧠</span><div class="blob"><span>🌱</span></div></div><h1>${t('wh')}</h1><p>${t('wp',{n:Q.length})}</p></div>
+ <div class="hero fade"><div style="position:relative"><span class="floaty" style="left:12%;top:6px"></span><span class="floaty" style="right:12%;top:24px;animation-delay:-1.4s"></span><span class="floaty" style="left:20%;top:112px;animation-delay:-2.6s"></span><span class="floaty" style="right:18%;top:124px;animation-delay:-3.5s"></span><div class="blob"><span></span></div></div><h1>${t('wh')}</h1><p>${t('wp',{n:Q.length})}</p></div>
  <div class="steps fade" style="animation-delay:.08s">
   <div class="step"><b>1</b><span>${t('s1')}</span></div>
   <div class="step"><b>2</b><span>${t('s2')}</span></div>
   <div class="step"><b>3</b><span>${t('s3')}</span></div>
  </div>
  <button class="btn pri block" data-act="start" style="padding:16px;font-size:16px">${t('start')} →</button>
- <button class="btn ghost block" data-act="guide" style="margin-top:10px">📖 ${t('howgt')}</button>`}
+ <button class="btn ghost block" data-act="guide" style="margin-top:10px">${t('howgt')}</button>`}
 
 function viewSurvey(){
   const q=Q[ui.qi], a=S.me.a, cur=a[q.id], n=Q.length, list=qOpts(q);
@@ -1117,28 +1121,25 @@ function viewProfileStep(){return `
   <div class="field"><label>${t('name')}</label><input class="inp" id="f-name" maxlength="24" value="${esc(S.me.name)}"></div>
   <div class="field"><label>${t('bio')}</label><textarea class="inp" id="f-bio" rows="2" maxlength="90" placeholder="${esc(t('biop'))}">${esc(S.me.bio)}</textarea></div>
  </div>
- <div class="foot"><button class="btn pri block" id="f-go" data-act="finish">${t('find')} ✨</button></div>`}
+ <div class="foot"><button class="btn pri block" id="f-go" data-act="finish">${t('find')} </button></div>`}
 
 function viewAnalyzing(){return `<div class="hero" style="margin-top:34vh"><div class="spin"></div><p style="font-weight:700;color:var(--ink)">${t('analyzing',{n:STUDENTS.length})}</p></div>`}
 
 function viewConnect(){return `<div class="hero" style="margin-top:34vh"><div class="spin"></div><p style="font-weight:700">${t('connecting')}</p></div>`}
-function viewError(){return `<div class="hero" style="margin-top:26vh"><div class="blob" style="width:96px;height:96px;font-size:40px"><span>⚠️</span></div><h1 style="font-size:22px">${t('connfail')}</h1><p class="small">${esc(ui.err||'')}</p><div style="margin-top:18px"><button class="btn pri" data-act="retry">${t('retry')}</button></div></div>`}
+function viewError(){return `<div class="hero" style="margin-top:26vh"><div class="blob" style="width:96px;height:96px;font-size:40px"><span></span></div><h1 style="font-size:22px">${t('connfail')}</h1><p class="small">${esc(ui.err||'')}</p><div style="margin-top:18px"><button class="btn pri" data-act="retry">${t('retry')}</button></div></div>`}
 function studentCard(r,i){
   const {s,m}=r, a=S.me.a, sharedI=inter(a.interests,s.interests);
-  const tags=[...(m.td===0?[`<span class="tag hit">⏰ ${t('sametime')}</span>`]:[]),...sharedI.map(v=>`<span class="tag hit">${ico('interests',v)} ${lab('interests',v)}</span>`),
-              ...s.interests.filter(v=>!sharedI.includes(v)).slice(0,Math.max(0,4-sharedI.length)).map(v=>`<span class="tag">${ico('interests',v)} ${lab('interests',v)}</span>`)].join('');
+  const why=sharedI.length?t('common')+': '+sharedI.slice(0,3).map(v=>lab('interests',v).trim()).join(', '):'';
   const sent=S.req[s.id]==='sent';
-  return `<article class="card stu fade ${i===0&&m.total>=60?'best':''}" style="animation-delay:${Math.min(i,5)*40}ms" data-act="open" data-id="${s.id}" role="button" tabindex="0">
+  return `<article class="card stu pc fade" style="animation-delay:${Math.min(i,5)*40}ms" data-act="open" data-id="${s.id}" role="button" tabindex="0">
    <span class="stamp yes">${t('st_yes')}</span><span class="stamp no">${t('st_no')}</span>
-   ${i===0&&m.total>=60?`<span class="badge">${t('best')}</span>`:''}
-   <div class="row">${avS(s)}
-    <div class="grow"><h3>${nameAge(s)}<span class="dot ${s.online?'on':''}"></span></h3>
-     <p class="mute small">${ico('goal',s.goal)} ${lab('goal',s.goal).split(' (')[0]} · ${lv(s)} · ${ico('time',s.time)} ${lab('time',s.time)}</p></div>
-    <div class="ring" style="--p:${m.total}"><b>${m.total}%</b></div></div>
-   <p class="bio">${esc(bioOf(s))}</p>
-   <div class="tags">${tags}</div>
-   <div class="acts"><button class="btn sm" data-act="pass" data-id="${s.id}">${t('pass')}</button>
-    <button class="btn sm pri" data-act="ask" data-id="${s.id}" ${sent?'disabled':''}>${sent?t('sent'):t('ask')}</button></div>
+   <div class="pc-h">${avS(s)}<div class="grow"><div class="pc-n">${nameAge(s)}${s.online?'<span class="pc-on"></span>':''}</div>
+     <div class="pc-m">${lab('goal',s.goal).split(' (')[0].trim()} · ${lv(s)} · ${lab('time',s.time).trim()}</div></div>
+    ${m.td===0?`<span class="pc-tag">${t('sametime')}</span>`:''}</div>
+   ${bioOf(s)?`<p class="pc-q">“${esc(bioOf(s))}”</p>`:''}
+   ${why?`<div class="pc-why">${esc(why)}</div>`:''}
+   <div class="pc-a"><button class="btn pri" data-act="ask" data-id="${s.id}" ${sent?'disabled':''}>${sent?t('sent'):t('ask')}</button>
+    <button class="btn" data-act="pass" data-id="${s.id}">${t('pass')}</button></div>
   </article>`}
 
 function discoverList(){
@@ -1149,33 +1150,33 @@ function discoverList(){
   if(F==='online')list=list.filter(r=>r.s.online);
   return list}
 function discoverBody(list){
-  if(list.length)return `<div class="swipehint"><i>👆</i>${t('swipe_hint')}</div><div class="list">${list.map(studentCard).join('')}</div>`;
-  if(ui.filter!=='all')return `<div class="empty"><big>🔍</big>${t('nomatch')}</div>`;
-  return `<div class="empty"><big>🌱</big><b style="color:var(--ink)">${t('disc_none')}</b><p style="margin-top:6px">${t('disc_none_d')}</p>${LIVE?`<div style="margin-top:16px"><button class="btn" data-act="tab" data-v="community">🔎 ${t('findppl')}</button></div>`:''}</div>`}
+  if(list.length)return `<div class="list pgrid">${list.map(studentCard).join('')}</div>`;
+  if(ui.filter!=='all')return `<div class="empty"><big></big>${t('nomatch')}</div>`;
+  return `<div class="empty"><big></big><b style="color:var(--ink)">${t('disc_none')}</b><p style="margin-top:6px">${t('disc_none_d')}</p>${LIVE?`<div style="margin-top:16px"><button class="btn" data-act="tab" data-v="community">${t('findppl')}</button></div>`:''}</div>`}
 function viewDiscover(){
   const list=discoverList(), F=ui.filter;
   const fl=['all','goal','level','time','online'].map(f=>`<button class="chip ${F===f?'on':''}" data-act="filter" data-v="${f}">${t('f_'+f)}</button>`).join('');
   return `<div class="top">${logo()}${langSwitch()}</div>
    <div class="pagehead"><h1>${t('matches')}</h1><p class="mute" id="disc-n">${t('disc_sub',{n:list.length})}</p></div>
-   ${LIVE&&!G.v2?`<div class="done-note lost" style="margin-bottom:12px">${t('v2warn')}</div>`:''}${S.banned?`<div class="done-note lost" style="margin-bottom:12px">🚫 ${t('banned')}</div>`:''}${bannerHtml()}${headsUp()}${ckCard()}
+   ${LIVE&&!G.v2?`<div class="done-note lost" style="margin-bottom:12px">${t('v2warn')}</div>`:''}${S.banned?`<div class="done-note lost" style="margin-bottom:12px">${t('banned')}</div>`:''}${bannerHtml()}${headsUp()}${ckCard()}
    <div class="filters">${fl}</div>
    <div id="disc">${discoverBody(list)}</div>
-   ${LIVE?`<div class="card invite" style="margin-top:22px"><b>${t('invite')}</b><p class="mute small">${t('firstone')}</p><button class="btn pri" data-act="inviteOpen">📨 ${t('invite')}</button></div>`:''}`}
+   ${LIVE?`<div class="card invite" style="margin-top:22px"><b>${t('invite')}</b><p class="mute small">${t('firstone')}</p><button class="btn pri" data-act="inviteOpen">${t('invite')}</button></div>`:''}`}
 
 function viewPartners(){
   const inc=Object.keys(S.req).filter(id=>S.req[id]==='incoming'), sent=Object.keys(S.req).filter(id=>S.req[id]==='sent'), par=Object.keys(S.req).filter(id=>S.req[id]==='partner');
-  const reqCard=(id,kind)=>{const s=byId(id),m=score(S.me.a,s);return `<div class="item" data-act="open" data-id="${id}">${avS(s)}<div class="grow"><h3>${nameAge(s)}</h3>
-    <p class="mute small">${kind==='in'?t('wants'):t('waiting')} · ${m.total}% ${t('match')}</p></div>
-    ${kind==='in'?`<button class="btn sm pri" data-act="accept" data-id="${id}">${t('accept')}</button><button class="icon" data-act="decline" data-id="${id}">✕</button>`:'<span class="tag">…</span>'}</div>`};
+  const reqCard=(id,kind)=>{const s=byId(id);return `<div class="item pi" data-act="open" data-id="${id}">${avS(s)}<div class="grow"><h3>${nameAge(s)}</h3>
+    <div class="last">${kind==='in'?t('wants'):t('waiting')}</div>
+    ${kind==='in'?`<div class="pi-a"><button class="btn sm pri" data-act="accept" data-id="${id}">${t('accept')}</button><button class="btn sm" data-act="decline" data-id="${id}">${t('decline')}</button></div>`:''}</div></div>`};
   const parCard=id=>{const s=byId(id),msgs=S.chats[id]||[],last=msgs.filter(x=>x.from!=='sys').slice(-1)[0];
     const ac=S.ch.filter(c=>c.pid===id&&c.status==='active').length;
     return `<div class="item" data-act="chat" data-id="${id}">${avS(s)}<div class="grow"><h3>${nameAge(s)}<span class="dot ${s.online?'on':''}"></span></h3>
-    <div class="last">${last?esc(last.text):'—'}</div></div>${ac?`<span class="tag hot">⚔️ ${ac}</span>`:''}<button class="icon" data-act="planOpen" data-id="${id}" aria-label="${esc(t('plan'))}">🧭</button></div>`};
+    <div class="last">${last?esc(last.text):'—'}</div></div>${last&&last.ts?`<time class="pi-t">${hhmm(last.ts)}</time>`:''}${ac?`<span class="pc-tag">${svgI('challenges')}${ac}</span>`:''}</div>`};
   return `<div class="top">${logo()}${langSwitch()}</div>
    <div class="pagehead"><h1>${t('partners')}</h1></div>
    ${inc.length?`<div class="sec">${t('requests')}</div>${inc.map(id=>reqCard(id,'in')).join('')}`:''}
    <div class="sec">${t('mypartners')}</div>
-   ${par.length?par.map(parCard).join(''):`<div class="empty"><big>🤝</big>${esc(t('nopartners')).replace(/\n/g,'<br>')}</div>`}
+   ${par.length?par.map(parCard).join(''):`<div class="empty"><big></big>${esc(t('nopartners')).replace(/\n/g,'<br>')}</div>`}
    ${sent.length?`<div class="sec">${t('waiting')}</div>${sent.map(id=>reqCard(id,'out')).join('')}`:''}`}
 
 function paceInfo(c){
@@ -1203,11 +1204,11 @@ function chCard(c){
   if(c.status==='done')note=resultNote(c);
   const sub=chSub(c);
   return `<div class="card ch fade" data-act="chOpen" data-id="${c.id}" style="cursor:pointer">
-   <div class="row"><span style="font-size:28px">${chIcon(c)}</span><div class="grow"><h3>${esc(chTitle(c))}</h3>
+   <div class="row"><div class="grow"><h3>${esc(chTitle(c))}</h3>
     <p class="mute small">${sub?esc(sub)+' · ':''}${avatarInline(s)} ${esc(s.n)} · ${c.mode==='race'?t('mr'):t('mt')} · ${active?t('left',{n:daysLeft(c)}):(c.status==='pending'?t('chpending'):t('ends'))}</p></div></div>
    <div class="prow"><span>${t('you')}</span><div class="bar you"><i style="width:${pm}%"></i></div><span>${c.mine}/${c.target}</span></div>
    <div class="prow"><span>${esc(s.n.slice(0,8))}</span><div class="bar"><i style="width:${pt}%"></i></div><span>${c.theirs}/${c.target}</span></div>
-   ${vsLine(c)}${active?`<div class="quick">${chSteps(c).map(n=>`<button class="btn sm acc" data-act="log" data-id="${c.id}" data-n="${n}">+${n}</button>`).join('')}<button class="btn sm" data-act="chOpen" data-id="${c.id}">✏️ ${t('log')}</button></div>`:note}
+   ${vsLine(c)}${active?`<div class="quick">${chSteps(c).map(n=>`<button class="btn sm acc" data-act="log" data-id="${c.id}" data-n="${n}">+${n}</button>`).join('')}<button class="btn sm" data-act="chOpen" data-id="${c.id}">${t('log')}</button></div>`:note}
   </div>`}
 const avatarInline=s=>`<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:hsl(${s.hue} 70% 50%)"></span>`;
 
@@ -1216,7 +1217,7 @@ function viewChallenges(){
   const mode=LIVE?(ui.chMode||'1v1'):'1v1';
   const act=S.ch.filter(c=>c.status==='active'||c.status==='pending').sort((a,b)=>b.created-a.created), fin=S.ch.filter(c=>c.status==='done').sort((a,b)=>b.created-a.created);
   const hasP=Object.values(S.req).includes('partner');
-  const seg=LIVE?`<div class="seg2"><button class="${mode==='1v1'?'on':''}" data-act="chMode2" data-v="1v1">🤝 ${t('c_1v1')}</button><button class="${mode==='group'?'on':''}" data-act="chMode2" data-v="group">👥 ${t('c_group')}</button></div>`:'';
+  const seg=LIVE?`<div class="seg2"><button class="${mode==='1v1'?'on':''}" data-act="chMode2" data-v="1v1">${t('c_1v1')}</button><button class="${mode==='group'?'on':''}" data-act="chMode2" data-v="group">${t('c_group')}</button></div>`:'';
   if(mode==='group')return `<div class="top">${logo()}${langSwitch()}</div>
    <div class="pagehead row"><h1 class="grow">${t('challenges')}</h1><button class="btn sm pri" data-act="gNew">＋ ${t("g_newb")}</button></div>${seg}${viewGroups()}`;
   return `<div class="top">${logo()}${langSwitch()}</div>
@@ -1226,7 +1227,7 @@ function viewChallenges(){
    ${recsHtml()}
    ${act.length?`<div class="sec">${t('chactive')}</div><div class="list">${act.map(chCard).join('')}</div>`:''}
    ${fin.length?`<div class="sec">${t('chdone')}</div><div class="list">${fin.map(chCard).join('')}</div>`:''}
-   ${!act.length&&!fin.length?`<div class="empty"><big>🏁</big>${esc(t('chnone')).replace(/\n/g,'<br>')}</div>`:''}`}
+   ${!act.length&&!fin.length?`<div class="empty"><big></big>${esc(t('chnone')).replace(/\n/g,'<br>')}</div>`:''}`}
 
 /* ----- group challenges ----- */
 const gById=id=>G.gch.find(g=>g.id===id);
@@ -1237,10 +1238,10 @@ const gMe=g=>(G.mem[g.id]||[]).find(m=>m.uid===BE.uid);
 function gCard(g){
   const me=gMe(g), pm=me?clamp(me.progress/g.target*100,0,100):0, owner=g.owner===BE.uid?null:byId(g.owner), rk=me?gRank(g):0;
   return `<div class="card ch fade ${g.official?'official':''}" data-act="gOpen" data-id="${g.id}" style="cursor:pointer">
-   ${g.official?`<div class="mini" style="margin:0 0 8px"><span class="otag">${g.prize?'🏆 '+t('comp'):'✦ '+t('official')}</span>${g.pinned?'<span class="small">📌</span>':''}</div>`:''}
-   <div class="row"><span style="font-size:28px">${esc(g.emoji)}</span><div class="grow"><h3>${esc(g.title)}</h3>
-    <p class="mute small">👥 ${g.n}/${g.max} · ${gLive(g)?t('left',{n:gLeft(g)}):(g.status==='closed'?t('g_closed'):t('g_ended'))}${owner&&!g.official?' · '+t('g_by',{n:esc(owner.n)}):''}</p></div>
-    ${me&&me.done?'<span class="tag hit">✅</span>':(rk?`<span class="rankpill">${t('rank_of',{r:rk,n:g.n})}</span>`:'')}</div>
+   ${g.official?`<div class="mini" style="margin:0 0 8px"><span class="otag">${g.prize?''+t('comp'):''+t('official')}</span>${g.pinned?'<span class="small"></span>':''}</div>`:''}
+   <div class="row"><div class="grow"><h3>${esc(g.title)}</h3>
+    <p class="mute small">${g.n}/${g.max} · ${gLive(g)?t('left',{n:gLeft(g)}):(g.status==='closed'?t('g_closed'):t('g_ended'))}${owner&&!g.official?' · '+t('g_by',{n:esc(owner.n)}):''}</p></div>
+    ${me&&me.done?'<span class="tag hit"></span>':(rk?`<span class="rankpill">${t('rank_of',{r:rk,n:g.n})}</span>`:'')}</div>
    ${g.prize?`<div class="prize">${t('prize',{p:esc(g.prize)})}</div>`:''}
    ${me?`<div class="prow"><span>${t('you')}</span><div class="bar you"><i style="width:${pm}%"></i></div><span>${me.progress}/${g.target}</span></div>`
         :`<p class="mute small" style="margin-top:10px">${g.target} ${esc(g.unit)} · ${t('g_goal').toLowerCase()}</p>`}
@@ -1250,15 +1251,15 @@ function viewGroups(){
   const off=G.gch.filter(g=>g.official&&gLive(g)).sort(ord);
   const mine=G.gch.filter(g=>!g.official&&gMe(g)&&gLive(g)), open=G.gch.filter(g=>!g.official&&!gMe(g)&&gLive(g)), past=G.gch.filter(g=>gMe(g)&&!gLive(g));
   return `<p class="mute small" style="margin:-4px 0 12px">${t('g_sub')}</p>
-   ${off.length?`<div class="sec">🏆 ${t('g_official')}</div><div class="list">${off.map(gCard).join('')}</div>`:''}
+   ${off.length?`<div class="sec">${t('g_official')}</div><div class="list">${off.map(gCard).join('')}</div>`:''}
    ${mine.length?`<div class="sec">${t('g_mine')}</div><div class="list">${mine.map(gCard).join('')}</div>`:''}
    ${open.length?`<div class="sec">${t('g_open')}</div><div class="list">${open.map(gCard).join('')}</div>`:''}
    ${past.length?`<div class="sec">${t('g_past')}</div><div class="list">${past.map(gCard).join('')}</div>`:''}
-   ${!off.length&&!mine.length&&!open.length&&!past.length?`<div class="empty"><big>👥</big>${esc(t('g_none')).replace(/\n/g,'<br>')}</div>`:''}`}
+   ${!off.length&&!mine.length&&!open.length&&!past.length?`<div class="empty"><big></big>${esc(t('g_none')).replace(/\n/g,'<br>')}</div>`:''}`}
 
 function viewMe(){
   const a=S.me.a, si=stage(), nxt=STG[si+1], pct=nxt?clamp((S.xp-STG[si])/(nxt-STG[si])*100,0,100):100;
-  const emo=['🌱','🌿','🪴','🌳','🌲'][si];
+  const emo=['','','','',''][si];
   const lvTxt=lvOf(a.goal,a.level);
   const chips=[
     `${ico('goal',a.goal)} ${lab('goal',a.goal)}`,`${ico('level',a.level)} ${lvTxt}`,`${ico('target',a.target)} ${lab('target',a.target)}`,
@@ -1267,27 +1268,27 @@ function viewMe(){
   ].map(x=>`<span class="tag">${x}</span>`).join('');
   const row=(ic,tx,act,extra='')=>`<button class="mrow" data-act="${act}"><span class="mi">${ic}</span><span class="grow">${tx}</span>${extra||'<span class="mute">›</span>'}</button>`;
   return `<div class="top">${logo()}${langSwitch()}</div>
-   <div class="card fade"><div class="row">${avatar(S.me.name,myHue(),'lg',tgUser&&tgUser.photo_url)}<div class="grow"><h2 style="font-size:22px;font-weight:850">${esc(S.me.name)}${S.me.badge&&BADGE[S.me.badge]?`<span class="crown">${BADGE[S.me.badge]}</span>`:''}</h2>${S.me.nick?`<p class="small" style="font-weight:750;color:var(--pri)">@${esc(S.me.nick)}</p>`:''}${(S.me.city||S.me.school)?`<p class="mute small">${S.me.city?'📍 '+esc(S.me.city):''}${S.me.city&&S.me.school?' · ':''}${S.me.school?'🎓 '+esc(S.me.school):''}</p>`:''}<p class="mute">${esc(S.me.bio)||''}</p></div></div>
+   <div class="card fade"><div class="row">${avatar(S.me.name,myHue(),'lg',tgUser&&tgUser.photo_url)}<div class="grow"><h2 style="font-size:22px;font-weight:850">${esc(S.me.name)}${S.me.badge&&BADGE[S.me.badge]?`<span class="crown">${BADGE[S.me.badge]}</span>`:''}</h2>${S.me.nick?`<p class="small" style="font-weight:750;color:var(--pri)">@${esc(S.me.nick)}</p>`:''}${(S.me.city||S.me.school)?`<p class="mute small">${S.me.city?''+esc(S.me.city):''}${S.me.city&&S.me.school?' · ':''}${S.me.school?''+esc(S.me.school):''}</p>`:''}<p class="mute">${esc(S.me.bio)||''}</p></div></div>
     <div class="stage" style="margin-top:16px;cursor:pointer" data-act="xpinfo"><span class="big">${emo}</span><div class="grow"><b>${t('stage'+si)} · ${t('xp',{n:S.xp})}</b>
      <div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div>
      <p class="mute small">${nxt?t('tonext',{n:nxt-S.xp,s:t('stage'+(si+1))}):t('maxed')}</p>
      <p class="small" style="margin-top:6px;font-weight:750;color:var(--pri)">ⓘ ${t('xpq')}</p></div></div></div>
    <div class="col" style="margin-top:18px;gap:0">
-    ${S.banned?`<div class="done-note lost" style="margin:0 0 10px">🚫 ${t('banned')}</div>`:''}
-    ${LIVE?row('✏️',t('editprof'),'editprof'):''}
-    ${row('📚',`${t('lib')}<div class="mute small" style="font-weight:600">${t('lib_menu_d')}</div>`,'libOpen')}
-    ${LIVE&&G.admin?row('👑',`${t('ceo_menu')}<div class="mute small" style="font-weight:600">${t('ceo_menu_d')}</div>`,'ceoOpen'):''}
-    ${row('📖',t('howgt'),'guide')}
-    ${row('⭐',t('xpq'),'xpinfo')}
-    ${row('📨',t('invtitle'),'inviteOpen')}
-    ${row('💬',t('fbmenu'),'feedbackOpen')}
-    ${LIVE?row('🔔',`${t('notif')}<div class="mute small" style="font-weight:600">${S.notify===false?t('notifoff'):t('notifon')}</div>`,'notif',`<span class="sw ${S.notify===false?'':'on'}"></span>`):''}
-    ${LIVE&&G.v3?row('⚡',`${t('nudge')}<div class="mute small" style="font-weight:600">${S.nudges===false?t('nudge_off'):t('nudge_on')}</div>`,'nudgeTog',`<span class="sw ${S.nudges===false?'':'on'}"></span>`):''}
+    ${S.banned?`<div class="done-note lost" style="margin:0 0 10px">${t('banned')}</div>`:''}
+    ${LIVE?row('',t('editprof'),'editprof'):''}
+    ${row('',`${t('lib')}<div class="mute small" style="font-weight:600">${t('lib_menu_d')}</div>`,'libOpen')}
+    ${LIVE&&G.admin?row('',`${t('ceo_menu')}<div class="mute small" style="font-weight:600">${t('ceo_menu_d')}</div>`,'ceoOpen'):''}
+    ${row('',t('howgt'),'guide')}
+    ${row('',t('xpq'),'xpinfo')}
+    ${row('',t('invtitle'),'inviteOpen')}
+    ${row('',t('fbmenu'),'feedbackOpen')}
+    ${LIVE?row('',`${t('notif')}<div class="mute small" style="font-weight:600">${S.notify===false?t('notifoff'):t('notifon')}</div>`,'notif',`<span class="sw ${S.notify===false?'':'on'}"></span>`):''}
+    ${LIVE&&G.v3?row('',`${t('nudge')}<div class="mute small" style="font-weight:600">${S.nudges===false?t('nudge_off'):t('nudge_on')}</div>`,'nudgeTog',`<span class="sw ${S.nudges===false?'':'on'}"></span>`):''}
    </div>
    <div class="sec">${t('myanswers')}</div><div class="tags">${chips}</div>
    <div class="col" style="margin-top:22px">
     <button class="btn block" data-act="retake">↻ ${t('retake')}</button>
-    <button class="btn block" data-act="showhidden">👁 ${t('showhidden')}</button>
+    <button class="btn block" data-act="showhidden">${t('showhidden')}</button>
     <button class="btn block ghost" data-act="reset" style="color:var(--danger)">${ui.confirm?t('reset2'):(LIVE?t('delacc'):t('reset'))}</button>
    </div>
    <p class="mute small" style="margin-top:18px;text-align:center">${LIVE?t('privacy'):t('demo')}</p>`}
@@ -1338,7 +1339,7 @@ function sheetStudent(s){
   const bars=[['g_goals',m.g],['g_level',m.l],['g_schedule',m.s],['g_style',m.y],['g_interests',m.i]].map(([k,v])=>`<div class="brk"><span>${t(k)}</span><div class="bar"><i style="width:${v}%"></i></div><span>${v}%</span></div>`).join('');
   const isP=st==='partner';
   let cta='';
-  if(isP)cta=`<div class="acts"><button class="btn" data-act="planOpen" data-id="${s.id}">🧭 ${t('plan')}</button><button class="btn pri" data-act="chat" data-id="${s.id}">💬 ${t('msg').replace('…','')}</button></div>`;
+  if(isP)cta=`<div class="acts"><button class="btn" data-act="planOpen" data-id="${s.id}">${t('plan')}</button><button class="btn pri" data-act="chat" data-id="${s.id}">${t('msg').replace('…','')}</button></div>`;
   else if(st==='incoming')cta=`<div class="acts"><button class="btn" data-act="decline" data-id="${s.id}">${t('decline')}</button><button class="btn pri" data-act="accept" data-id="${s.id}">${t('accept')}</button></div>`;
   else cta=`<div class="acts"><button class="btn" data-act="pass" data-id="${s.id}">${t('pass')}</button><button class="btn pri" data-act="ask" data-id="${s.id}" ${st==='sent'?'disabled':''}>${st==='sent'?t('sent'):t('ask')}</button></div>`;
   return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><i class="gz"></i><div class="grab"></div>
@@ -1349,10 +1350,10 @@ function sheetStudent(s){
    <div class="sec">${t('common')}</div>
    ${common.length?`<div class="tags">${common.join('')}</div>`:`<p class="mute">${t('nocommon')}</p>`}
    <div class="sec">${t('match')}</div>${bars}
-   <div class="sec">${t('aboutthem')}</div>${(s.city||s.school)?`<p class="mute small" style="margin-bottom:8px">${s.city?'📍 '+esc(s.city):''}${s.city&&s.school?' · ':''}${s.school?'🎓 '+esc(s.school):''}</p>`:''}
+   <div class="sec">${t('aboutthem')}</div>${(s.city||s.school)?`<p class="mute small" style="margin-bottom:8px">${s.city?''+esc(s.city):''}${s.city&&s.school?' · ':''}${s.school?''+esc(s.school):''}</p>`:''}
    <div class="tags">${[`${ico('level',s.level)} ${lv(s)}`,`${ico('target',s.target)} ${lab('target',s.target)}`,`${ico('hours',s.hours)} ${lab('hours',s.hours)}`,`${ico('vibe',s.vibe)} ${lab('vibe',s.vibe)}`,`${ico('lang',s.lang)} ${lab('lang',s.lang)}`,...s.skills.map(v=>`${ico('skills',v)} ${lab('skills',v)}`),...s.style.map(v=>`${ico('style',v)} ${lab('style',v)}`),...s.interests.map(v=>`${ico('interests',v)} ${lab('interests',v)}`)].map(x=>`<span class="tag">${x}</span>`).join('')}</div>
    <div style="margin-top:22px">${cta}</div>
-   ${LIVE?`<button class="btn sm ghost block" style="margin-top:10px;color:var(--mute)" data-act="report" data-id="${s.id}">🚩 ${ui.reportArm===s.id?t('report2'):t('report')}</button>`:''}</div></div>`}
+   ${LIVE?`<button class="btn sm ghost block" style="margin-top:10px;color:var(--mute)" data-act="report" data-id="${s.id}">${ui.reportArm===s.id?t('report2'):t('report')}</button>`:''}</div></div>`}
 
 function ideaChips(kind){
   return CHIDEAS.map(([k,e])=>`<button class="chip" data-act="${kind}" data-k="${k}">${e} ${t('id_'+k)}</button>`).join('');
@@ -1370,16 +1371,16 @@ function sheetChallenge(){
    <div class="field">${emojiRow(n.emoji,'chEmoji')}</div>`:'';
   const typeBox=cust?'':`<div class="seg" style="margin-top:8px">${Object.keys(CH).filter(x=>CH[x].c===n.cat).map(x=>`<button class="chip ${n.type===x?'on':''}" data-act="chType" data-v="${x}">${CH[x].i} ${chName(x)}</button>`).join('')}</div>`;
   return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><i class="gz"></i><div class="grab"></div>
-   <h2 style="font-size:22px;font-weight:850">⚔️ ${t('chnew')}</h2>
+   <h2 style="font-size:22px;font-weight:850">${t('chnew')}</h2>
    <div class="field"><label>${t('cwith')}</label><select class="inp" id="ch-p" data-act="chPartner">${ps.map(id=>`<option value="${id}" ${id===n.pid?'selected':''}>${esc(byId(id).n)}${byId(id).nick?' @'+esc(byId(id).nick):''}</option>`).join('')}</select></div>
    <div class="field"><label>${t('ctype')}</label>
-    <div class="cats">${CHCATS.map(c=>`<button class="chip ${n.cat===c?'on':''}" data-act="chCat" data-v="${c}">${c==='custom'?'✨ ':''}${t('cat_'+c)}</button>`).join('')}</div>${typeBox}</div>
+    <div class="cats">${CHCATS.map(c=>`<button class="chip ${n.cat===c?'on':''}" data-act="chCat" data-v="${c}">${c==='custom'?'':''}${t('cat_'+c)}</button>`).join('')}</div>${typeBox}</div>
    ${customBox}${tgtField}
    <div class="field"><label>${t('cdays')}</label><div class="seg">${[3,7,14,30].map(x=>`<button class="chip ${n.days===x?'on':''}" data-act="chDays" data-v="${x}">${x}</button>`).join('')}</div>
     <div class="mini"><span class="mute small">${t('cown')}</span><input class="num" id="nc-days" inputmode="numeric" maxlength="2" value="${[3,7,14,30].includes(n.days)?'':n.days||''}" placeholder="${t('cdaysin')}"></div></div>
    <div class="field"><label>${t('cmode')}</label>
-    <button class="mode ${n.mode==='race'?'on':''}" data-act="chMode" data-v="race">🏁 ${t('race')}</button>
-    <button class="mode ${n.mode==='team'?'on':''}" data-act="chMode" data-v="team" style="margin-top:8px">🤝 ${t('team')}</button></div>
+    <button class="mode ${n.mode==='race'?'on':''}" data-act="chMode" data-v="race">${t('race')}</button>
+    <button class="mode ${n.mode==='team'?'on':''}" data-act="chMode" data-v="team" style="margin-top:8px">${t('team')}</button></div>
    <button class="btn pri block" style="margin-top:20px" data-act="chCreate">${t('send')} →</button></div></div>`}
 
 function histHtml(rows,nameOf){
@@ -1394,9 +1395,9 @@ function sheetChDetail(){
   let foot='';
   if(c.status==='pending'&&!c.invitee)foot=`<button class="btn block ghost" style="margin-top:14px" data-act="chEnd" data-id="${c.id}">${ui.endArm===c.id?t('lg_end2'):t('lg_cancel')}</button>`;
   if(active)foot=`<button class="btn block ghost" style="margin-top:12px;color:var(--danger)" data-act="chEnd" data-id="${c.id}">${ui.endArm===c.id?t('lg_end2'):t('lg_end')}</button>`;
-  if(c.status==='done')foot=`${resultNote(c)}<button class="btn pri block" style="margin-top:14px" data-act="chRematch" data-id="${c.id}">🔁 ${t('lg_rematch')}</button>`;
+  if(c.status==='done')foot=`${resultNote(c)}<button class="btn pri block" style="margin-top:14px" data-act="chRematch" data-id="${c.id}">${t('lg_rematch')}</button>`;
   return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><i class="gz"></i><div class="grab"></div>
-   <div class="row"><span style="font-size:34px">${chIcon(c)}</span><div class="grow"><h2 style="font-size:20px;font-weight:850">${esc(chTitle(c))}</h2>
+   <div class="row"><div class="grow"><h2 style="font-size:20px;font-weight:850">${esc(chTitle(c))}</h2>
     <p class="mute small">${chSub(c)?esc(chSub(c))+' · ':''}${esc(s.n)} · ${c.mode==='race'?t('mr'):t('mt')} · ${active?t('left',{n:daysLeft(c)}):t('ends')}</p></div></div>
    <div class="prow"><span>${t('you')}</span><div class="bar you"><i style="width:${pm}%"></i></div><span>${c.mine}/${c.target}</span></div>
    <div class="prow"><span>${esc(s.n.slice(0,8))}</span><div class="bar"><i style="width:${pt}%"></i></div><span>${c.theirs}/${c.target}</span></div>
@@ -1411,20 +1412,20 @@ function sheetGDetail(){
   const myLogs=G.gl[g.id]||[];
   const lb=mem.map((m,i)=>{
     const p=m.uid===BE.uid?{n:S.me.name,nick:S.me.nick,hue:myHue(),photo:tgUser&&tgUser.photo_url,badge:S.me.badge}:byId(m.uid);
-    return `<div class="lb ${m.uid===BE.uid?'me':''}"><span class="rk ${i<3?'t':''}">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatar(p.n,p.hue,'sm',p.photo)}
+    return `<div class="lb ${m.uid===BE.uid?'me':''}"><span class="rk ${i<3?'t':''}">${i+1}</span>${avatar(p.n,p.hue,'sm',p.photo)}
      <div class="grow"><b>${nameAge(p)}</b><div class="bar ${m.uid===BE.uid?'you':''}"><i style="width:${clamp(m.progress/g.target*100,0,100)}%"></i></div></div>
-     <span class="small" style="font-weight:800">${m.done?'✅ ':''}${m.progress}/${g.target}</span></div>`}).join('');
+     <span class="small" style="font-weight:800">${m.done?'':''}${m.progress}/${g.target}</span></div>`}).join('');
   const doneN=mem.filter(m=>m.done).length;
   let cta='';
-  if(!me&&live)cta=`<button class="btn pri block" style="margin-top:16px" data-act="gJoin" data-id="${g.id}" ${g.n>=g.max?'disabled':''}>${g.n>=g.max?t('g_full'):'🙌 '+t('g_join')}</button>`;
-  const share=live?`<button class="btn block" style="margin-top:10px" data-act="gShare" data-id="${g.id}">📤 ${t('g_share')}</button>`:'';
-  const chat=me?`<button class="btn block" style="margin-top:10px" data-act="gChat" data-id="${g.id}">💬 ${t('g_chat')}</button>`:'';
+  if(!me&&live)cta=`<button class="btn pri block" style="margin-top:16px" data-act="gJoin" data-id="${g.id}" ${g.n>=g.max?'disabled':''}>${g.n>=g.max?t('g_full'):''+t('g_join')}</button>`;
+  const share=live?`<button class="btn block" style="margin-top:10px" data-act="gShare" data-id="${g.id}">${t('g_share')}</button>`:'';
+  const chat=me?`<button class="btn block" style="margin-top:10px" data-act="gChat" data-id="${g.id}">${t('g_chat')}</button>`:'';
   const foot=me?(g.owner===BE.uid?(live?`<button class="btn block ghost" style="margin-top:12px;color:var(--danger)" data-act="gClose" data-id="${g.id}">${ui.endArm===g.id?t('g_close2'):t('g_close')}</button>`:''):`<button class="btn block ghost" style="margin-top:12px" data-act="gLeave" data-id="${g.id}">${t('g_leave')}</button>`):'';
   return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><i class="gz"></i><div class="grab"></div>
-   <div class="row"><span style="font-size:36px">${esc(g.emoji)}</span><div class="grow"><h2 style="font-size:20px;font-weight:850">${esc(g.title)}</h2>
-    <p class="mute small">${t('g_by',{n:esc(owner.n)})} · 👥 ${g.n}/${g.max} · ${live?t('left',{n:gLeft(g)}):(g.status==='closed'?t('g_closed'):t('g_ended'))}</p></div></div>
+   <div class="row"><div class="grow"><h2 style="font-size:20px;font-weight:850">${esc(g.title)}</h2>
+    <p class="mute small">${t('g_by',{n:esc(owner.n)})} · ${g.n}/${g.max} · ${live?t('left',{n:gLeft(g)}):(g.status==='closed'?t('g_closed'):t('g_ended'))}</p></div></div>
    <p class="mute" style="margin-top:12px">${g.target} ${esc(g.unit)} · ${t('g_goal').toLowerCase()}</p>
-   ${g.official?`<div class="mini"><span class="otag">${g.prize?'🏆 '+t('comp'):'✦ '+t('official')}</span></div>`:''}${g.prize?`<div class="prize">${t('prize',{p:esc(g.prize)})}</div>`:''}
+   ${g.official?`<div class="mini"><span class="otag">${g.prize?''+t('comp'):''+t('official')}</span></div>`:''}${g.prize?`<div class="prize">${t('prize',{p:esc(g.prize)})}</div>`:''}
    ${g.descr?`<p style="margin-top:8px;white-space:pre-wrap">${esc(g.descr)}</p>`:''}
    ${me?`<div class="prow"><span>${t('you')}</span><div class="bar you"><i style="width:${clamp(me.progress/g.target*100,0,100)}%"></i></div><span>${me.progress}/${g.target}</span></div>`:''}
    ${me&&live?logFormHtml(me.progress,g.target,[1,Math.max(2,Math.round(g.target/10)),Math.max(3,Math.round(g.target/4))].filter((x,i,a)=>x<g.target&&a.indexOf(x)===i),myLogs.length>0,g.unit):''}
@@ -1436,7 +1437,7 @@ function sheetGDetail(){
 function sheetNewG(){
   const n=ui.newG;
   return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><i class="gz"></i><div class="grab"></div>
-   <h2 style="font-size:22px;font-weight:850">👥 ${t('g_new')}</h2><p class="mute small" style="margin-top:4px">${t('g_sub')}</p>
+   <h2 style="font-size:22px;font-weight:850">${t('g_new')}</h2><p class="mute small" style="margin-top:4px">${t('g_sub')}</p>
    <div class="field"><label>${t('cpick')}</label><div class="seg">${ideaChips('gIdea')}</div></div>
    <div class="field"><label>${t('g_gname')}</label><input class="inp" id="ng-title" maxlength="60" placeholder="${esc(t('g_gnameph'))}" value="${esc(n.title)}"></div>
    <div class="field"><label>${t('g_gdesc')}</label><textarea class="inp" id="ng-descr" rows="3" maxlength="300" placeholder="${esc(t('g_gdescph'))}">${esc(n.descr)}</textarea></div>
@@ -1452,27 +1453,27 @@ function sheetModal(){
   const H=(e,k)=>`<h2 style="font-size:23px;font-weight:850">${e} ${t(k)}</h2>`;
   if(m==='guide'){
     const st=[['1','g1'],['2','g2'],['3','g3'],['4','g4']].map(([n,k])=>`<div class="gs"><i>${n}</i><div><h3>${t(k+'t')}</h3><p class="mute">${t(k+'d')}</p></div></div>`).join('');
-    inner=`${H('📖','gtitle')}${st}<div class="why"><b>${t('gwhy')}</b><p style="margin-top:4px">${t('gwhyd')}</p></div>
+    inner=`${H('','gtitle')}${st}<div class="why"><b>${t('gwhy')}</b><p style="margin-top:4px">${t('gwhyd')}</p></div>
      <button class="btn pri block" data-act="closeModal">${t('gotit')}</button>
-     <button class="btn ghost block" style="margin-top:8px" data-act="xpinfo">⭐ ${t('xpq')}</button>`;
+     <button class="btn ghost block" style="margin-top:8px" data-act="xpinfo">${t('xpq')}</button>`;
   }else if(m==='xp'){
-    const rows=[['📝','xp1',20],['🤝','xp2',30],['🏆','xp3',150],['🎯','xp4',50],['🎉','xp5',120],['📨','xp6',25]].map(([e,k,v])=>`<div class="xrow"><span>${e}</span><span>${t(k)}</span><b>+${v} XP</b></div>`).join('');
+    const rows=[['','xp1',20],['','xp2',30],['','xp3',150],['','xp4',50],['','xp5',120],['','xp6',25]].map(([e,k,v])=>`<div class="xrow"><span>${e}</span><span>${t(k)}</span><b>+${v} XP</b></div>`).join('');
     const cur=stage();
-    const stg=['🌱','🌿','🪴','🌳','🌲'].map((e,i)=>`<div class="stg ${i===cur?'on':''}">${e}<b>${t('stage'+i)}</b><span>${STG[i]}</span></div>`).join('');
-    inner=`${H('⭐','xptitle')}<p class="mute" style="margin-top:4px">${t('xpnow',{n:S.xp})}</p><div style="margin-top:8px">${rows}</div>
+    const stg=['','','','',''].map((e,i)=>`<div class="stg ${i===cur?'on':''}">${e}<b>${t('stage'+i)}</b><span>${STG[i]}</span></div>`).join('');
+    inner=`${H('','xptitle')}<p class="mute" style="margin-top:4px">${t('xpnow',{n:S.xp})}</p><div style="margin-top:8px">${rows}</div>
      <div class="sec">${t('xpstages')}</div><div class="stgs">${stg}</div>
      <button class="btn pri block" style="margin-top:20px" data-act="closeModal">${t('gotit')}</button>`;
   }else if(m==='fb'){
     const kinds=['idea','bug','question','other'].map(k=>`<button class="chip ${ui.fbKind===k?'on':''}" data-act="fbKind" data-v="${k}">${t('fk_'+k)}</button>`).join('');
     const mine=(G.myFb||[]).map(f=>`<div class="arow"><div class="t"><span class="st ${f.status}">${t('st_'+f.status)}</span><span class="tag">${t('fk_'+f.kind)}</span><span class="mute small">${dShort(Date.parse(f.at))}</span></div><p>${esc(f.text)}</p>${f.reply?`<div class="rep"><b>${t('fb_reply')}:</b> ${esc(f.reply)}</div>`:''}</div>`).join('');
-    inner=`${H('💬','fbtitle')}<p class="mute" style="margin-top:4px">${t('fbsub')}</p><div class="seg" style="margin-top:14px">${kinds}</div>
+    inner=`${H('','fbtitle')}<p class="mute" style="margin-top:4px">${t('fbsub')}</p><div class="seg" style="margin-top:14px">${kinds}</div>
      <div class="field"><textarea class="inp" id="fb-text" rows="5" maxlength="1000" placeholder="${esc(t('fbph'))}">${esc(ui.fbText)}</textarea></div>
      <button class="btn pri block" style="margin-top:14px" data-act="fbSend">${t('fbsend')} →</button>
-     ${CFG.SUPPORT?`<button class="btn block" style="margin-top:10px" data-act="fbSupport">✈️ ${t('fbchat')} (@${esc(CFG.SUPPORT)})</button>`:''}
+     ${CFG.SUPPORT?`<button class="btn block" style="margin-top:10px" data-act="fbSupport">${t('fbchat')} (@${esc(CFG.SUPPORT)})</button>`:''}
      ${mine?`<div class="sec">${t('fb_mine')}</div>${mine}`:''}`;
   }else if(m==='pf'){
     const p=ui.pf;
-    inner=`${H('✏️','editprof')}
+    inner=`${H('','editprof')}
      <div class="field"><label>${t('name')}</label><input class="inp" id="pf-name" maxlength="30" value="${esc(p.name)}"></div>
      <div class="field"><label>${t('nick')}</label><input class="inp" id="pf-nick" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="${esc(t('nickph'))}" value="${esc(p.nick)}">
       <p class="small mute" id="pf-hint">${t('nickhint')}</p></div>
@@ -1485,11 +1486,11 @@ function sheetModal(){
     let body;
     if(I.loading)body=`<div class="spin" style="margin:30px auto 10px"></div>`;
     else{
-      const list=(I.list||[]).map(f=>`<div class="item" style="cursor:default">${avatar(f.name,hueOf(f.name),'sm',f.photo)}<div class="grow"><h3>${esc(f.name)}</h3><p class="mute small">${f.done?'✅ '+t('invdone'):'⏳ '+t('invwait')}</p></div></div>`).join('');
-      body=I.link?`<div class="linkbox">${esc(I.link)}</div><div class="acts"><button class="btn pri" data-act="invShare">📤 ${t('invshare')}</button><button class="btn" data-act="invCopy">📋 ${t('invcopy')}</button></div>`:`<p class="mute" style="margin:14px 0">${t('invnobot')}</p>`;
+      const list=(I.list||[]).map(f=>`<div class="item" style="cursor:default">${avatar(f.name,hueOf(f.name),'sm',f.photo)}<div class="grow"><h3>${esc(f.name)}</h3><p class="mute small">${f.done?''+t('invdone'):''+t('invwait')}</p></div></div>`).join('');
+      body=I.link?`<div class="linkbox">${esc(I.link)}</div><div class="acts"><button class="btn pri" data-act="invShare">${t('invshare')}</button><button class="btn" data-act="invCopy">${t('invcopy')}</button></div>`:`<p class="mute" style="margin:14px 0">${t('invnobot')}</p>`;
       body+=`<div class="sec">${t('invlist')}${I.list&&I.list.length?' · '+t('invcount',{n:I.list.length}):''}</div>${list||`<p class="mute">${t('invnone')}</p>`}`;
     }
-    inner=`${H('📨','invtitle')}<p class="mute" style="margin-top:4px">${t('invsub')}</p>${body}`;
+    inner=`${H('','invtitle')}<p class="mute" style="margin-top:4px">${t('invsub')}</p>${body}`;
   }
   return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><i class="gz"></i><div class="grab"></div>${inner}</div></div>`}
 
@@ -1618,7 +1619,7 @@ function renderMsgs(extra,force){
     const who=(room&&x.from==='them')?`<div class="who" style="color:hsl(${x.hue||hueOf(x.uid||'')} 55% 42%)">${esc(x.n||'Student')}${x.nick?`<i>@${esc(x.nick)}</i>`:''}</div>`:'';
     return `<div class="msg ${x.from}${popCls(x)}" id="m${x.id||''}" data-act="mmenu" data-id="${x.id||''}">${who}${quoteHtml(x,list)}${esc(x.text)}<time>${hhmm(x.ts)}</time>${reactHtml(x)}</div>`;
   }).join('');
-  box.innerHTML=(room&&!list.length?`<div class="empty"><big>👋</big>${t('noroom')}</div>`:'')+html+(extra?`<div class="typing">${extra}</div>`:'');
+  box.innerHTML=(room&&!list.length?`<div class="empty"><big></big>${t('noroom')}</div>`:'')+html+(extra?`<div class="typing">${extra}</div>`:'');
   if(force||near||extra)box.scrollTop=1e9; else box.scrollTop=top;
   msgFirst=false;
 }
@@ -1631,9 +1632,9 @@ function openMsgMenu(id){
   const mine=(m.reacts||{})[meKey()], own=m.from==='me';
   const canDel=own||(isRoom()&&G.admin);
   $('#mmenu').innerHTML=`<div class="mm" data-stop="1"><div class="em">${EMO.map(e=>`<button class="${mine===e?'on':''}" data-act="react" data-id="${m.id}" data-e="${e}">${e}</button>`).join('')}</div>
-   <div class="ac"><button data-act="replyTo" data-id="${m.id}">↩️ ${t('reply')}</button><button data-act="copyMsg" data-id="${m.id}">📋 ${t('copy')}</button>
-   ${canDel?`<button data-act="delMsg" data-id="${m.id}">🗑 ${t('del')}</button>`:''}
-   ${isRoom()&&!own?`<button data-act="reportMsg" data-id="${m.id}">🚩 ${t('report_msg')}</button>`:''}</div></div>`;
+   <div class="ac"><button data-act="replyTo" data-id="${m.id}">${t('reply')}</button><button data-act="copyMsg" data-id="${m.id}">${t('copy')}</button>
+   ${canDel?`<button data-act="delMsg" data-id="${m.id}">${t('del')}</button>`:''}
+   ${isRoom()&&!own?`<button data-act="reportMsg" data-id="${m.id}">${t('report_msg')}</button>`:''}</div></div>`;
 }
 function setReply(id){
   const m=findMsg(id); if(!m)return;
@@ -1698,7 +1699,7 @@ function botReply(s,text){
 $('#cform').addEventListener('submit',e=>{e.preventDefault();const i=$('#cin');sendMsg(i.value);i.value=''});
 
 /* ---------- challenges (1-on-1) ---------- */
-const CHIDEAS=[['gym','🏋️',20,14],['run','🏃',30,14],['water','💧',40,14],['book','📖',100,21],['med','🧘',14,14],['sleep','😴',7,7],['draw','🎨',10,14]];
+const CHIDEAS=[['gym','',20,14],['run','',30,14],['water','',40,14],['book','',100,21],['med','',14,14],['sleep','',7,7],['draw','',10,14]];
 const EMOJIS=['🎯','🏋️','🏃','💧','📖','🧘','🎨','🎸','🥗','😴','✍️','💻'];
 const chIcon=c=>c.type==='custom'?(c.emoji||'🎯'):(CH[c.type]||{i:'🎯'}).i;
 const chUnitOf=c=>c.type==='custom'?(c.unit||''):chUnit(c.type);
@@ -1783,7 +1784,7 @@ function logFormHtml(cur,target,steps,undoable,unit){
    ${L.mode==='add'?`<div class="seg" style="margin-bottom:10px">${steps.map(n=>`<button class="chip" data-act="lgQuick" data-n="${n}">+${n}</button>`).join('')}</div>`:''}
    <div class="mini" style="margin-top:0"><input class="num" id="lg-val" inputmode="numeric" maxlength="6" placeholder="${L.mode==='set'?t('lg_total'):t('lg_amount')}" value="${esc(L.val)}"><span class="mute small">${esc(unit)}</span>
     <input class="inp grow" id="lg-note" maxlength="100" style="padding:10px 12px" placeholder="${esc(t('lg_note'))}" value="${esc(L.note)}"></div>
-   <div class="acts"><button class="btn pri" data-act="lgSave">${t('lg_save')}</button>${undoable?`<button class="btn" data-act="lgUndo">↩ ${t('lg_undo')}</button>`:''}</div>`;
+   <div class="acts"><button class="btn pri" data-act="lgSave">${t('lg_save')}</button>${undoable?`<button class="btn" data-act="lgUndo">${t('lg_undo')}</button>`:''}</div>`;
 }
 /* ---------- actions ---------- */
 const A={
@@ -1820,7 +1821,7 @@ const A={
  chCat(d){const f=Object.keys(CH).find(x=>CH[x].c===d.v);ui.newCh.cat=d.v;ui.newCh.type=f;ui.newCh.target=CH[f].presets[1];renderLayer()},
  ask(d){if(LIVE){liveAsk(d.id);return}S.req[d.id]='sent';ui.sheet=null;save();hap();toast(t('sentt',{n:byId(d.id).n}));resolveSent(d.id);render()},
  pass(d){if(!S.hidden.includes(d.id))S.hidden.push(d.id);ui.sheet=null;save();render()},
- accept(d){if(LIVE){liveRespond(d.id,true);return}makePartner(d.id);hapOk();toast(t('accepted',{n:byId(d.id).n}).replace(/ accepted your request!| taklifingizni qabul qildi!/,'')+' 🤝');ui.sheet=null;render()},
+ accept(d){if(LIVE){liveRespond(d.id,true);return}makePartner(d.id);hapOk();toast(t('accepted',{n:byId(d.id).n}).replace(/ accepted your request!| taklifingizni qabul qildi!/,'')+' ');ui.sheet=null;render()},
  decline(d){if(LIVE){liveRespond(d.id,false);return}S.req[d.id]='declined';save();ui.sheet=null;render()},
  chat(d){openChat(d.id)},
  closeChat(){closeChat()},
@@ -2042,7 +2043,7 @@ async function liveAsk(id){
 }
 async function liveRespond(id,ok){
   try{await BE.rpc('respond_request',{p_from:id,p_accept:ok});ok?hapOk():hap();
-    if(ok)toast(t('accepted',{n:byId(id).n}).replace(/ accepted your request!| taklifingizni qabul qildi!/,'')+' 🤝');
+    if(ok)toast(t('accepted',{n:byId(id).n}).replace(/ accepted your request!| taklifingizni qabul qildi!/,'')+' ');
     ui.sheet=null;await syncAll();render();if(ok&&S.req[id]==='partner'){confetti();ui.plan=id;renderLayer();syncBack();trackEv('plan_open','auto')}}catch(e){toast(errText(e))}
 }
 async function liveCreateCh(){
@@ -2148,8 +2149,8 @@ async function liveBoot(){
 const G={v2:true,admin:false,gch:[],mem:{},gl:{},rooms:{},roomLast:{},extra:{},unk:new Set(),myFb:null,
   adm:{tab:'ov',d:{},q:'',reply:null,fbf:'',bcArm:false,loading:false}};
 const EMO=['👍','❤️','✅','🔥','😂','🎉','👏','🙏'];
-const BADGE={founder:'👑',mod:'🛡️',star:'⭐'};
-const ROOMS=[['lounge','💬'],['advice','🧠'],['wins','🏆'],['resources','📚']];
+const BADGE={founder:'',mod:'',star:''};
+const ROOMS=[['lounge',''],['advice',''],['wins',''],['resources','']];
 const MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], MON_UZ=['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'];
 const dShort=ts=>{const d=new Date(ts);return d.getDate()+' '+(S.lang==='uz'?MON_UZ:MON_EN)[d.getMonth()]+', '+hhmm(ts)};
 const dDay=ts=>{const d=new Date(ts);return d.getDate()+' '+(S.lang==='uz'?MON_UZ:MON_EN)[d.getMonth()]};
@@ -2164,8 +2165,8 @@ const hexOf=id=>String(id).replace(/-/g,'');
 function ckCard(){
   if(LIVE&&!G.v2)return '';
   const done=S.lastCheckin===todayTk(), m=missionFor(), md=msDone();
-  return `<div class="ck" style="flex-wrap:wrap"><div class="row" style="width:100%;position:relative;z-index:1"><span class="fire">${done?'✅':'🔥'}</span><div class="grow"><b>${done?t('ck_done'):t('ck_title')}</b><div class="mute small">${S.streak?t('ck_streak',{n:S.streak}):t('ck_sub')}</div></div>${done?'':`<button class="btn sm pri" data-act="checkin">${t('ck_btn')}</button>`}</div>
-   ${m?`<div class="mission ${md?'done':''}" style="width:100%"><span style="font-size:18px">🎯</span><span class="grow"><b style="display:block;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mute)">${t('mission')}</b><span>${esc(m.text)}</span></span>${md?'<b style="color:#7DFFD2">✓</b>':`<button class="btn sm" data-act="missionDone">✓ ${t('mission_done')}</button>`}</div>`:''}</div>`;
+  return `<div class="ck" style="flex-wrap:wrap"><div class="row" style="width:100%;position:relative;z-index:1"><span class="fire">${done?'':''}</span><div class="grow"><b>${done?t('ck_done'):t('ck_title')}</b><div class="mute small">${S.streak?t('ck_streak',{n:S.streak}):t('ck_sub')}</div></div>${done?'':`<button class="btn sm pri" data-act="checkin">${t('ck_btn')}</button>`}</div>
+   ${m?`<div class="mission ${md?'done':''}" style="width:100%"><span style="font-size:18px"></span><span class="grow"><b style="display:block;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mute)">${t('mission')}</b><span>${esc(m.text)}</span></span>${md?'<b style="color:#7DFFD2">✓</b>':`<button class="btn sm" data-act="missionDone">✓ ${t('mission_done')}</button>`}</div>`:''}</div>`;
 }
 async function doCheckin(){
   if(!LIVE){const td=todayTk();if(S.lastCheckin===td)return;const y=new Date(Date.now()+5*3600e3-864e5).toISOString().slice(0,10);
@@ -2189,12 +2190,12 @@ function viewCommunity(){
   const all=[{id:BE.uid,n:S.me.name,nick:S.me.nick,xp:S.xp,photo:tgUser&&tgUser.photo_url,hue:myHue(),badge:S.me.badge,me:1},...STUDENTS.map(s=>({...s}))].filter(s=>s.xp!=null).sort((a,b)=>b.xp-a.xp);
   const top=all.slice(0,10), myRank=all.findIndex(s=>s.me)+1;
   const lb=top.concat(myRank>10?[all[myRank-1]]:[]).map(s=>{const i=all.indexOf(s);
-    return `<div class="lb ${s.me?'me':''}"><span class="rk ${i<3?'t':''}">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${avatar(s.n,s.hue,'sm',s.photo)}<div class="grow"><b>${nameAge(s)}</b></div><span class="small" style="font-weight:800;color:var(--pri)">${t('xp',{n:s.xp})}</span></div>`}).join('');
+    return `<div class="lb ${s.me?'me':''}"><span class="rk ${i<3?'t':''}">${i+1}</span>${avatar(s.n,s.hue,'sm',s.photo)}<div class="grow"><b>${nameAge(s)}</b></div><span class="small" style="font-weight:800;color:var(--pri)">${t('xp',{n:s.xp})}</span></div>`}).join('');
   return `<div class="top">${logo()}${langSwitch()}</div>
    <div class="pagehead"><h1>${t('community')}</h1><p class="mute">${t('cm_sub')}</p></div>
    ${!G.v2?`<div class="done-note lost" style="margin-bottom:14px">${t('v2warn')}</div>`:''}
    ${rooms}<p class="mute small" style="margin:2px 0 14px">${t('cm_rules')}</p>
-   <div class="room" data-act="libOpen"><div class="ri">📚</div><div class="grow"><h3 style="font-size:16px;font-weight:800">${t('lib')}</h3><div class="mute small">${t('lib_card')}</div></div><span class="mute" style="font-size:20px">›</span></div>
+   <div class="room" data-act="libOpen"><div class="ri"></div><div class="grow"><h3 style="font-size:16px;font-weight:800">${t('lib')}</h3><div class="mute small">${t('lib_card')}</div></div><span class="mute" style="font-size:20px">›</span></div>
    <div class="sec">${t('people')}</div>
    <div class="search"><input class="inp" id="ppl-q" placeholder="${esc(t('peopleph'))}" autocomplete="off" autocapitalize="none" value="${esc(ui.pplQ||'')}"></div>
    <div id="ppl" style="margin-top:12px">${peopleItems(ui.pplQ||'')}</div>
@@ -2290,8 +2291,8 @@ function admOv(){
   return `<div class="kpis">${kp}</div>
    <div class="sec">${t('k_signups')}</div><div class="card">${spark}</div>
    <div class="sec">${t('k_goals')}</div><div class="card">${goals||'—'}</div>
-   <div class="sec">${t('k_inviters')}</div><div class="card">${lst(d.top_inviters,x=>`<div class="xrow"><span>📨</span><span>${esc(x.name)}${x.nick?`<span class="nk">@${esc(x.nick)}</span>`:''}</span><b>${x.n}</b></div>`)}</div>
-   <div class="sec">${t('k_topxp')}</div><div class="card">${lst(d.top_xp,x=>`<div class="xrow"><span>⭐</span><span>${esc(x.name)}${x.nick?`<span class="nk">@${esc(x.nick)}</span>`:''}</span><b>${x.xp} XP</b></div>`)}</div>
+   <div class="sec">${t('k_inviters')}</div><div class="card">${lst(d.top_inviters,x=>`<div class="xrow"><span></span><span>${esc(x.name)}${x.nick?`<span class="nk">@${esc(x.nick)}</span>`:''}</span><b>${x.n}</b></div>`)}</div>
+   <div class="sec">${t('k_topxp')}</div><div class="card">${lst(d.top_xp,x=>`<div class="xrow"><span></span><span>${esc(x.name)}${x.nick?`<span class="nk">@${esc(x.nick)}</span>`:''}</span><b>${x.xp} XP</b></div>`)}</div>
    <div class="sec">${t('k_topg')}</div><div class="card">${lst(d.top_gch,x=>`<div class="xrow" data-act="gOpen" data-id="${x.id}" style="cursor:pointer"><span>${esc(x.emoji)}</span><span>${esc(x.title)}</span><b>👥 ${x.n}</b></div>`)}</div>`;
 }
 function admUsersHtml(){
@@ -2299,15 +2300,15 @@ function admUsersHtml(){
   if(!rows.length)return `<p class="mute">${t('ceo_none')}</p>`;
   return rows.map(u=>{const hue=hueOf(u.id);
     return `<div class="arow"><div class="t">${avatar(u.name,hue,'sm',u.photo_url)}<div class="grow"><b>${esc(u.name)}</b>${u.badge?` ${BADGE[u.badge]}`:''}${u.nick?`<span class="nk">@${esc(u.nick)}</span>`:''}
-      <div class="mute small">${u.goal?goalLabel(u.goal):'⏳ …'} · ${t('ceo_joined',{d:dDay(Date.parse(u.created_at))})} · ${t('ceo_seen',{d:dShort(Date.parse(u.last_seen))})}</div></div></div>
-     <div class="mini" style="margin-top:8px"><span class="tag">⭐ ${u.xp} XP</span><span class="tag">🤝 ${t('ceo_partners',{n:u.partners})}</span>${u.streak?`<span class="tag">🔥 ${u.streak}</span>`:''}${u.tg_id?`<span class="tag">tg ${u.tg_id}</span>`:''}${u.city?`<span class="tag">📍 ${esc(u.city)}</span>`:''}${u.school?`<span class="tag">🎓 ${esc(u.school)}</span>`:''}${u.invited_by?`<span class="tag hit">📨 ${t('ceo_inv_by',{n:esc(u.invited_by)})}</span>`:''}${u.muted?'<span class="tag hot">🔇</span>':''}${u.banned?`<span class="tag hot">🚫 ${t('ceo_banned')}</span>`:''}${u.min_7d!=null?`<span class="tag">⏱ ${t('u_min_n',{n:u.min_7d})} / 7d</span>`:''}</div>
-     <div class="mini"><button class="btn sm pri" data-act="admUser" data-id="${u.id}">📊 ${t('ud_btn')}</button><button class="btn sm" data-act="admBadge" data-id="${u.id}" data-b="${u.badge||''}">🏅 ${t('ceo_badge')}${u.badge?': '+BADGE[u.badge]:''}</button><button class="btn sm" data-act="admMute" data-id="${u.id}" data-m="${u.muted?0:24}">${u.muted?t('ceo_unmute'):t('ceo_mute')}</button></div></div>`}).join('');
+      <div class="mute small">${u.goal?goalLabel(u.goal):'…'} · ${t('ceo_joined',{d:dDay(Date.parse(u.created_at))})} · ${t('ceo_seen',{d:dShort(Date.parse(u.last_seen))})}</div></div></div>
+     <div class="mini" style="margin-top:8px"><span class="tag">${u.xp} XP</span><span class="tag">${t('ceo_partners',{n:u.partners})}</span>${u.streak?`<span class="tag">${u.streak}</span>`:''}${u.tg_id?`<span class="tag">tg ${u.tg_id}</span>`:''}${u.city?`<span class="tag">${esc(u.city)}</span>`:''}${u.school?`<span class="tag">${esc(u.school)}</span>`:''}${u.invited_by?`<span class="tag hit">${t('ceo_inv_by',{n:esc(u.invited_by)})}</span>`:''}${u.muted?'<span class="tag hot"></span>':''}${u.banned?`<span class="tag hot">${t('ceo_banned')}</span>`:''}${u.min_7d!=null?`<span class="tag">${t('u_min_n',{n:u.min_7d})} / 7d</span>`:''}</div>
+     <div class="mini"><button class="btn sm pri" data-act="admUser" data-id="${u.id}">${t('ud_btn')}</button><button class="btn sm" data-act="admBadge" data-id="${u.id}" data-b="${u.badge||''}">${t('ceo_badge')}${u.badge?': '+BADGE[u.badge]:''}</button><button class="btn sm" data-act="admMute" data-id="${u.id}" data-m="${u.muted?0:24}">${u.muted?t('ceo_unmute'):t('ceo_mute')}</button></div></div>`}).join('');
 }
 function admPairsHtml(){
   const rows=G.adm.d.pairs; if(!rows)return `<div class="spin" style="margin:30px auto"></div>`;
   if(!rows.length)return `<p class="mute">${t('ceo_none')}</p>`;
-  return rows.map(p=>`<div class="arow"><div class="t"><div class="grow"><b>${esc(p.a_name)}</b>${p.a_nick?`<span class="nk">@${esc(p.a_nick)}</span>`:''} <span class="mute">↔</span> <b>${esc(p.b_name)}</b>${p.b_nick?`<span class="nk">@${esc(p.b_nick)}</span>`:''}</div><span class="mute small">${dDay(Date.parse(p.created_at))}</span></div>
-    <div class="mini" style="margin-top:6px"><span class="tag">💬 ${t('ceo_msgs',{n:p.msgs})}</span><span class="tag">⚔️ ${t('ceo_chs',{n:p.challenges,m:p.challenges_done})}</span></div></div>`).join('');
+  return rows.map(p=>`<div class="arow"><div class="t"><div class="grow"><b>${esc(p.a_name)}</b>${p.a_nick?`<span class="nk">@${esc(p.a_nick)}</span>`:''} <span class="mute"></span> <b>${esc(p.b_name)}</b>${p.b_nick?`<span class="nk">@${esc(p.b_nick)}</span>`:''}</div><span class="mute small">${dDay(Date.parse(p.created_at))}</span></div>
+    <div class="mini" style="margin-top:6px"><span class="tag">${t('ceo_msgs',{n:p.msgs})}</span><span class="tag">${t('ceo_chs',{n:p.challenges,m:p.challenges_done})}</span></div></div>`).join('');
 }
 function admFbHtml(){
   const rows=G.adm.d.fb; const f=G.adm.fbf;
@@ -2315,13 +2316,13 @@ function admFbHtml(){
   const body=!rows?`<div class="spin" style="margin:30px auto"></div>`:!rows.length?`<p class="mute">${t('ceo_none')}</p>`:rows.map(x=>`<div class="arow"><div class="t"><span class="st ${x.status}">${t('st_'+x.status)}</span><span class="tag">${t('fk_'+x.kind)}</span><span class="grow small mute">${x.name?esc(x.name)+(x.nick?' @'+esc(x.nick):''):'—'} · ${dShort(Date.parse(x.created_at))}</span></div>
     <p>${esc(x.text)}</p>${x.reply?`<div class="rep"><b>${t('fb_reply')}:</b> ${esc(x.reply)}</div>`:''}
     ${G.adm.reply===x.id?`<div class="field"><textarea class="inp" id="adm-reply" rows="3" maxlength="600" placeholder="${esc(t('ceo_replyph'))}"></textarea></div><div class="acts"><button class="btn sm pri" data-act="admReplySend" data-id="${x.id}">${t('ceo_send')}</button><button class="btn sm" data-act="admReply" data-id="">✕</button></div>`
-     :`<div class="mini">${x.user_id?`<button class="btn sm" data-act="admReply" data-id="${x.id}">💬 ${t('ceo_replyb')}</button>`:''}${['seen','planned','done'].filter(s=>s!==x.status).map(s=>`<button class="chip" data-act="admSt" data-id="${x.id}" data-v="${s}">${t('st_'+s)}</button>`).join('')}</div>`}</div>`).join('');
+     :`<div class="mini">${x.user_id?`<button class="btn sm" data-act="admReply" data-id="${x.id}">${t('ceo_replyb')}</button>`:''}${['seen','planned','done'].filter(s=>s!==x.status).map(s=>`<button class="chip" data-act="admSt" data-id="${x.id}" data-v="${s}">${t('st_'+s)}</button>`).join('')}</div>`}</div>`).join('');
   return `<div class="seg" style="margin-bottom:6px">${chips}</div>${body}`;
 }
 function admRepHtml(){
   const rows=G.adm.d.rep; if(!rows)return `<div class="spin" style="margin:30px auto"></div>`;
   if(!rows.length)return `<p class="mute">${t('ceo_none')}</p>`;
-  return rows.map(r=>`<div class="arow"><div class="t"><b>🚩 ${esc(r.target||'?')}</b>${r.target_nick?`<span class="nk">@${esc(r.target_nick)}</span>`:''}<span class="grow"></span><span class="mute small">${dShort(Date.parse(r.created_at))}</span></div>
+  return rows.map(r=>`<div class="arow"><div class="t"><b>${esc(r.target||'?')}</b>${r.target_nick?`<span class="nk">@${esc(r.target_nick)}</span>`:''}<span class="grow"></span><span class="mute small">${dShort(Date.parse(r.created_at))}</span></div>
     <p class="mute small">${t('ceo_from',{n:esc(r.reporter||'?')})}</p><p>${esc(r.reason||'')}</p>
     <div class="mini"><button class="btn sm" data-act="admMute" data-id="${r.target_id}" data-m="${r.muted?0:24}">${r.muted?t('ceo_unmute'):t('ceo_mute')}</button><button class="btn sm" data-act="admDismiss" data-id="${r.id}">${t('ceo_dismiss')}</button></div></div>`).join('');
 }
@@ -2333,15 +2334,15 @@ function admBcHtml(){
    <div class="field"><label>${t('ceo_bc_en')}</label><textarea class="inp" id="bc-en" rows="3" maxlength="600">${esc(b.en)}</textarea></div>
    <div class="field"><label>${t('ceo_bc_aud')}</label><select class="inp" id="bc-goal">${goalOpts(b.goal||'',true)}</select></div>
    <div class="field"><label>${t('ceo_bc_go')}</label><div class="seg">${goes.map(([v,l])=>`<button class="chip ${b.go===v?'on':''}" data-act="admBcGo" data-v="${v}">${l}</button>`).join('')}</div></div>
-   <button class="btn ${G.adm.bcArm?'acc':'pri'} block" style="margin-top:16px" data-act="admBcSend">${G.adm.bcArm?t('ceo_bc_confirm'):'📣 '+t('ceo_bc_send')}</button>`;
+   <button class="btn ${G.adm.bcArm?'acc':'pri'} block" style="margin-top:16px" data-act="admBcSend">${G.adm.bcArm?t('ceo_bc_confirm'):''+t('ceo_bc_send')}</button>`;
 }
 function viewCeo(){
-  if(!G.admin)return `<div class="top">${logo()}${langSwitch()}</div><div class="empty"><big>🔒</big>${t('e_not_admin')}</div>`;
+  if(!G.admin)return `<div class="top">${logo()}${langSwitch()}</div><div class="empty"><big></big>${t('e_not_admin')}</div>`;
   const tab=G.adm.tab;
   const tabs=ADM_TABS.map(k=>`<button class="chip ${tab===k?'on':''}" data-act="admTab" data-v="${k}">${t('ceo_'+k)}</button>`).join('');
   const body=tab==='ov'?admOv():tab==='use'?admUseHtml():tab==='comp'?admCompHtml():tab==='lib'?admLibHtml():tab==='set'?admSetHtml():tab==='users'?`<div class="search"><input class="inp" id="adm-q" placeholder="${esc(t('ceo_search'))}" value="${esc(G.adm.q)}" autocomplete="off" autocapitalize="none"></div><div id="adm-list" style="margin-top:8px">${admUsersHtml()}</div>`:tab==='pairs'?admPairsHtml():tab==='fb'?admFbHtml():tab==='rep'?admRepHtml():admBcHtml();
   return `<div class="top"><button class="btn sm ghost" data-act="ceoBack">← ${t('me')}</button>${langSwitch()}</div>
-   <div class="pagehead row"><h1 class="grow">👑 ${t('ceo')}</h1><button class="btn sm" data-act="admRefresh">↻</button></div>
+   <div class="pagehead row"><h1 class="grow">${t('ceo')}</h1><button class="btn sm" data-act="admRefresh">↻</button></div>
    <div class="atabs">${tabs}</div>${body}`;
 }
 
@@ -2466,16 +2467,16 @@ Object.assign(T.en,{
  plan:"Study plan",plan_t:"Your plan with {n}",plan_sub:"You're partners now — here's exactly what to do next.",
  plan_s1:"Say hi and agree on a time",plan_s1d:"Tap a message to send it.",plan_s2:"Start your first challenge",plan_s2d:"Picked for both of you.",
  plan_s3:"Ways to study together",plan_s3d:"Send an idea to your partner.",plan_s4:"Resources for you two",
- plan_hi1:"Hi {n}! When do you usually study? Let's pick a time 🙂",plan_hi2:"Let's start with a 7-day challenge. Ready? ⚔️",plan_hi3:"What's your goal? Mine is {g} 🎯",
- plan_send:"Send to chat",plan_sent:"Sent ✓",plan_idea_msg:"💡 Let's try: {t} — {d}",plan_all:"See the whole library",
+ plan_hi1:"Hi {n}! When do you usually study? Let's pick a time ",plan_hi2:"Let's start with a 7-day challenge. Ready? ",plan_hi3:"What's your goal? Mine is {g} ",
+ plan_send:"Send to chat",plan_sent:"Sent ✓",plan_idea_msg:"Let's try: {t} — {d}",plan_all:"See the whole library",
  lib:"Study library",lib_sub:"Books, websites and tests for {g}",lib_menu_d:"Books, websites and tests for your goal",lib_none:"Nothing here yet.",lib_card:"Books, sites, practice tests — picked for your goal",
  k_all:"All",k_book:"Books",k_site:"Websites",k_test:"Tests",k_video:"Videos",k_app:"Apps",k_course:"Courses",k_channel:"Channels",
  open:"Open",free:"Free",paid:"Paid",gtpick:"GT pick",
- mission:"Today's mission",mission_done:"Done",mission_ok:"Mission complete! 🎉",
- vs_lead:"🔥 You lead by {n}",vs_behind:"⚡ {p} is ahead by {n} — catch up!",vs_tie:"🤝 Neck and neck",
+ mission:"Today's mission",mission_done:"Done",mission_ok:"Mission complete! ",
+ vs_lead:"You lead by {n}",vs_behind:"{p} is ahead by {n} — catch up!",vs_tie:"Neck and neck",
  hu_title:"{p} is ahead of you",hu_sub:"{c}: {a} vs {b} · log now",rank_of:"#{r} of {n}",
  nudge:"Motivation pushes",nudge_on:"On — we tell you when someone overtakes you",nudge_off:"Off",
- official:"OFFICIAL",comp:"COMPETITION",prize:"🎁 Prize: {p}",g_official:"Official challenges",
+ official:"OFFICIAL",comp:"COMPETITION",prize:"Prize: {p}",g_official:"Official challenges",
  banned:"Your account is limited. Write to support if you think this is a mistake.",
  e_banned:"Your account is limited.",e_bad_value:"Invalid value",e_bad_user:"Not allowed",e_bad_prize:"Prize text is too long",e_bad_max:"Max people: 2–10000",e_bad_goal:"Invalid goal",e_bad_text:"Write a message first",
  rw_words:"Small daily word goals beat cramming.",rw_listen:"Regular listening trains your ear for every accent.",rw_read:"Timed passages build speed and accuracy.",
@@ -2547,16 +2548,16 @@ Object.assign(T.uz,{
  plan:"O‘qish rejasi",plan_t:"{n} bilan rejangiz",plan_sub:"Endi hamrohsiz — keyingi qadamlar shu yerda.",
  plan_s1:"Salomlashing va vaqt kelishing",plan_s1d:"Yuborish uchun xabarni bosing.",plan_s2:"Birinchi musobaqani boshlang",plan_s2d:"Ikkalangiz uchun tanlangan.",
  plan_s3:"Birga o‘qish usullari",plan_s3d:"G‘oyani hamrohingizga yuboring.",plan_s4:"Ikkalangiz uchun manbalar",
- plan_hi1:"Salom {n}! Odatda qachon o‘qiysiz? Keling, vaqt belgilaymiz 🙂",plan_hi2:"Keling, 7 kunlik musobaqadan boshlaymiz. Tayyormisiz? ⚔️",plan_hi3:"Maqsadingiz qanday? Meniki — {g} 🎯",
- plan_send:"Chatga yuborish",plan_sent:"Yuborildi ✓",plan_idea_msg:"💡 Keling, sinab ko‘ramiz: {t} — {d}",plan_all:"Butun kutubxonani ko‘rish",
+ plan_hi1:"Salom {n}! Odatda qachon o‘qiysiz? Keling, vaqt belgilaymiz ",plan_hi2:"Keling, 7 kunlik musobaqadan boshlaymiz. Tayyormisiz? ",plan_hi3:"Maqsadingiz qanday? Meniki — {g} ",
+ plan_send:"Chatga yuborish",plan_sent:"Yuborildi ✓",plan_idea_msg:"Keling, sinab ko‘ramiz: {t} — {d}",plan_all:"Butun kutubxonani ko‘rish",
  lib:"O‘quv kutubxona",lib_sub:"{g} uchun kitoblar, saytlar va testlar",lib_menu_d:"Maqsadingizga mos kitob, sayt va testlar",lib_none:"Hozircha hech narsa yo‘q.",lib_card:"Kitoblar, saytlar, mashq testlari — maqsadingizga mos",
  k_all:"Hammasi",k_book:"Kitoblar",k_site:"Saytlar",k_test:"Testlar",k_video:"Videolar",k_app:"Ilovalar",k_course:"Kurslar",k_channel:"Kanallar",
  open:"Ochish",free:"Bepul",paid:"Pullik",gtpick:"GT tanlovi",
- mission:"Bugungi vazifa",mission_done:"Bajarildi",mission_ok:"Vazifa bajarildi! 🎉",
- vs_lead:"🔥 {n} ga oldindasiz",vs_behind:"⚡ {p} {n} ga oldinda — yetib oling!",vs_tie:"🤝 Teng-teng",
+ mission:"Bugungi vazifa",mission_done:"Bajarildi",mission_ok:"Vazifa bajarildi! ",
+ vs_lead:"{n} ga oldindasiz",vs_behind:"{p} {n} ga oldinda — yetib oling!",vs_tie:"Teng-teng",
  hu_title:"{p} sizdan oldinda",hu_sub:"{c}: {a} — {b} · hozir natija kiriting",rank_of:"{n} tadan #{r}",
  nudge:"Motivatsion eslatmalar",nudge_on:"Yoqilgan — kimdir quvib o‘tsa, xabar beramiz",nudge_off:"O‘chirilgan",
- official:"RASMIY",comp:"MUSOBAQA",prize:"🎁 Sovrin: {p}",g_official:"Rasmiy musobaqalar",
+ official:"RASMIY",comp:"MUSOBAQA",prize:"Sovrin: {p}",g_official:"Rasmiy musobaqalar",
  banned:"Hisobingiz cheklangan. Xato deb o‘ylasangiz, qo‘llab-quvvatlashga yozing.",
  e_banned:"Hisobingiz cheklangan.",e_bad_value:"Noto‘g‘ri qiymat",e_bad_user:"Ruxsat yo‘q",e_bad_prize:"Sovrin matni juda uzun",e_bad_max:"Ko‘pi bilan kishi: 2–10000",e_bad_goal:"Noto‘g‘ri maqsad",e_bad_text:"Avval xabar yozing",
  rw_words:"Kichik kundalik so‘z maqsadi bir kunda yodlashdan samaraliroq.",rw_listen:"Muntazam listening qulog‘ingizni har xil talaffuzga o‘rgatadi.",rw_read:"Vaqt bilan ishlangan matnlar tezlik va aniqlikni oshiradi.",
@@ -2660,15 +2661,15 @@ function recChallenges(a,b){
 
 // Ways to study together (per goal group), matched to skills + preferred style
 const IDEAS={
- lang:[{k:'essay',e:'✍️',sk:['writing'],st:['notes']},{k:'mockspk',e:'🎙️',sk:['speaking'],st:['calls']},{k:'wduel',e:'⚔️',sk:['vocab'],st:['duels','quiz']},
-       {k:'shadow',e:'🎧',sk:['listening','speaking'],st:['calls','notes']},{k:'rrace',e:'⏱️',sk:['reading'],st:['duels']},{k:'ghunt',e:'🔎',sk:['grammar'],st:['notes','checkin']},
-       {k:'quiet',e:'🤫',sk:[],st:['quiet']},{k:'daily',e:'✅',sk:[],st:['checkin']}],
- subj:[{k:'tduel',e:'⚔️',sk:['tests','speed'],st:['duels']},{k:'teachb',e:'🎓',sk:['theory'],st:['calls','quiz']},{k:'mistake',e:'📸',sk:['problems'],st:['notes']},
-       {k:'cards',e:'🃏',sk:['memory'],st:['quiz','notes']},{k:'sprint',e:'⏱️',sk:['speed','problems'],st:['duels','quiet']},{k:'essayx',e:'✍️',sk:['essay'],st:['notes']},
-       {k:'quiet',e:'🤫',sk:[],st:['quiet']},{k:'daily',e:'✅',sk:[],st:['checkin']}],
- tech:[{k:'pair',e:'👥',sk:['projects','basics'],st:['calls']},{k:'review',e:'🔍',sk:['projects','web'],st:['notes']},{k:'kata',e:'⚔️',sk:['algo'],st:['duels']},
-       {k:'ship',e:'🚀',sk:['projects','web'],st:[]},{k:'prompt',e:'💬',sk:['prompts'],st:['duels','quiz']},{k:'dataq',e:'📊',sk:['data'],st:['notes']},
-       {k:'quiet',e:'🤫',sk:[],st:['quiet']},{k:'daily',e:'✅',sk:[],st:['checkin']}]
+ lang:[{k:'essay',e:'',sk:['writing'],st:['notes']},{k:'mockspk',e:'',sk:['speaking'],st:['calls']},{k:'wduel',e:'',sk:['vocab'],st:['duels','quiz']},
+       {k:'shadow',e:'',sk:['listening','speaking'],st:['calls','notes']},{k:'rrace',e:'',sk:['reading'],st:['duels']},{k:'ghunt',e:'',sk:['grammar'],st:['notes','checkin']},
+       {k:'quiet',e:'',sk:[],st:['quiet']},{k:'daily',e:'',sk:[],st:['checkin']}],
+ subj:[{k:'tduel',e:'',sk:['tests','speed'],st:['duels']},{k:'teachb',e:'',sk:['theory'],st:['calls','quiz']},{k:'mistake',e:'',sk:['problems'],st:['notes']},
+       {k:'cards',e:'',sk:['memory'],st:['quiz','notes']},{k:'sprint',e:'',sk:['speed','problems'],st:['duels','quiet']},{k:'essayx',e:'',sk:['essay'],st:['notes']},
+       {k:'quiet',e:'',sk:[],st:['quiet']},{k:'daily',e:'',sk:[],st:['checkin']}],
+ tech:[{k:'pair',e:'',sk:['projects','basics'],st:['calls']},{k:'review',e:'',sk:['projects','web'],st:['notes']},{k:'kata',e:'',sk:['algo'],st:['duels']},
+       {k:'ship',e:'',sk:['projects','web'],st:[]},{k:'prompt',e:'',sk:['prompts'],st:['duels','quiz']},{k:'dataq',e:'',sk:['data'],st:['notes']},
+       {k:'quiet',e:'',sk:[],st:['quiet']},{k:'daily',e:'',sk:[],st:['checkin']}]
 };
 function pickIdeas(a,b){
   const sk=[...new Set([...(a.skills||[]),...((b&&b.skills)||[])])], st=[...new Set([...(a.style||[]),...((b&&b.style)||[])])];
@@ -2804,7 +2805,7 @@ const LIB=[
  {k:'forest',g:['all'],sk:[],lv:[1,4],kind:'app',t:'Forest — stay off your phone',u:'https://www.forestapp.cc',
   en:'A tree grows while you don’t touch your phone.',uz:'Telefonga tegmasangiz — daraxt o‘sadi.'}
 ];
-const KIND_I={book:'📘',site:'🌐',test:'📝',video:'🎬',app:'📱',course:'🎓',channel:'📣'};
+const KIND_I={book:'',site:'',test:'',video:'',app:'',course:'',channel:''};
 function libFor(a,b){
   const goal=a.goal||'general', lvl=a.level||2, sk=[...new Set([...(a.skills||[]),...((b&&b.skills)||[])])];
   const db=(G.res||[]).filter(r=>(r.goal==='all'||r.goal===goal)&&lvl>=r.lvl_min&&lvl<=r.lvl_max)
@@ -2815,9 +2816,9 @@ function libFor(a,b){
 }
 function libItem(x){
   const note=S.lang==='uz'?(x.uz||x.en):(x.en||x.uz);
-  return `<div class="lib-it"><span class="k">${KIND_I[x.kind]||'🔗'}</span><div class="grow"><h3>${esc(x.t)}</h3>${note?`<p>${esc(note)}</p>`:''}
-   <div class="mini">${x.gt?`<span class="tag gtpick">⭐ ${t('gtpick')}</span>`:''}<span class="tag">${t('k_'+x.kind)}</span>${x.f===0?`<span class="tag hot">${t('paid')}</span>`:(x.kind!=='book'?`<span class="tag hit">${t('free')}</span>`:'')}
-   ${x.u?`<button class="btn sm" style="margin-left:auto" data-act="resOpen" data-k="${esc(x.k)}">${t('open')} ↗</button>`:''}</div></div></div>`;
+  return `<div class="lib-it"><span class="k">${KIND_I[x.kind]||''}</span><div class="grow"><h3>${esc(x.t)}</h3>${note?`<p>${esc(note)}</p>`:''}
+   <div class="mini">${x.gt?`<span class="tag gtpick">${t('gtpick')}</span>`:''}<span class="tag">${t('k_'+x.kind)}</span>${x.f===0?`<span class="tag hot">${t('paid')}</span>`:(x.kind!=='book'?`<span class="tag hit">${t('free')}</span>`:'')}
+   ${x.u?`<button class="btn sm" style="margin-left:auto" data-act="resOpen" data-k="${esc(x.k)}">${t('open')} </button>`:''}</div></div></div>`;
 }
 function openExt(url){
   try{if(tg&&tg.openLink){tg.openLink(url);return}}catch(e){}
@@ -2828,9 +2829,9 @@ function sheetLib(){
   const k=ui.lib.kind||'all', list=k==='all'?all:all.filter(x=>x.kind===k);
   ui.libList=all;
   return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><i class="gz"></i><div class="grab"></div>
-   <h2 style="font-size:23px;font-weight:850">📚 ${t('lib')}</h2><p class="mute small" style="margin:4px 0 12px">${t('lib_sub',{g:esc(goalLabel(a.goal||'general'))})}</p>
-   <div class="cats" style="margin-bottom:12px">${kinds.map(x=>`<button class="chip ${k===x?'on':''}" data-act="libKind" data-v="${x}">${x==='all'?'✨':KIND_I[x]} ${t('k_'+x)}</button>`).join('')}</div>
-   ${list.length?list.map(libItem).join(''):`<div class="empty"><big>📭</big>${t('lib_none')}</div>`}</div></div>`;
+   <h2 style="font-size:23px;font-weight:850">${t('lib')}</h2><p class="mute small" style="margin:4px 0 12px">${t('lib_sub',{g:esc(goalLabel(a.goal||'general'))})}</p>
+   <div class="cats" style="margin-bottom:12px">${kinds.map(x=>`<button class="chip ${k===x?'on':''}" data-act="libKind" data-v="${x}">${x==='all'?'':KIND_I[x]} ${t('k_'+x)}</button>`).join('')}</div>
+   ${list.length?list.map(libItem).join(''):`<div class="empty"><big></big>${t('lib_none')}</div>`}</div></div>`;
 }
 
 /* ----- the study plan you get after matching ----- */
@@ -2842,17 +2843,17 @@ function sheetPlan(){
   const hi=['plan_hi1','plan_hi2','plan_hi3'].map(k=>`<button class="chip" style="white-space:normal;text-align:left;line-height:1.3" data-act="planHi" data-k="${k}">${esc(t(k,{n:s.n,g:lab('goal',a.goal).split(' (')[0]}))}</button>`).join('');
   const common=inter(a.skills,s.skills).map(v=>`<span class="tag hit">${ico('skills',v)} ${lab('skills',v)}</span>`).join('');
   return `<div class="layer" data-act="closeLayer"><div class="sheet" data-stop="1"><i class="gz"></i><div class="grab"></div>
-   <div class="row">${avS(s,'lg')}<div class="grow"><h2 style="font-size:22px;font-weight:850">🧭 ${t('plan_t',{n:esc(s.n)})}</h2><p class="mute small" style="margin-top:4px">${t('plan_sub')}</p></div></div>
+   <div class="row">${avS(s,'lg')}<div class="grow"><h2 style="font-size:22px;font-weight:850">${t('plan_t',{n:esc(s.n)})}</h2><p class="mute small" style="margin-top:4px">${t('plan_sub')}</p></div></div>
    ${common?`<div class="tags" style="margin:12px 0 4px">${common}</div>`:''}
    <div class="plan-step" style="margin-top:14px"><h3><i>1</i>${t('plan_s1')}</h3><p class="sub">${t('plan_s1d')}</p><div class="seg" style="flex-direction:column;align-items:stretch">${hi}</div></div>
    <div class="plan-step"><h3><i>2</i>${t('plan_s2')}</h3><p class="sub">${t('plan_s2d')}</p>
     ${recs.map((r,i)=>`<div class="idea"><div class="row" style="gap:10px"><span style="font-size:26px">${CH[r.type].i}</span><div class="grow"><b>${r.target} ${esc(chUnit(r.type))} · ${esc(chName(r.type))}</b>
-      <p style="margin:2px 0 0">${t('days_n',{n:r.days})} · ${r.mode==='race'?t('mr'):t('mt')}</p></div><button class="btn sm pri" data-act="recStart" data-i="${i}" data-p="${s.id}">⚔️</button></div><p style="margin:8px 0 0">${t('rw_'+r.type)}</p></div>`).join('')}</div>
+      <p style="margin:2px 0 0">${t('days_n',{n:r.days})} · ${r.mode==='race'?t('mr'):t('mt')}</p></div><button class="btn sm pri" data-act="recStart" data-i="${i}" data-p="${s.id}"></button></div><p style="margin:8px 0 0">${t('rw_'+r.type)}</p></div>`).join('')}</div>
    <div class="plan-step"><h3><i>3</i>${t('plan_s3')}</h3><p class="sub">${t('plan_s3d')}</p>
-    ${ideas.map(x=>`<div class="idea"><b>${x.e} ${t('sx_'+x.k+'_t')}</b><p>${t('sx_'+x.k+'_d')}</p><button class="btn sm" data-act="ideaSend" data-k="${x.k}">📤 ${t('plan_send')}</button></div>`).join('')}</div>
+    ${ideas.map(x=>`<div class="idea"><b>${x.e} ${t('sx_'+x.k+'_t')}</b><p>${t('sx_'+x.k+'_d')}</p><button class="btn sm" data-act="ideaSend" data-k="${x.k}">${t('plan_send')}</button></div>`).join('')}</div>
    <div class="plan-step"><h3><i>4</i>${t('plan_s4')}</h3>${res.map(libItem).join('')}
-    <button class="btn block" style="margin-top:4px" data-act="libOpen">📚 ${t('plan_all')}</button></div>
-   <button class="btn pri block" style="margin-top:6px" data-act="chat" data-id="${s.id}">💬 ${t('msg').replace('…','')}</button></div></div>`;
+    <button class="btn block" style="margin-top:4px" data-act="libOpen">${t('plan_all')}</button></div>
+   <button class="btn pri block" style="margin-top:6px" data-act="chat" data-id="${s.id}">${t('msg').replace('…','')}</button></div></div>`;
 }
 async function sendTo(pid,text){
   if(LIVE){await BE.rpc('send_message',{p_to:pid,p_text:text.slice(0,500)});syncAll().catch(()=>{});return}
@@ -2874,10 +2875,10 @@ function recsHtml(){
   const a=S.me.a; if(!a.goal)return '';
   const ps=Object.keys(S.req).filter(id=>S.req[id]==='partner'), list=recChallenges(a,null).slice(0,6); ui.recList=list;
   const card=(r,i)=>{
-    const btn=ps.length?`<button class="btn sm pri" data-act="recStart" data-i="${i}">⚔️ ${ps.length===1?t('rc_with',{n:esc(byId(ps[0]).n)}):t('rc_pick')}</button>`
-      :(LIVE?`<button class="btn sm" data-act="recGroup" data-i="${i}">👥 ${t('rc_group')}</button>`:`<button class="btn sm" data-act="tab" data-v="discover">🔎 ${t('rc_nop')}</button>`);
+    const btn=ps.length?`<button class="btn sm pri" data-act="recStart" data-i="${i}">${ps.length===1?t('rc_with',{n:esc(byId(ps[0]).n)}):t('rc_pick')}</button>`
+      :(LIVE?`<button class="btn sm" data-act="recGroup" data-i="${i}">${t('rc_group')}</button>`:`<button class="btn sm" data-act="tab" data-v="discover">${t('rc_nop')}</button>`);
     return `<div class="rc"><span class="e">${CH[r.type].i}</span><h3>${r.target} ${esc(chUnit(r.type))}</h3><div class="row" style="gap:6px;flex-wrap:wrap"><span class="lvl">${esc(chName(r.type))}</span><span class="mute small">${t('days_n',{n:r.days})}</span></div><p>${t('rw_'+r.type)}</p>${btn}</div>`};
-  return `<div class="sec" style="margin-top:6px">✨ ${t('foryou')}</div><p class="mute small" style="margin:-6px 0 6px">${t('foryou_sub')}</p><div class="recs">${list.map(card).join('')}</div>`;
+  return `<div class="sec" style="margin-top:6px">${t('foryou')}</div><p class="mute small" style="margin:-6px 0 6px">${t('foryou_sub')}</p><div class="recs">${list.map(card).join('')}</div>`;
 }
 
 /* =====================================================================
@@ -3123,7 +3124,7 @@ function bannerHtml(){
   const txt=(S.lang==='uz'?(b.uz||b.en):(b.en||b.uz))||''; if(!txt)return '';
   let seen='';try{seen=localStorage.getItem('gt_bn')||''}catch(e){}
   if(seen===String(b.v||txt))return '';
-  return `<div class="banner"><span class="bi">📣</span><div class="grow"><p>${esc(txt)}</p>${b.go?`<button class="btn sm pri" style="margin-top:8px" data-act="bannerGo">${t('open')} →</button>`:''}</div><button class="icon" style="width:30px;height:30px;font-size:13px;flex:none" data-act="bannerX" aria-label="close">✕</button></div>`;
+  return `<div class="banner"><span class="bi"></span><div class="grow"><p>${esc(txt)}</p>${b.go?`<button class="btn sm pri" style="margin-top:8px" data-act="bannerGo">${t('open')} →</button>`:''}</div><button class="icon" style="width:30px;height:30px;font-size:13px;flex:none" data-act="bannerX" aria-label="close">✕</button></div>`;
 }
 
 /* ----- competitive cues ----- */
@@ -3141,7 +3142,7 @@ function headsUp(){
   const c=S.ch.filter(x=>x.status==='active'&&x.mode==='race'&&x.theirs>x.mine).sort((a,b)=>(b.theirs-b.mine)-(a.theirs-a.mine))[0];
   if(!c)return '';
   const s=byId(c.pid);
-  return `<div class="headsup" data-act="chOpen" data-id="${c.id}"><span style="font-size:26px">⚡</span><div class="grow"><b>${t('hu_title',{p:esc(s.n)})}</b><span class="small mute">${t('hu_sub',{c:esc(chTitle(c)),a:c.theirs,b:c.mine})}</span></div><span class="mute" style="font-size:20px">›</span></div>`;
+  return `<div class="headsup" data-act="chOpen" data-id="${c.id}"><span style="font-size:26px"></span><div class="grow"><b>${t('hu_title',{p:esc(s.n)})}</b><span class="small mute">${t('hu_sub',{c:esc(chTitle(c)),a:c.theirs,b:c.mine})}</span></div><span class="mute" style="font-size:20px">›</span></div>`;
 }
 const gRank=g=>{const m=G.mem[g.id]||[],i=m.findIndex(x=>x.uid===BE.uid);return i<0?0:i+1};
 
@@ -3168,11 +3169,11 @@ function admUseHtml(){
   if(!d)return `<div class="seg" style="margin-bottom:10px">${per}</div><div class="spin" style="margin:40px auto"></div>`;
   const vm=Math.max(1,...(d.views||[]).map(x=>x.min));
   const views=(d.views||[]).map(x=>`<div class="vbar"><span>${esc(vName(x.view))}</span><div class="bar"><i style="width:${x.min/vm*100}%"></i></div><span>${fmtMin(x.min)} · ${t('u_ppl',{n:x.users})}</span></div>`).join('');
-  const users=(d.users||[]).map(u=>`<div class="utop" data-act="admUser" data-id="${u.id}">${avatar(u.name,hueOf(u.id),'sm',u.photo_url)}<div class="grow" style="min-width:0"><b>${esc(u.name)}</b>${u.nick?`<span class="nk">@${esc(u.nick)}</span>`:''}${u.banned?' 🚫':''}
+  const users=(d.users||[]).map(u=>`<div class="utop" data-act="admUser" data-id="${u.id}">${avatar(u.name,hueOf(u.id),'sm',u.photo_url)}<div class="grow" style="min-width:0"><b>${esc(u.name)}</b>${u.nick?`<span class="nk">@${esc(u.nick)}</span>`:''}${u.banned?' ':''}
      <div class="mute small">${u.goal?esc(goalLabel(u.goal)):'—'} · ${esc(vName(u.top_view||''))}</div></div><div class="m">${fmtMin(Math.round(u.sec/60))}<small>${t('u_opens',{n:u.opens})} · ${t('u_days',{n:u.days})}</small></div></div>`).join('');
   const ev=(d.events||[]).map(x=>`<div class="xrow"><span>•</span><span>${esc(T.en['ev_'+x.kind]?t('ev_'+x.kind):x.kind)}</span><b>${x.n} <span class="mute small">· ${t('u_ppl',{n:x.users})}</span></b></div>`).join('');
-  const nd=(d.nudges||[]).map(x=>`<div class="xrow"><span>⚡</span><span>${esc(T.en['nk_'+x.kind]?t('nk_'+x.kind):x.kind)}</span><b>${x.n}</b></div>`).join('');
-  const res=(d.res||[]).map(x=>`<div class="xrow"><span>📚</span><span>${esc(resName(x.ref))}</span><b>${x.n}</b></div>`).join('');
+  const nd=(d.nudges||[]).map(x=>`<div class="xrow"><span></span><span>${esc(T.en['nk_'+x.kind]?t('nk_'+x.kind):x.kind)}</span><b>${x.n}</b></div>`).join('');
+  const res=(d.res||[]).map(x=>`<div class="xrow"><span></span><span>${esc(resName(x.ref))}</span><b>${x.n}</b></div>`).join('');
   const none=`<p class="mute small">${t('u_none')}</p>`, lastRow=(d.days||[])[(d.days||[]).length-1], lastDau=lastRow?lastRow.users:0;
   return `<div class="seg" style="margin-bottom:12px">${per}</div>
    <div class="kpis"><div class="kpi"><b data-cnt="${lastDau}">${lastDau}</b><span>${t('k_dau')}</span></div><div class="kpi"><b>${d.avg_min||0}</b><span>${t('u_avgk')}</span></div></div>
@@ -3194,17 +3195,17 @@ function sheetAdmUser(){
   const views=(d.views||[]).map(x=>`<div class="vbar"><span>${esc(vName(x.view))}</span><div class="bar"><i style="width:${x.min/vm*100}%"></i></div><span>${fmtMin(x.min)}</span></div>`).join('');
   const ans=[a.goal&&`${ico('goal',a.goal)} ${lab('goal',a.goal)}`,a.level&&`${ico('level',a.level)} ${lvOf(a.goal,a.level)}`,a.target&&`${ico('target',a.target)} ${lab('target',a.target)}`,a.time&&`${ico('time',a.time)} ${lab('time',a.time)}`,a.hours&&`${ico('hours',a.hours)} ${lab('hours',a.hours)}`,
     ...(a.skills||[]).map(v=>`${ico('skills',v)} ${lab('skills',v)}`),...(a.style||[]).map(v=>`${ico('style',v)} ${lab('style',v)}`)].filter(Boolean).map(x=>`<span class="tag">${x}</span>`).join('');
-  const parts=(d.partners||[]).map(x=>`<div class="xrow"><span>🤝</span><span>${esc(x.name)}${x.nick?`<span class="nk">@${esc(x.nick)}</span>`:''}</span><b>💬 ${x.msgs}</b></div>`).join('');
+  const parts=(d.partners||[]).map(x=>`<div class="xrow"><span></span><span>${esc(x.name)}${x.nick?`<span class="nk">@${esc(x.nick)}</span>`:''}</span><b>${x.msgs}</b></div>`).join('');
   const chs=(d.challenges||[]).map(c=>`<div class="hrow"><b class="${c.won?'pos':''}">${c.mine}/${c.target}</b><span class="n">${esc(c.what)} · ${esc(c.partner||'')} (${c.theirs})</span><time>${T.en['cs_'+c.status]?t('cs_'+c.status):esc(c.status)}</time></div>`).join('');
-  const grs=(d.groups||[]).map(g=>`<div class="hrow"><b>${g.done?'✅':''}${g.progress}/${g.target}</b><span class="n">${esc(g.emoji)} ${esc(g.title)}</span><time>${dDay(Date.parse(g.joined_at))}</time></div>`).join('');
+  const grs=(d.groups||[]).map(g=>`<div class="hrow"><b>${g.done?'✅':''}${g.progress}/${g.target}</b><span class="n">${esc(g.title)}</span><time>${dDay(Date.parse(g.joined_at))}</time></div>`).join('');
   const evs=(d.events||[]).map(e=>`<div class="hrow"><b>•</b><span class="n">${esc(T.en['ev_'+e.kind]?t('ev_'+e.kind):e.kind)}${e.ref?' · '+esc(e.kind==='res_open'?resName(e.ref):e.ref):''}</span><time>${dShort(Date.parse(e.created_at))}</time></div>`).join('');
   const arm=G.adm.banArm===p.id;
-  return head+`<div class="row">${avatar(p.name||'?',hueOf(p.id||''),'lg',p.photo_url)}<div class="grow"><h2 style="font-size:21px;font-weight:850">${esc(p.name||'')}${p.badge?' '+BADGE[p.badge]:''}${p.banned?' 🚫':''}</h2>
-     ${p.nick?`<p class="small" style="font-weight:750;color:var(--pri)">@${esc(p.nick)}</p>`:''}<p class="mute small">${p.city?'📍 '+esc(p.city)+' ':''}${p.school?'🎓 '+esc(p.school):''}</p>
+  return head+`<div class="row">${avatar(p.name||'?',hueOf(p.id||''),'lg',p.photo_url)}<div class="grow"><h2 style="font-size:21px;font-weight:850">${esc(p.name||'')}${p.badge?' '+BADGE[p.badge]:''}${p.banned?' ':''}</h2>
+     ${p.nick?`<p class="small" style="font-weight:750;color:var(--pri)">@${esc(p.nick)}</p>`:''}<p class="mute small">${p.city?''+esc(p.city)+' ':''}${p.school?''+esc(p.school):''}</p>
      <p class="mute small">${t('ceo_joined',{d:dDay(Date.parse(p.created_at))})} · ${t('ceo_seen',{d:dShort(Date.parse(p.last_seen))})}${p.tg_id?` · ${t('ud_tg')} ${p.tg_id}`:''}</p></div></div>
    ${p.bio?`<p style="margin-top:10px">${esc(p.bio)}</p>`:''}
    <div class="statgrid"><div><b>${fmtMin(d.total_min)}</b><span>${t('ud_total')}</span></div><div><b>${d.opens||0}</b><span>${t('ud_opens')}</span></div><div><b>${p.xp||0}</b><span>XP</span></div>
-    <div><b>🔥 ${p.streak||0}</b><span>${t('ud_streak')}</span></div><div><b>${d.msgs_sent||0}</b><span>${t('ud_msgs')}</span></div><div><b>${(d.partners||[]).length}</b><span>${t('ud_partners')}</span></div></div>
+    <div><b>${p.streak||0}</b><span>${t('ud_streak')}</span></div><div><b>${d.msgs_sent||0}</b><span>${t('ud_msgs')}</span></div><div><b>${(d.partners||[]).length}</b><span>${t('ud_partners')}</span></div></div>
    <div class="sec">${t('ud_14')}</div><div class="card">${days}</div>
    <div class="sec">${t('ud_views')}</div><div class="card">${views||`<p class="mute small">${t('u_none')}</p>`}</div>
    <div class="sec">${t('ud_answers')}</div><div class="tags">${ans||'—'}</div>
@@ -3213,10 +3214,10 @@ function sheetAdmUser(){
    ${grs?`<div class="sec">${t('ud_groups')}</div><div class="hist">${grs}</div>`:''}
    ${evs?`<div class="sec">${t('ud_events')}</div><div class="hist">${evs}</div>`:''}
    <div class="sec">${t('ud_msg')}</div><textarea class="inp" id="ud-msg" rows="3" maxlength="600" placeholder="${esc(t('ud_msgph'))}">${esc(G.adm.udMsg||'')}</textarea>
-   <button class="btn pri block" style="margin-top:10px" data-act="admMsg" data-id="${p.id}">📩 ${t('ceo_send')}</button>
-   <div class="mini" style="margin-top:14px"><button class="btn sm" data-act="admBadge" data-id="${p.id}" data-b="${p.badge||''}">🏅 ${t('ceo_badge')}</button>
+   <button class="btn pri block" style="margin-top:10px" data-act="admMsg" data-id="${p.id}">${t('ceo_send')}</button>
+   <div class="mini" style="margin-top:14px"><button class="btn sm" data-act="admBadge" data-id="${p.id}" data-b="${p.badge||''}">${t('ceo_badge')}</button>
     <button class="btn sm" data-act="admMute" data-id="${p.id}" data-m="${p.muted?0:24}">${p.muted?t('ceo_unmute'):t('ceo_mute')}</button>
-    <button class="btn sm ${arm?'acc':''}" data-act="admBan" data-id="${p.id}" data-on="${p.banned?0:1}" style="${p.banned||arm?'':'color:var(--danger)'}">${p.banned?t('ceo_unban'):(arm?t('ceo_ban2'):'🚫 '+t('ceo_ban'))}</button></div>
+    <button class="btn sm ${arm?'acc':''}" data-act="admBan" data-id="${p.id}" data-on="${p.banned?0:1}" style="${p.banned||arm?'':'color:var(--danger)'}">${p.banned?t('ceo_unban'):(arm?t('ceo_ban2'):''+t('ceo_ban'))}</button></div>
    </div></div>`;
 }
 async function loadUserDetail(id){
@@ -3228,7 +3229,7 @@ async function loadUserDetail(id){
 const cfFresh=()=>({title:'',descr:'',emoji:'🏆',target:20,unit:'',days:14,max:1000,prize:'',goal:'',pinned:true,notify:true});
 function admCompHtml(){
   const f=G.adm.cf||(G.adm.cf=cfFresh()), rows=G.adm.d.comp;
-  const form=`<div class="adm-form"><h3 style="font-size:16px;font-weight:850">🏆 ${t('cf_new')}</h3>
+  const form=`<div class="adm-form"><h3 style="font-size:16px;font-weight:850">${t('cf_new')}</h3>
    <div class="field"><label>${t('cf_title')}</label><input class="inp" id="cf-title" maxlength="60" value="${esc(f.title)}"></div>
    <div class="field"><label>${t('cf_desc')}</label><textarea class="inp" id="cf-descr" rows="2" maxlength="300">${esc(f.descr)}</textarea></div>
    <div class="field">${emojiRow(f.emoji,'cfEmoji').replace('<div class="emos">','<div class="emos"><button class="emo '+(f.emoji==='🏆'?'on':'')+'" data-act="cfEmoji" data-v="🏆">🏆</button>')}</div>
@@ -3237,20 +3238,20 @@ function admCompHtml(){
    <div class="field"><label>${t('cf_max')}</label><div class="seg">${[50,200,1000,5000].map(x=>`<button class="chip ${f.max===x?'on':''}" data-act="cfMax" data-v="${x}">${x}</button>`).join('')}</div></div>
    <div class="field"><label>${t('cf_prize')}</label><input class="inp" id="cf-prize" maxlength="120" placeholder="${esc(t('cf_prizeph'))}" value="${esc(f.prize)}"></div>
    <div class="field"><label>${t('cf_aud')}</label><select class="inp" id="cf-goal">${goalOpts(f.goal,true)}</select></div>
-   <div class="tgl" data-act="cfTog" data-k="pinned"><span class="grow"><b>📌 ${t('cf_pin')}</b></span><span class="sw ${f.pinned?'on':''}"></span></div>
-   <div class="tgl" data-act="cfTog" data-k="notify"><span class="grow"><b>📣 ${t('cf_notify')}</b></span><span class="sw ${f.notify?'on':''}"></span></div>
+   <div class="tgl" data-act="cfTog" data-k="pinned"><span class="grow"><b>${t('cf_pin')}</b></span><span class="sw ${f.pinned?'on':''}"></span></div>
+   <div class="tgl" data-act="cfTog" data-k="notify"><span class="grow"><b>${t('cf_notify')}</b></span><span class="sw ${f.notify?'on':''}"></span></div>
    <button class="btn pri block" style="margin-top:8px" data-act="cfCreate">${t('cf_create')} →</button></div>`;
   const list=!rows?`<div class="spin" style="margin:30px auto"></div>`:!rows.length?`<p class="mute">${t('ceo_none')}</p>`:rows.map(g=>{
     const A_=G.adm;
     return `<div class="arow"><div class="t"><span style="font-size:24px">${esc(g.emoji)}</span><div class="grow"><b>${esc(g.title)}</b> ${g.official?`<span class="otag">${g.prize?t('comp'):t('official')}</span>`:''}${g.pinned?' 📌':''}
       <div class="mute small">${g.target} ${esc(g.unit)} · ${g.running&&g.status==='open'?t('cf_ends',{d:dDay(Date.parse(g.ends_at))}):(g.status==='closed'?t('g_closed'):t('g_ended'))}${g.goal?' · '+esc(goalLabel(g.goal)):''}${g.official?'':' · '+t('cf_by',{n:esc(g.owner||'?')})}</div></div></div>
      ${g.prize?`<div class="prize">${t('prize',{p:esc(g.prize)})}</div>`:''}
-     <div class="mini"><span class="tag">👥 ${t('cf_members',{n:g.members,d:g.finished,l:g.logs_24h})}</span></div>
-     <div class="mini"><button class="btn sm" data-act="gOpen" data-id="${g.id}">👁</button>
-      ${g.running&&g.status==='open'?`<button class="btn sm ${A_.annArm===g.id?'acc':''}" data-act="cfAnn" data-id="${g.id}">📣 ${A_.annArm===g.id?t('cf_ann2'):t('cf_ann')}</button>`:''}
-      <button class="btn sm" data-act="cfPin" data-id="${g.id}">${g.pinned?t('cf_unpin'):'📌 '+t('cf_pinb')}</button>
+     <div class="mini"><span class="tag">${t('cf_members',{n:g.members,d:g.finished,l:g.logs_24h})}</span></div>
+     <div class="mini"><button class="btn sm" data-act="gOpen" data-id="${g.id}"></button>
+      ${g.running&&g.status==='open'?`<button class="btn sm ${A_.annArm===g.id?'acc':''}" data-act="cfAnn" data-id="${g.id}">${A_.annArm===g.id?t('cf_ann2'):t('cf_ann')}</button>`:''}
+      <button class="btn sm" data-act="cfPin" data-id="${g.id}">${g.pinned?t('cf_unpin'):''+t('cf_pinb')}</button>
       <button class="btn sm" data-act="cfOpen" data-id="${g.id}" data-v="${g.status==='open'?0:1}">${g.status==='open'?t('cf_close'):t('cf_reopen')}</button>
-      <button class="btn sm ${A_.delArm===g.id?'acc':''}" style="${A_.delArm===g.id?'':'color:var(--danger)'}" data-act="cfDel" data-id="${g.id}">${A_.delArm===g.id?t('cf_del2'):'🗑 '+t('cf_del')}</button></div></div>`}).join('');
+      <button class="btn sm ${A_.delArm===g.id?'acc':''}" style="${A_.delArm===g.id?'':'color:var(--danger)'}" data-act="cfDel" data-id="${g.id}">${A_.delArm===g.id?t('cf_del2'):''+t('cf_del')}</button></div></div>`}).join('');
   return form+`<div class="sec">${t('cf_list')}</div>${list}`;
 }
 
@@ -3258,7 +3259,7 @@ function admCompHtml(){
 const lfFresh=()=>({id:null,goal:'all',skill:'',lo:1,hi:4,kind:'site',title:'',url:'',nuz:'',nen:'',active:true,sort:0});
 function admLibHtml(){
   const f=G.adm.lf||(G.adm.lf=lfFresh()), rows=G.adm.d.lib;
-  const form=`<div class="adm-form"><h3 style="font-size:16px;font-weight:850">${f.id?'✏️ '+t('lf_edit'):'➕ '+t('lf_new')}</h3>
+  const form=`<div class="adm-form"><h3 style="font-size:16px;font-weight:850">${f.id?''+t('lf_edit'):''+t('lf_new')}</h3>
    <p class="mute small" style="margin-top:4px">${t('lf_builtin',{n:LIB.length})}</p>
    <div class="field"><label>${t('lf_title')}</label><input class="inp" id="lf-title" maxlength="80" value="${esc(f.title)}"></div>
    <div class="field"><label>${t('lf_url')}</label><input class="inp" id="lf-url" maxlength="400" inputmode="url" autocapitalize="none" placeholder="https://…" value="${esc(f.url)}"></div>
@@ -3269,11 +3270,11 @@ function admLibHtml(){
    <div class="field"><label>${t('lf_nuz')}</label><input class="inp" id="lf-nuz" maxlength="200" value="${esc(f.nuz)}"></div>
    <div class="field"><label>${t('lf_nen')}</label><input class="inp" id="lf-nen" maxlength="200" value="${esc(f.nen)}"></div>
    <div class="acts"><button class="btn pri" data-act="lfSave">${t('lf_save')}</button>${f.id?`<button class="btn" data-act="lfNew">${t('lf_cancel')}</button>`:''}</div></div>`;
-  const list=!rows?`<div class="spin" style="margin:30px auto"></div>`:!rows.length?`<p class="mute">${t('ceo_none')}</p>`:rows.map(r=>`<div class="arow"><div class="t"><span style="font-size:22px">${KIND_I[r.kind]||'🔗'}</span><div class="grow"><b>${esc(r.title)}</b>${r.active?'':` <span class="tag">${t('lf_hidden')}</span>`}
+  const list=!rows?`<div class="spin" style="margin:30px auto"></div>`:!rows.length?`<p class="mute">${t('ceo_none')}</p>`:rows.map(r=>`<div class="arow"><div class="t"><span style="font-size:22px">${KIND_I[r.kind]||''}</span><div class="grow"><b>${esc(r.title)}</b>${r.active?'':` <span class="tag">${t('lf_hidden')}</span>`}
      <div class="mute small">${r.goal==='all'?t('cf_all'):esc(goalLabel(r.goal))}${r.skill?' · '+esc(lab('skills',r.skill)):''} · ${OPT.level[r.lvl_min].d}–${OPT.level[r.lvl_max].d} · ${t('lf_clicks',{n:r.clicks})}</div></div></div>
      ${r.url?`<p class="small mute" style="word-break:break-all">${esc(r.url)}</p>`:''}
-     <div class="mini"><button class="btn sm" data-act="lfEdit" data-id="${r.id}">✏️</button><button class="btn sm" data-act="lfHide" data-id="${r.id}">${r.active?t('lf_hide'):t('lf_show')}</button>
-      <button class="btn sm ${G.adm.lfDel===r.id?'acc':''}" style="${G.adm.lfDel===r.id?'':'color:var(--danger)'}" data-act="lfDel" data-id="${r.id}">${G.adm.lfDel===r.id?t('cf_del2'):'🗑'}</button></div></div>`).join('');
+     <div class="mini"><button class="btn sm" data-act="lfEdit" data-id="${r.id}"></button><button class="btn sm" data-act="lfHide" data-id="${r.id}">${r.active?t('lf_hide'):t('lf_show')}</button>
+      <button class="btn sm ${G.adm.lfDel===r.id?'acc':''}" style="${G.adm.lfDel===r.id?'':'color:var(--danger)'}" data-act="lfDel" data-id="${r.id}">${G.adm.lfDel===r.id?t('cf_del2'):''}</button></div></div>`).join('');
   return form+`<div class="sec">${t('lf_list')}</div>${list}`;
 }
 
@@ -3282,15 +3283,15 @@ function admSetHtml(){
   const c=G.cfg||{}, b=G.adm.sf||(G.adm.sf=Object.assign({on:false,uz:'',en:'',go:''},c.banner||{}));
   const goes=[['','—'],['discover',t('discover')],['partners',t('partners')],['challenges',t('challenges')],['community',t('community')],['lib',t('lib')]];
   const mm=typeof c.min_match==='number'?c.min_match:75;
-  return `<div class="adm-form"><h3 style="font-size:16px;font-weight:850">📣 ${t('sf_banner')}</h3><p class="mute small" style="margin-top:4px">${t('sf_banner_d')}</p>
+  return `<div class="adm-form"><h3 style="font-size:16px;font-weight:850">${t('sf_banner')}</h3><p class="mute small" style="margin-top:4px">${t('sf_banner_d')}</p>
     <div class="tgl" data-act="sfTog"><span class="grow"><b>${t('sf_on')}</b></span><span class="sw ${b.on?'on':''}"></span></div>
     <div class="field"><label>${t('ceo_bc_uz')}</label><textarea class="inp" id="sf-uz" rows="2" maxlength="300">${esc(b.uz)}</textarea></div>
     <div class="field"><label>${t('ceo_bc_en')}</label><textarea class="inp" id="sf-en" rows="2" maxlength="300">${esc(b.en)}</textarea></div>
     <div class="field"><label>${t('sf_go')}</label><div class="seg">${goes.map(([v,l])=>`<button class="chip ${b.go===v?'on':''}" data-act="sfGo" data-v="${v}">${l}</button>`).join('')}</div></div>
     <button class="btn pri block" style="margin-top:14px" data-act="sfSave">${t('sf_save')}</button></div>
-   <div class="adm-form"><h3 style="font-size:16px;font-weight:850">🎯 ${t('sf_min')}</h3><p class="mute small" style="margin-top:4px">${t('sf_min_d')}</p>
+   <div class="adm-form"><h3 style="font-size:16px;font-weight:850">${t('sf_min')}</h3><p class="mute small" style="margin-top:4px">${t('sf_min_d')}</p>
     <div class="seg" style="margin-top:10px">${[50,60,65,70,75,80,85].map(x=>`<button class="chip ${mm===x?'on':''}" data-act="sfMin" data-v="${x}">${x}%</button>`).join('')}</div></div>
-   <div class="adm-form"><div class="tgl" data-act="sfNudges"><span class="grow"><b>⚡ ${t('sf_nudges')}</b><span class="mute small">${t('sf_nudges_d')}</span></span><span class="sw ${c.nudges===false?'':'on'}"></span></div>
+   <div class="adm-form"><div class="tgl" data-act="sfNudges"><span class="grow"><b>${t('sf_nudges')}</b><span class="mute small">${t('sf_nudges_d')}</span></span><span class="sw ${c.nudges===false?'':'on'}"></span></div>
     <div class="sec" style="margin-top:6px">${t('sf_sched')}</div><p class="small mute">${t('sf_sched_d')}</p></div>`;
 }
 async function loadCfg(){try{const r=await BE.get('app_config?select=key,value');G.cfg={};(r||[]).forEach(x=>G.cfg[x.key]=x.value);applyCfg()}catch(e){}}
@@ -3418,7 +3419,7 @@ function popCls(x){
   return msgFirst?'':' pop';
 }
 Object.assign(A,{
-  accept(d){if(LIVE){liveRespond(d.id,true);return}makePartner(d.id);hapOk();confetti();toast(t('accepted',{n:byId(d.id).n}).replace(/ accepted your request!| taklifingizni qabul qildi!/,'')+' 🤝');ui.sheet=null;render();ui.plan=d.id;renderLayer();syncBack()}
+  accept(d){if(LIVE){liveRespond(d.id,true);return}makePartner(d.id);hapOk();confetti();toast(t('accepted',{n:byId(d.id).n}).replace(/ accepted your request!| taklifingizni qabul qildi!/,'')+' ');ui.sheet=null;render();ui.plan=d.id;renderLayer();syncBack()}
 });
 G.cfg=G.cfg||{};G.res=G.res||[];G.adm.days=7;
 
