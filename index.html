@@ -2985,10 +2985,10 @@ function countUp(root){
 function confetti(x,y,n){
   if(RM)return; n=n||36;
   const box=document.createElement('div');box.className='conf';document.body.appendChild(box);
-  const cols=['#46F0B0','#2FD3FF','#8B6CFF','#FF9550','#FF5E8A','#FFE066'];
+  const cols=['#4E5A23','#6E7B3A','#8C9A4E','#A8A07A','#5E6B2C'];
   x=x==null?innerWidth/2:x; y=y==null?innerHeight*.42:y;
   for(let i=0;i<n;i++){const p=document.createElement('i');p.style.left=x+'px';p.style.top=y+'px';p.style.background=cols[i%cols.length];
-    if(i%3===0){p.style.borderRadius='50%';p.style.width='9px';p.style.height='9px'}
+    p.style.width='9px';p.style.height='15px';p.style.borderRadius='0 100% 0 100%';
     box.appendChild(p);
     const a=Math.random()*Math.PI*2, v=110+Math.random()*230, dx=Math.cos(a)*v, dy=Math.sin(a)*v-200;
     p.animate([{transform:'translate(-50%,-50%) rotate(0deg)',opacity:1},{transform:`translate(${dx}px,${dy+420}px) rotate(${Math.random()*900-450}deg)`,opacity:0}],
