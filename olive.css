@@ -1,0 +1,231 @@
+/* =====================================================================
+   GT — "Zaytun" uslubi (olive / cream / liquid glass)
+   index.html dagi asosiy uslublar ustidan yoziladi. Mantiqqa tegmaydi.
+   Eski ko'rinishga qaytish: index.html dagi <link href="olive.css"> qatorini o'chiring.
+   Fon rasmi: olive_bg.jpg (bo'lmasa krem rang ko'rinadi).
+   ===================================================================== */
+:root,[data-theme=dark],[data-theme=light]{
+  --bg:#EFE6CF;--bg2:#E6DBBE;--card:rgba(255,253,245,.62);--ink:#2B2E1A;--mute:#6B6A55;--line:rgba(43,46,26,.10);
+  --pri:#4E5A23;--pri2:#6E7B3A;--pri-ink:#F8F3E6;--pri-soft:rgba(78,90,35,.12);--acc:#A8642A;--acc2:#C27A3C;--acc-soft:rgba(168,100,42,.13);
+  --vio:#6B6A55;--danger:#B4442F;--shadow:0 10px 30px rgba(52,48,16,.10);--r:24px;
+  --glass:rgba(255,253,245,.58);
+  --glass-solid:rgba(250,246,234,.92);--stroke:rgba(255,255,255,.7);
+  --hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(43,46,26,.04);
+  --spring:linear(0,0.009,0.035 2.1%,0.141 4.4%,0.723 12.9%,0.938 16.7%,1.017 19.4%,1.067,1.099 24.3%,1.106 26.2%,1.098 28.5%,1.042 34.5%,1.012 38.6%,0.995 43.7%,0.997 55.6%,1);
+  color-scheme:light;
+}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{background:transparent}
+::selection{background:rgba(78,90,35,.22)}
+
+/* fon: zaytun naqshi (yoki krem) */
+#aurora{background:#EFE6CF url(olive_bg.jpg) 0 0/520px auto repeat}
+#aurora i{display:none}
+#aurora::after{background:rgba(239,230,207,.66);-webkit-mask-image:none;mask-image:none}
+
+/* liquid glass yuzalar */
+.card,.item,.room,.mrow,.kpi,.step,.opt,.ck,.recs .rc,.lib-it,.banner,.plan-step,.idea,.adm-form{
+  background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:var(--hi),0 10px 30px rgba(52,48,16,.10)}
+.card::before,.item::before,.room::before,.mrow::before,.kpi::before,.step::before,.opt::before,.ck::before,.recs .rc::before,.lib-it::before,.banner::before,.plan-step::before,.idea::before,.sheet::before,#nav .in::before,.btn:not(.pri):not(.acc)::before,.chip::before,.inp::before{
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.25) 35%,rgba(255,255,255,.1) 65%,rgba(255,255,255,.6))}
+
+/* matn */
+.pagehead h1{text-shadow:none;letter-spacing:-.9px}
+.kpi b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
+.kpi.hot b{background:none;color:var(--acc)}
+
+/* tugmalar */
+.btn{background:rgba(255,253,245,.7);color:var(--ink)}
+.btn.pri{background:#4E5A23;color:#F8F3E6;box-shadow:0 8px 22px rgba(78,90,35,.28),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn.acc{background:#A8642A;color:#FFF8EC;box-shadow:0 8px 22px rgba(168,100,42,.25),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.pri:not(.sm)::after,.btn.shine::after{background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 66%)}
+.rip{background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 70%)}
+.chip{background:rgba(255,253,245,.6);color:var(--ink)}
+.chip.on{background:#4E5A23;color:#F8F3E6;box-shadow:0 6px 16px rgba(78,90,35,.25)}
+.tag{background:rgba(43,46,26,.06);color:var(--mute)}
+.tag.hit{background:rgba(78,90,35,.12);color:#4E5A23}
+.tag.hot{background:rgba(168,100,42,.12);color:#8A5020}
+.fsb,.lang,.icon{background:rgba(255,253,245,.66);color:var(--ink)}
+.lang button.on{background:#4E5A23;color:#F8F3E6}
+.seg2{background:rgba(255,253,245,.55)}
+.seg2 button.on{background:#4E5A23;color:#F8F3E6;box-shadow:0 6px 14px rgba(78,90,35,.22)}
+.mode,.emo{background:rgba(255,253,245,.55);border-color:rgba(43,46,26,.10)}
+.mode.on{border-color:#4E5A23;background:rgba(78,90,35,.10)}
+.opt.on{background:rgba(78,90,35,.12);box-shadow:0 0 0 1.5px #4E5A23,0 10px 24px rgba(78,90,35,.12)}
+.gtpick,.otag,.badge{background:#4E5A23;color:#F8F3E6!important;box-shadow:0 6px 14px rgba(78,90,35,.25)}
+
+/* maydonlar */
+.inp,.num,#cform input{background:rgba(255,253,245,.72);border-color:rgba(43,46,26,.12);color:var(--ink)}
+.inp:focus,.num:focus,#cform input:focus{border-color:#4E5A23;box-shadow:0 0 0 4px rgba(78,90,35,.12);background:#FFFDF5}
+.inp::placeholder,.num::placeholder,#cform input::placeholder{color:rgba(43,46,26,.38)}
+select.inp option{background:#FFFDF5;color:var(--ink)}
+.sw{background:rgba(43,46,26,.16)}
+.sw.on{background:#4E5A23}
+.linkbox{background:rgba(255,253,245,.6);border-color:rgba(43,46,26,.14)}
+
+/* tepa panel va logo */
+body.scrolled .top{background:rgba(250,246,234,.62);box-shadow:0 1px 0 rgba(255,255,255,.8),0 10px 26px rgba(52,48,16,.10)}
+.logo i{background:#4E5A23;color:#F8F3E6;animation:none;box-shadow:0 6px 16px rgba(78,90,35,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.logo i::after{background:#4E5A23;color:#F8F3E6}
+
+/* doiralar, chiziqlar */
+.ring{background:conic-gradient(from 200deg,#4E5A23,#6E7B3A calc(var(--p)*1%),rgba(43,46,26,.10) 0);box-shadow:none}
+.ring b{background:#FAF6EA;color:var(--ink)}
+.bar,.prog{background:rgba(43,46,26,.09)}
+.bar i,.prog i{background:#4E5A23;box-shadow:none}
+.bar.you i{background:#A8642A;box-shadow:none}
+.dot.on{background:#5E8A3A;box-shadow:0 0 0 3px rgba(94,138,58,.18)}
+.spark i{background:#4E5A23}
+.spark.alt i{background:#A8A07A}
+
+/* pastki menyu (telefonda) / chap menyu (kompyuterda) */
+#nav .in{background:rgba(255,253,245,.66);box-shadow:0 14px 34px rgba(52,48,16,.16),inset 0 1px 0 rgba(255,255,255,.95)}
+#nav button{color:#6B6A55}
+#nav button.on{color:#2B2E1A}
+#nav button.on svg{stroke:#4E5A23;filter:none}
+#nav .n{background:#4E5A23;color:#F8F3E6;box-shadow:0 0 0 2px rgba(255,253,245,.9)}
+#nav .liq{background:rgba(255,255,250,.9);box-shadow:inset 0 1px 0 #fff,0 2px 10px rgba(52,48,16,.12);-webkit-backdrop-filter:none;backdrop-filter:none}
+#nav .liq::after{display:none}
+
+/* oynalar (sheet) */
+.layer{background:rgba(43,46,26,.28)}
+.sheet{background:rgba(250,246,234,.94);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);box-shadow:0 -20px 50px rgba(52,48,16,.18),inset 0 1px 0 #fff}
+.grab{background:rgba(43,46,26,.18)}
+
+/* chat */
+.chat{background:#EFE6CF url(olive_bg.jpg) 0 0/520px auto repeat}
+.chat::before{background:rgba(239,230,207,.6)}
+.chat header{background:rgba(250,246,234,.72);box-shadow:0 1px 0 rgba(43,46,26,.06)}
+.msg{background:rgba(255,253,245,.86);color:var(--ink);box-shadow:0 2px 8px rgba(52,48,16,.06),inset 0 1px 0 #fff}
+.msg.me{background:#4E5A23;color:#F8F3E6;box-shadow:0 4px 14px rgba(78,90,35,.22)}
+.msg.me .rxb.me{background:rgba(255,255,255,.18);color:#F8F3E6}
+.msg.me .qt{border-left-color:#F8F3E6;background:rgba(255,255,255,.14)}
+.msg.sys{background:rgba(255,253,245,.7);color:var(--mute)}
+#cform{background:linear-gradient(to top,rgba(239,230,207,.96),rgba(239,230,207,0))}
+#cform button{background:#4E5A23;color:#F8F3E6;box-shadow:0 6px 16px rgba(78,90,35,.3)}
+#mmenu{background:rgba(43,46,26,.25)}
+#mmenu .mm{background:rgba(250,246,234,.96)}
+#mmenu .em button,#mmenu .ac button,#rbar .rb{background:rgba(43,46,26,.06)}
+
+/* bildirishnoma */
+#toast{background:rgba(43,46,26,.86);color:#F8F3E6;box-shadow:0 14px 30px rgba(43,46,26,.25)}
+
+/* kirish sahifasi */
+.hero .blob{background:#4E5A23;animation:morph 7s ease-in-out infinite;box-shadow:0 24px 50px rgba(78,90,35,.28)}
+.hero .blob::after{background:radial-gradient(120% 100% at 30% 10%,rgba(255,255,255,.22),rgba(78,90,35,0) 60%)}
+.floaty{display:none}
+.step b{background:rgba(78,90,35,.12);color:#4E5A23}
+.foot{background:linear-gradient(to top,rgba(239,230,207,.95) 60%,transparent)}
+
+/* kartalar va boshqa bloklar */
+.stu .stamp.yes{color:#4E5A23;background:rgba(78,90,35,.1)}
+.stu .stamp.no{color:#B4442F;background:rgba(180,68,47,.08)}
+.stu.best::after{background:linear-gradient(145deg,#4E5A23,#A8A07A,#4E5A23);animation:none}
+.official::after{background:linear-gradient(145deg,#A8642A,#E2C9A0,#A8642A);animation:none}
+.ck{background:rgba(255,253,245,.62)}
+.ck::after{display:none}
+.done-note{background:rgba(78,90,35,.12);color:#4E5A23}
+.done-note.lost{background:rgba(168,100,42,.12);color:#8A5020}
+.vs.lead{color:#4E5A23}.vs.behind{color:#8A5020}
+.lb.me,.rep,.why{background:rgba(78,90,35,.09)}
+.gs i,.plan-step h3 i{background:rgba(78,90,35,.14);color:#4E5A23}
+.stg{background:rgba(255,253,245,.55)}.stg.on{background:rgba(78,90,35,.12);border-color:#4E5A23}
+.st{background:rgba(43,46,26,.07)}.st.new{background:rgba(168,100,42,.13);color:#8A5020}.st.done{background:rgba(78,90,35,.12);color:#4E5A23}.st.planned{background:rgba(43,46,26,.08);color:#6B6A55}
+.room .ri,.lib-it .k{background:rgba(255,253,245,.75);box-shadow:var(--hi)}
+.room .ud{background:#4E5A23;box-shadow:none}
+.banner{background:rgba(255,253,245,.66)}
+.headsup{background:rgba(168,100,42,.12)}
+.lvl,.rankpill{background:rgba(43,46,26,.07);color:#4E5A23}
+.prize{background:rgba(168,100,42,.10);color:#8A5020}
+.mission{border-top-color:rgba(43,46,26,.08)}
+.utop{border-bottom-color:rgba(43,46,26,.07)}
+.statgrid div{background:rgba(255,253,245,.6)}
+.empty big{filter:none}
+.av{box-shadow:0 4px 12px rgba(52,48,16,.16),inset 0 1px 0 rgba(255,255,255,.3)}
+
+@media (min-width:860px){
+  #nav .in{background:rgba(255,253,245,.6)}
+}
+.av{background:hsl(var(--h) 16% 42%)}
+
+/* ===== Prototip ko'rinishi (Topish, Hamrohlar, chat, Musobaqa) ===== */
+/* yozuv: og'ir 800/850 o'rniga 600 */
+.pagehead h1,.hero h1,.q h2{font-weight:700;letter-spacing:-.8px}
+h2,h3,.stu h3,.item h3,.ch h3,.btn,.chip,.tag,.sec,#nav button,.logo{font-weight:600!important}
+.sec{letter-spacing:.4px;font-size:11.5px;text-transform:none;font-size:13px;color:var(--mute)}
+/* tugmalar: dumaloq "pill" */
+.btn{border-radius:999px;font-weight:500!important}
+.btn.sm{border-radius:999px;height:34px;padding:0 14px}
+.chip{border-radius:999px}
+/* chiziqli ikonkalar */
+.si{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.icon{border-radius:50%}
+/* avatarlar: dumaloq, och rang, to'q harf */
+.av{border-radius:50%!important;background-color:hsl(var(--h) 30% 86%);background-size:cover;background-position:center;color:hsl(var(--h) 28% 28%);font-weight:600;box-shadow:none}
+.av.sm{width:36px;height:36px;font-size:15px}
+.av:not(.lg):not(.sm){width:42px;height:42px;font-size:17px}
+/* foiz doirachalari va bezaklar yo'q */
+.ring,.stu .badge,.swipehint,.floaty,.stage .big,.emos,.fire:empty{display:none!important}
+.mi:empty,.empty big:empty{display:none}
+.stu.best::after{display:none}
+
+/* Topish kartasi */
+.pgrid{display:grid;gap:12px}
+@media (min-width:700px){.pgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+.pc{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,.55)}
+.pc-h{display:flex;gap:12px;align-items:center}
+.pc-n{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:6px}
+.pc-on{width:6px;height:6px;border-radius:50%;background:#5B8A2E;display:inline-block}
+.pc-m{color:#6B6A55;font-size:12.5px;margin-top:1px}
+.pc-tag{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#3F4A16;border:1px solid #C9CFA2;background:#E6E9C9;border-radius:999px;padding:3px 8px}
+.pc-tag .si{width:13px;height:13px}
+.pc-q{margin:0;font-size:15.5px;font-weight:500;line-height:1.45;letter-spacing:-.1px;color:#2B2E1A}
+.pc-why{color:#6B6A55;font-size:12.5px;line-height:1.5}
+.pc-a{display:flex;gap:8px;margin-top:auto}
+.pc-a .btn{height:36px;padding:0 14px;font-size:14px}
+.pc-a .btn.pri{flex:1}
+.pc-a .btn:not(.pri){background:rgba(255,255,250,.35);color:#55543F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65)}
+
+/* Hamrohlar ro'yxati */
+.item{border-radius:16px;padding:12px 14px;gap:12px;border:1px solid rgba(255,255,255,.55)}
+.item h3{font-size:14.5px}
+.item .last{font-size:13px;color:#6B6A55}
+.pi-t{flex:none;align-self:flex-start;font-size:11.5px;color:#8A8870;margin-top:2px}
+.pi-a{display:flex;gap:8px;margin-top:10px}
+.pi-a .btn{height:32px}
+.pi-a .btn:not(.pri){background:rgba(255,255,250,.35);color:#55543F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65)}
+
+/* chat */
+.chat header .icon{width:36px;height:36px;background:rgba(255,253,245,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.msg{border-radius:18px;font-size:14.5px;line-height:1.45}
+.msg.me{border-bottom-right-radius:6px}.msg.them{border-bottom-left-radius:6px}
+#cform input{border-radius:999px}
+#cform button{border-radius:50%}
+
+/* Musobaqa kartalari */
+.ch{border-radius:16px;border:1px solid rgba(255,255,255,.55)}
+.ch h3{font-size:15px}
+.bar,.prog{height:6px}
+.seg2{border-radius:999px;padding:4px}
+.seg2 button{border-radius:999px}
+.pc-a .btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pc-h{flex-wrap:wrap}
+.pc-h .grow{min-width:120px}
+
+/* ===== Prototipdagidek: zaytun fon ustida shisha "sheet" ===== */
+#aurora::after{background:none}
+.chat::before{background:none}
+.app{width:calc(100% - 16px);max-width:520px;margin:8px auto 0;min-height:calc(100dvh - 16px);border-radius:26px;border:1px solid rgba(255,255,255,.6);
+  background:linear-gradient(160deg,rgba(255,252,242,.62),rgba(246,240,224,.40));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.35),0 18px 50px rgba(52,48,16,.22)}
+.top{border-radius:26px 26px 0 0}
+.card,.item,.room,.mrow,.kpi,.step,.opt,.ck,.recs .rc,.lib-it,.banner,.plan-step,.idea,.adm-form{
+  background:linear-gradient(160deg,rgba(255,255,250,.58),rgba(255,252,240,.32));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 6px 20px rgba(52,48,16,.10)}
+.chat header{background:linear-gradient(160deg,rgba(255,252,242,.72),rgba(246,240,224,.55))}
+@media (min-width:860px){
+  .app{width:auto;max-width:none;margin:16px 16px 16px 272px;min-height:calc(100dvh - 32px);padding:18px 28px 40px;border-radius:50px}
+  .app.flow{max-width:640px;margin:16px auto;padding:18px 28px 40px}
+  .top{border-radius:50px 50px 0 0}
+}
