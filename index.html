@@ -1629,10 +1629,16 @@ function renderMsgs(extra,force){
   const box=$('#msgs'), list=chatMsgs(), room=isRoom();
   if(msgSeenChat!==ui.chat){msgSeen=new Set();msgTmp=new Set();msgSeenChat=ui.chat;msgFirst=true}
   const near=box.scrollHeight-box.scrollTop-box.clientHeight<140, top=box.scrollTop;
-  const html=list.map(x=>{
+  const html=list.map((x,i)=>{
     if(x.from==='sys')return `<div class="msg sys">${esc(x.text)}</div>`;
-    const who=(room&&x.from==='them')?`<div class="who" style="color:hsl(${x.hue||hueOf(x.uid||'')} 55% 42%)">${esc(x.n||'Student')}${x.nick?`<i>@${esc(x.nick)}</i>`:''}</div>`:'';
-    return `<div class="msg ${x.from}${popCls(x)}" id="m${x.id||''}" data-act="mmenu" data-id="${x.id||''}">${who}${quoteHtml(x,list)}${esc(x.text)}<time>${hhmm(x.ts)}</time>${reactHtml(x)}</div>`;
+    const prev=list[i-1], next=list[i+1], grp=room&&x.from==='them';
+    const firstOf=!prev||prev.uid!==x.uid||prev.from==='sys', lastOf=!next||next.uid!==x.uid||next.from==='sys';
+    const who=(grp&&firstOf)?`<div class="who" style="color:hsl(${x.hue||hueOf(x.uid||'')} 55% 42%)">${esc(x.n||'Student')}${x.nick?`<i>@${esc(x.nick)}</i>`:''}</div>`:'';
+    const bubble=`<div class="msg ${x.from}${popCls(x)}" id="m${x.id||''}" data-act="mmenu" data-id="${x.id||''}">${who}${quoteHtml(x,list)}${esc(x.text)}<time>${hhmm(x.ts)}</time>${reactHtml(x)}</div>`;
+    if(!grp)return bubble;
+    const p=byId(x.uid)||{};
+    const av=lastOf?`<div class="mav" data-act="open" data-id="${esc(x.uid||'')}">${avatar(x.n||p.n||'?',x.hue||hueOf(x.uid||''),'xs',p.photo)}</div>`:'<div class="mav"></div>';
+    return `<div class="mline${lastOf?' last':''}">${av}${bubble}</div>`;
   }).join('');
   box.innerHTML=(room&&!list.length?`<div class="empty"><big></big>${t('noroom')}</div>`:'')+html+(extra?`<div class="typing">${extra}</div>`:'');
   if(force||near||extra)box.scrollTop=1e9; else box.scrollTop=top;
