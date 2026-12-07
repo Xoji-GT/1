@@ -1005,6 +1005,21 @@ const ICON={
  me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
  plan:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
  back:'<path d="M15 5l-7 7 7 7"/>',
+ fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+ mute:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>',
+ pin:'<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v7"/>',
+ book:'<path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+ crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ send:'<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/>',
+ bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/>',
  close:'<path d="M6 6l12 12M18 6L6 18"/>'};
 const svgI=k=>`<svg class="si" viewBox="0 0 24 24">${ICON[k]}</svg>`;
 
@@ -1081,7 +1096,7 @@ function daysLeft(c){return Math.max(0,Math.ceil((c.created+c.days*864e5-Date.no
 function expireChallenges(){let ch=false;S.ch.forEach(c=>{if(c.status==='active'&&Date.now()>c.created+c.days*864e5){c.status='done';c.result='expired';ch=true}});if(ch&&!LIVE)save()}
 
 /* ---------- renderers ---------- */
-const langSwitch=()=>`<div class="tools"><button class="fsb" data-act="guide" title="${t('howgt')}" aria-label="${t('howgt')}" style="font-weight:850">?</button>${isDesktop()?`<button class="fsb" data-act="fs" title="${t('fsb')}" aria-label="${t('fsb')}"></button>`:''}<div class="lang"><button data-act="lang" data-v="en" class="${S.lang==='en'?'on':''}">EN</button><button data-act="lang" data-v="uz" class="${S.lang==='uz'?'on':''}">UZ</button></div></div>`;
+const langSwitch=()=>`<div class="tools"><button class="fsb" data-act="guide" title="${t('howgt')}" aria-label="${t('howgt')}" style="font-weight:850">?</button>${isDesktop()?`<button class="fsb" data-act="fs" title="${t('fsb')}" aria-label="${t('fsb')}">${svgI('fs')}</button>`:''}<div class="lang"><button data-act="lang" data-v="en" class="${S.lang==='en'?'on':''}">EN</button><button data-act="lang" data-v="uz" class="${S.lang==='uz'?'on':''}">UZ</button></div></div>`;
 const logo=()=>`<div class="logo"><i>GT</i><span>Grow Together</span></div>`;
 
 function viewWelcome(){return `
@@ -1238,7 +1253,7 @@ const gMe=g=>(G.mem[g.id]||[]).find(m=>m.uid===BE.uid);
 function gCard(g){
   const me=gMe(g), pm=me?clamp(me.progress/g.target*100,0,100):0, owner=g.owner===BE.uid?null:byId(g.owner), rk=me?gRank(g):0;
   return `<div class="card ch fade ${g.official?'official':''}" data-act="gOpen" data-id="${g.id}" style="cursor:pointer">
-   ${g.official?`<div class="mini" style="margin:0 0 8px"><span class="otag">${g.prize?''+t('comp'):''+t('official')}</span>${g.pinned?'<span class="small"></span>':''}</div>`:''}
+   ${g.official?`<div class="mini" style="margin:0 0 8px"><span class="otag">${g.prize?''+t('comp'):''+t('official')}</span>${g.pinned?'<span class="small">'+svgI('pin')+'</span>':''}</div>`:''}
    <div class="row"><div class="grow"><h3>${esc(g.title)}</h3>
     <p class="mute small">${g.n}/${g.max} · ${gLive(g)?t('left',{n:gLeft(g)}):(g.status==='closed'?t('g_closed'):t('g_ended'))}${owner&&!g.official?' · '+t('g_by',{n:esc(owner.n)}):''}</p></div>
     ${me&&me.done?'<span class="tag hit"></span>':(rk?`<span class="rankpill">${t('rank_of',{r:rk,n:g.n})}</span>`:'')}</div>
@@ -1275,15 +1290,15 @@ function viewMe(){
      <p class="small" style="margin-top:6px;font-weight:750;color:var(--pri)">ⓘ ${t('xpq')}</p></div></div></div>
    <div class="col" style="margin-top:18px;gap:0">
     ${S.banned?`<div class="done-note lost" style="margin:0 0 10px">${t('banned')}</div>`:''}
-    ${LIVE?row('',t('editprof'),'editprof'):''}
-    ${row('',`${t('lib')}<div class="mute small" style="font-weight:600">${t('lib_menu_d')}</div>`,'libOpen')}
-    ${LIVE&&G.admin?row('',`${t('ceo_menu')}<div class="mute small" style="font-weight:600">${t('ceo_menu_d')}</div>`,'ceoOpen'):''}
-    ${row('',t('howgt'),'guide')}
-    ${row('',t('xpq'),'xpinfo')}
-    ${row('',t('invtitle'),'inviteOpen')}
-    ${row('',t('fbmenu'),'feedbackOpen')}
-    ${LIVE?row('',`${t('notif')}<div class="mute small" style="font-weight:600">${S.notify===false?t('notifoff'):t('notifon')}</div>`,'notif',`<span class="sw ${S.notify===false?'':'on'}"></span>`):''}
-    ${LIVE&&G.v3?row('',`${t('nudge')}<div class="mute small" style="font-weight:600">${S.nudges===false?t('nudge_off'):t('nudge_on')}</div>`,'nudgeTog',`<span class="sw ${S.nudges===false?'':'on'}"></span>`):''}
+    ${LIVE?row(svgI('edit'),t('editprof'),'editprof'):''}
+    ${row(svgI('book'),`${t('lib')}<div class="mute small" style="font-weight:600">${t('lib_menu_d')}</div>`,'libOpen')}
+    ${LIVE&&G.admin?row(svgI('crown'),`${t('ceo_menu')}<div class="mute small" style="font-weight:600">${t('ceo_menu_d')}</div>`,'ceoOpen'):''}
+    ${row(svgI('help'),t('howgt'),'guide')}
+    ${row(svgI('star'),t('xpq'),'xpinfo')}
+    ${row(svgI('send'),t('invtitle'),'inviteOpen')}
+    ${row(svgI('chat'),t('fbmenu'),'feedbackOpen')}
+    ${LIVE?row(svgI('bell'),`${t('notif')}<div class="mute small" style="font-weight:600">${S.notify===false?t('notifoff'):t('notifon')}</div>`,'notif',`<span class="sw ${S.notify===false?'':'on'}"></span>`):''}
+    ${LIVE&&G.v3?row(svgI('bolt'),`${t('nudge')}<div class="mute small" style="font-weight:600">${S.nudges===false?t('nudge_off'):t('nudge_on')}</div>`,'nudgeTog',`<span class="sw ${S.nudges===false?'':'on'}"></span>`):''}
    </div>
    <div class="sec">${t('myanswers')}</div><div class="tags">${chips}</div>
    <div class="col" style="margin-top:22px">
@@ -1586,8 +1601,8 @@ function buildChat(){
   if(!ui.chat)return;
   if(isRoom()){
     const k=roomKey(), g=k.startsWith('gch:'), info=g?gById(k.slice(4)):null, rr=ROOMS.find(r=>r[0]===k);
-    const ic=g?(info?info.emoji:'🎯'):(rr?rr[1]:'💬'), nm=g?(info?info.title:t('g_chat')):t('room_'+k), sub=g?t('g_chat')+(info?' · '+t('g_members',{n:info.n}):''):t('room_'+k+'_d');
-    $('#chead').innerHTML=`<div class="row grow"><div class="ri" style="font-size:20px;width:38px;height:38px;border-radius:12px;background:var(--pri-soft);display:grid;place-items:center">${ic}</div><div class="grow"><b>${esc(nm)}</b><div class="mute small">${esc(sub)}</div></div></div>`;
+    const ic=svgI(g?'challenges':(rr?rr[1]:'chat')), nm=g?(info?info.title:t('g_chat')):t('room_'+k), sub=g?t('g_chat')+(info?' · '+t('g_members',{n:info.n}):''):t('room_'+k+'_d');
+    $('#chead').innerHTML=`<div class="row grow"><div class="chri ri-${g?'lounge':k}">${ic}</div><div class="grow"><b>${esc(nm)}</b><div class="mute small">${esc(sub)}</div></div></div>`;
     $('#chbtn').hidden=true; $('#planbtn').hidden=true; $('#chips').innerHTML='';
   }else{
     const s=byId(ui.chat);
@@ -2055,12 +2070,18 @@ async function liveCreateCh(){
     ui.tab='challenges';ui.chMode='1v1';await syncAll();render()}catch(e){toast(errText(e))}
 }
 async function liveLog(id,n,note){
+  if(ui.lgBusy)return; ui.lgBusy=true;
+  const c=S.ch.find(x=>x.id===id), before=c?c.mine:0;
+  if(c){let eff=n; if(c.mine+eff<0)eff=-c.mine; if(c.mine+eff>c.target)eff=c.target-c.mine;
+    if(!eff){toast(n>0?t('lg_full'):t('e_no_change'));ui.lgBusy=false;return}
+    c.mine+=eff; ui.lg.val=''; ui.lg.note=''; hap(); toast(n>0?t('lg_added',{n:eff}):t('lg_removed',{n:-eff})); render(true)}
   try{const args={p_id:id,p_amount:n};if(note)args.p_note=note;
     await BE.rpc('log_progress',args);await syncAll();
-    const c=S.ch.find(x=>x.id===id);ui.lg.val='';ui.lg.note='';
-    if(c&&c.status==='done'&&c.result!=='expired'){hapOk();if(c.result!=='lost')confetti();ui.chView=null;toast(c.result==='lost'?t('lost',{x:c.xp}):c.result==='won'?t('won',{x:c.xp}):t('teamdone',{x:c.xp}))}
-    else{hap();toast(n>0?t('lg_added',{n}):t('lg_removed',{n:-n}))}
-    render()}catch(e){toast(errText(e));syncAll().then(render).catch(()=>{})}
+    const c2=S.ch.find(x=>x.id===id);
+    if(c2&&c2.status==='done'&&c2.result!=='expired'){hapOk();if(c2.result!=='lost')confetti();ui.chView=null;toast(c2.result==='lost'?t('lost',{x:c2.xp}):c2.result==='won'?t('won',{x:c2.xp}):t('teamdone',{x:c2.xp}))}
+    render(true)}
+  catch(e){if(c)c.mine=before;toast(errText(e));render(true);syncAll().then(()=>render(true)).catch(()=>{})}
+  finally{ui.lgBusy=false}
 }
 async function liveUndo(id){
   try{await BE.rpc('undo_log',{p_challenge:id});await syncAll();hap();toast(t('lg_undone'));render()}catch(e){toast(errText(e))}
@@ -2150,7 +2171,7 @@ const G={v2:true,admin:false,gch:[],mem:{},gl:{},rooms:{},roomLast:{},extra:{},u
   adm:{tab:'ov',d:{},q:'',reply:null,fbf:'',bcArm:false,loading:false}};
 const EMO=['👍','❤️','✅','🔥','😂','🎉','👏','🙏'];
 const BADGE={founder:'',mod:'',star:''};
-const ROOMS=[['lounge',''],['advice',''],['wins',''],['resources','']];
+const ROOMS=[['lounge','chat'],['advice','bulb'],['wins','trophy'],['resources','book']];
 const MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], MON_UZ=['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek'];
 const dShort=ts=>{const d=new Date(ts);return d.getDate()+' '+(S.lang==='uz'?MON_UZ:MON_EN)[d.getMonth()]+', '+hhmm(ts)};
 const dDay=ts=>{const d=new Date(ts);return d.getDate()+' '+(S.lang==='uz'?MON_UZ:MON_EN)[d.getMonth()]};
@@ -2186,7 +2207,7 @@ function peopleItems(q){
 }
 function viewCommunity(){
   const rooms=ROOMS.map(([k,e])=>{const l=G.roomLast[k], p=l?(l.uid===BE.uid?{n:t('you')}:byId(l.uid)):null;
-    return `<div class="room" data-act="room" data-k="${k}"><div class="ri">${e}</div><div class="grow"><h3 style="font-size:16px;font-weight:800">${t('room_'+k)}</h3><div class="last mute small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l?esc(p.n)+': '+esc(l.text):t('room_'+k+'_d')}</div></div>${roomUnread(k)?'<i class="ud"></i>':''}</div>`}).join('');
+    return `<div class="room" data-act="room" data-k="${k}"><div class="ri ri-${k}">${svgI(e)}</div><div class="grow"><h3 style="font-size:16px;font-weight:800">${t('room_'+k)}</h3><div class="last mute small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l?esc(p.n)+': '+esc(l.text):t('room_'+k+'_d')}</div></div>${roomUnread(k)?'<i class="ud"></i>':''}</div>`}).join('');
   const all=[{id:BE.uid,n:S.me.name,nick:S.me.nick,xp:S.xp,photo:tgUser&&tgUser.photo_url,hue:myHue(),badge:S.me.badge,me:1},...STUDENTS.map(s=>({...s}))].filter(s=>s.xp!=null).sort((a,b)=>b.xp-a.xp);
   const top=all.slice(0,10), myRank=all.findIndex(s=>s.me)+1;
   const lb=top.concat(myRank>10?[all[myRank-1]]:[]).map(s=>{const i=all.indexOf(s);
@@ -2195,7 +2216,7 @@ function viewCommunity(){
    <div class="pagehead"><h1>${t('community')}</h1><p class="mute">${t('cm_sub')}</p></div>
    ${!G.v2?`<div class="done-note lost" style="margin-bottom:14px">${t('v2warn')}</div>`:''}
    ${rooms}<p class="mute small" style="margin:2px 0 14px">${t('cm_rules')}</p>
-   <div class="room" data-act="libOpen"><div class="ri"></div><div class="grow"><h3 style="font-size:16px;font-weight:800">${t('lib')}</h3><div class="mute small">${t('lib_card')}</div></div><span class="mute" style="font-size:20px">›</span></div>
+   <div class="room" data-act="libOpen"><div class="ri ri-lib">${svgI('book')}</div><div class="grow"><h3 style="font-size:16px;font-weight:800">${t('lib')}</h3><div class="mute small">${t('lib_card')}</div></div><span class="mute" style="font-size:20px">›</span></div>
    <div class="sec">${t('people')}</div>
    <div class="search"><input class="inp" id="ppl-q" placeholder="${esc(t('peopleph'))}" autocomplete="off" autocapitalize="none" value="${esc(ui.pplQ||'')}"></div>
    <div id="ppl" style="margin-top:12px">${peopleItems(ui.pplQ||'')}</div>
@@ -2301,7 +2322,7 @@ function admUsersHtml(){
   return rows.map(u=>{const hue=hueOf(u.id);
     return `<div class="arow"><div class="t">${avatar(u.name,hue,'sm',u.photo_url)}<div class="grow"><b>${esc(u.name)}</b>${u.badge?` ${BADGE[u.badge]}`:''}${u.nick?`<span class="nk">@${esc(u.nick)}</span>`:''}
       <div class="mute small">${u.goal?goalLabel(u.goal):'…'} · ${t('ceo_joined',{d:dDay(Date.parse(u.created_at))})} · ${t('ceo_seen',{d:dShort(Date.parse(u.last_seen))})}</div></div></div>
-     <div class="mini" style="margin-top:8px"><span class="tag">${u.xp} XP</span><span class="tag">${t('ceo_partners',{n:u.partners})}</span>${u.streak?`<span class="tag">${u.streak}</span>`:''}${u.tg_id?`<span class="tag">tg ${u.tg_id}</span>`:''}${u.city?`<span class="tag">${esc(u.city)}</span>`:''}${u.school?`<span class="tag">${esc(u.school)}</span>`:''}${u.invited_by?`<span class="tag hit">${t('ceo_inv_by',{n:esc(u.invited_by)})}</span>`:''}${u.muted?'<span class="tag hot"></span>':''}${u.banned?`<span class="tag hot">${t('ceo_banned')}</span>`:''}${u.min_7d!=null?`<span class="tag">${t('u_min_n',{n:u.min_7d})} / 7d</span>`:''}</div>
+     <div class="mini" style="margin-top:8px"><span class="tag">${u.xp} XP</span><span class="tag">${t('ceo_partners',{n:u.partners})}</span>${u.streak?`<span class="tag">${u.streak}</span>`:''}${u.tg_id?`<span class="tag">tg ${u.tg_id}</span>`:''}${u.city?`<span class="tag">${esc(u.city)}</span>`:''}${u.school?`<span class="tag">${esc(u.school)}</span>`:''}${u.invited_by?`<span class="tag hit">${t('ceo_inv_by',{n:esc(u.invited_by)})}</span>`:''}${u.muted?'<span class="tag hot">'+svgI('mute')+'</span>':''}${u.banned?`<span class="tag hot">${t('ceo_banned')}</span>`:''}${u.min_7d!=null?`<span class="tag">${t('u_min_n',{n:u.min_7d})} / 7d</span>`:''}</div>
      <div class="mini"><button class="btn sm pri" data-act="admUser" data-id="${u.id}">${t('ud_btn')}</button><button class="btn sm" data-act="admBadge" data-id="${u.id}" data-b="${u.badge||''}">${t('ceo_badge')}${u.badge?': '+BADGE[u.badge]:''}</button><button class="btn sm" data-act="admMute" data-id="${u.id}" data-m="${u.muted?0:24}">${u.muted?t('ceo_unmute'):t('ceo_mute')}</button></div></div>`}).join('');
 }
 function admPairsHtml(){
@@ -2848,7 +2869,7 @@ function sheetPlan(){
    <div class="plan-step" style="margin-top:14px"><h3><i>1</i>${t('plan_s1')}</h3><p class="sub">${t('plan_s1d')}</p><div class="seg" style="flex-direction:column;align-items:stretch">${hi}</div></div>
    <div class="plan-step"><h3><i>2</i>${t('plan_s2')}</h3><p class="sub">${t('plan_s2d')}</p>
     ${recs.map((r,i)=>`<div class="idea"><div class="row" style="gap:10px"><span style="font-size:26px">${CH[r.type].i}</span><div class="grow"><b>${r.target} ${esc(chUnit(r.type))} · ${esc(chName(r.type))}</b>
-      <p style="margin:2px 0 0">${t('days_n',{n:r.days})} · ${r.mode==='race'?t('mr'):t('mt')}</p></div><button class="btn sm pri" data-act="recStart" data-i="${i}" data-p="${s.id}"></button></div><p style="margin:8px 0 0">${t('rw_'+r.type)}</p></div>`).join('')}</div>
+      <p style="margin:2px 0 0">${t('days_n',{n:r.days})} · ${r.mode==='race'?t('mr'):t('mt')}</p></div><button class="btn sm pri" data-act="recStart" data-i="${i}" data-p="${s.id}" aria-label="Challenge">${svgI('challenges')}</button></div><p style="margin:8px 0 0">${t('rw_'+r.type)}</p></div>`).join('')}</div>
    <div class="plan-step"><h3><i>3</i>${t('plan_s3')}</h3><p class="sub">${t('plan_s3d')}</p>
     ${ideas.map(x=>`<div class="idea"><b>${x.e} ${t('sx_'+x.k+'_t')}</b><p>${t('sx_'+x.k+'_d')}</p><button class="btn sm" data-act="ideaSend" data-k="${x.k}">${t('plan_send')}</button></div>`).join('')}</div>
    <div class="plan-step"><h3><i>4</i>${t('plan_s4')}</h3>${res.map(libItem).join('')}
@@ -3247,7 +3268,7 @@ function admCompHtml(){
       <div class="mute small">${g.target} ${esc(g.unit)} · ${g.running&&g.status==='open'?t('cf_ends',{d:dDay(Date.parse(g.ends_at))}):(g.status==='closed'?t('g_closed'):t('g_ended'))}${g.goal?' · '+esc(goalLabel(g.goal)):''}${g.official?'':' · '+t('cf_by',{n:esc(g.owner||'?')})}</div></div></div>
      ${g.prize?`<div class="prize">${t('prize',{p:esc(g.prize)})}</div>`:''}
      <div class="mini"><span class="tag">${t('cf_members',{n:g.members,d:g.finished,l:g.logs_24h})}</span></div>
-     <div class="mini"><button class="btn sm" data-act="gOpen" data-id="${g.id}"></button>
+     <div class="mini"><button class="btn sm" data-act="gOpen" data-id="${g.id}" aria-label="Open">${svgI('eye')}</button>
       ${g.running&&g.status==='open'?`<button class="btn sm ${A_.annArm===g.id?'acc':''}" data-act="cfAnn" data-id="${g.id}">${A_.annArm===g.id?t('cf_ann2'):t('cf_ann')}</button>`:''}
       <button class="btn sm" data-act="cfPin" data-id="${g.id}">${g.pinned?t('cf_unpin'):''+t('cf_pinb')}</button>
       <button class="btn sm" data-act="cfOpen" data-id="${g.id}" data-v="${g.status==='open'?0:1}">${g.status==='open'?t('cf_close'):t('cf_reopen')}</button>
@@ -3273,7 +3294,7 @@ function admLibHtml(){
   const list=!rows?`<div class="spin" style="margin:30px auto"></div>`:!rows.length?`<p class="mute">${t('ceo_none')}</p>`:rows.map(r=>`<div class="arow"><div class="t"><span style="font-size:22px">${KIND_I[r.kind]||''}</span><div class="grow"><b>${esc(r.title)}</b>${r.active?'':` <span class="tag">${t('lf_hidden')}</span>`}
      <div class="mute small">${r.goal==='all'?t('cf_all'):esc(goalLabel(r.goal))}${r.skill?' · '+esc(lab('skills',r.skill)):''} · ${OPT.level[r.lvl_min].d}–${OPT.level[r.lvl_max].d} · ${t('lf_clicks',{n:r.clicks})}</div></div></div>
      ${r.url?`<p class="small mute" style="word-break:break-all">${esc(r.url)}</p>`:''}
-     <div class="mini"><button class="btn sm" data-act="lfEdit" data-id="${r.id}"></button><button class="btn sm" data-act="lfHide" data-id="${r.id}">${r.active?t('lf_hide'):t('lf_show')}</button>
+     <div class="mini"><button class="btn sm" data-act="lfEdit" data-id="${r.id}" aria-label="Edit">${svgI('edit')}</button><button class="btn sm" data-act="lfHide" data-id="${r.id}">${r.active?t('lf_hide'):t('lf_show')}</button>
       <button class="btn sm ${G.adm.lfDel===r.id?'acc':''}" style="${G.adm.lfDel===r.id?'':'color:var(--danger)'}" data-act="lfDel" data-id="${r.id}">${G.adm.lfDel===r.id?t('cf_del2'):''}</button></div></div>`).join('');
   return form+`<div class="sec">${t('lf_list')}</div>${list}`;
 }
@@ -3302,7 +3323,7 @@ async function setCfg(key,value){
 
 /* ===================== v3 — actions ===================== */
 Object.assign(A,{
-  tab(d){if(ui.tab!==d.v)hapSel();ui.tab=d.v;render();if(LIVE&&Date.now()-lastSyncAt>12000)syncAll().then(ch=>{if(ch&&canRender())render(true)}).catch(()=>{})},
+  tab(d){if(ui.chat){stopChatPoll();ui.chat=null;ui.reply=null;closeMenu();$('#chat').hidden=true;document.body.classList.remove('lock')}if(ui.tab!==d.v)hapSel();ui.tab=d.v;render();if(LIVE&&Date.now()-lastSyncAt>12000)syncAll().then(ch=>{if(ch&&canRender())render(true)}).catch(()=>{})},
   chMode2(d){if(ui.chMode!==d.v)hapSel();ui.chMode=d.v;render()},
   bannerGo(){const b=G.cfg&&G.cfg.banner;trackEv('banner_click');if(!b||!b.go)return;
     if(b.go==='lib'){A.libOpen();return}
@@ -3440,5 +3461,6 @@ else{
 }
 </script>
 <script src="musobaqa.js"></script>
+<script src="qollanma.js"></script>
 </body>
 </html>

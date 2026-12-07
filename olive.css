@@ -229,3 +229,43 @@ h2,h3,.stu h3,.item h3,.ch h3,.btn,.chip,.tag,.sec,#nav button,.logo{font-weight
   .app.flow{max-width:640px;margin:16px auto;padding:18px 28px 40px}
   .top{border-radius:50px 50px 0 0}
 }
+
+/* ===== ikonkalar (bo'sh qolgan tugmalar uchun) ===== */
+.fsb .si{width:17px;height:17px}
+.btn .si{width:17px;height:17px}
+.tag .si{width:13px;height:13px}
+.mrow .mi{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(78,90,35,.10);color:#4E5A23;flex:none}
+.mrow .mi .si{width:18px;height:18px}
+
+/* ===== hamjamiyat xonalari: rasmli kartochka ===== */
+.room .ri{position:relative;width:54px;height:54px;border-radius:16px;overflow:hidden;color:#F8F3E6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 6px 14px rgba(52,48,16,.18);
+  background:#4E5A23 url(olive_bg.jpg) 0 0/240px auto}
+.room .ri:before{content:"";position:absolute;inset:0;background:var(--rt,rgba(78,90,35,.72));mix-blend-mode:multiply}
+.room .ri:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.22),transparent 55%)}
+.room .ri .si{position:relative;z-index:1;width:24px;height:24px;stroke-width:1.9}
+.ri-lounge{--rt:rgba(78,90,35,.78);background-position:-40px -30px!important}
+.ri-advice{--rt:rgba(168,100,42,.78);background-position:-150px -90px!important}
+.ri-wins{--rt:rgba(140,118,48,.82);background-position:-90px -170px!important}
+.ri-resources{--rt:rgba(70,92,96,.78);background-position:-200px -20px!important}
+.ri-lib{--rt:rgba(92,74,42,.8);background-position:-20px -140px!important}
+
+/* xona chatining foni: har bir xonaga o'z rangi */
+#chat[data-room]::before{background:var(--room-tint,rgba(239,230,207,.55))}
+#chat[data-room=lounge]{--room-tint:rgba(230,233,201,.62)}
+#chat[data-room=advice]{--room-tint:rgba(240,222,196,.62)}
+#chat[data-room=wins]{--room-tint:rgba(240,230,190,.62)}
+#chat[data-room=resources]{--room-tint:rgba(214,226,224,.62)}
+
+/* chat ochiq bo'lsa ham pastki menyu ko'rinadi (telefonda) */
+@media (max-width:859px){
+  body.lock #nav{z-index:56}
+  .chat{bottom:calc(var(--nav-h) + var(--safe-b) + 14px)}
+  .chat #cform{padding-bottom:8px}
+}
+.bar i,.prog i{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+/* chat foni: naqsh ustida och qatlam, xabarlar o'qilishi uchun */
+.chat::before{background:rgba(239,230,207,.55)!important}
+#chat[data-room]::before{background:var(--room-tint)!important}
+#chead .chri{position:relative;flex:none;width:38px;height:38px;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#F8F3E6;background:#4E5A23 url(olive_bg.jpg) 0 0/200px auto}
+#chead .chri:before{content:"";position:absolute;inset:0;background:var(--rt,rgba(78,90,35,.78));mix-blend-mode:multiply}
+#chead .chri .si{position:relative;z-index:1;width:19px;height:19px}
