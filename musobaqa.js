@@ -121,7 +121,7 @@
   function tasks(){
     const done=S.lastCheckin===todayTk(), m=missionFor(), md=msDone(), gain=3+Math.min((S.streak||0)+(done?0:1),7);
     const list=[{k:'checkin',title:t('ck_title'),meta:S.streak?t('ck_streak',{n:S.streak}):t('ck_sub'),done,xp:done?null:gain,btn:t('ck_btn'),act:'checkin'}];
-    if(m)list.push({k:'mission',title:esc(m.text),meta:t('mission'),done:md,xp:null,btn:L2('Bajardim','Mark done'),act:'missionDone'});
+    if(m)list.push({k:'mission',title:esc(m.text),meta:md?t('mission'):L2('Bugungi vazifa · isbot bilan','Today’s mission · with proof'),done:md,xp:null,btn:L2('Bajarish','Do it'),act:'missionDone'});
     return list;
   }
   function taskRow(x,i){
