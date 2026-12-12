@@ -1631,7 +1631,7 @@ function renderMsgs(extra,force){
   if(msgSeenChat!==ui.chat){msgSeen=new Set();msgTmp=new Set();msgSeenChat=ui.chat;msgFirst=true}
   const near=box.scrollHeight-box.scrollTop-box.clientHeight<140, top=box.scrollTop;
   const html=list.map((x,i)=>{
-    if(x.from==='sys')return `<div class="msg sys">${esc(x.text)}</div>`;
+    if(x.from==='sys')return CHMSG_RE.test(String(x.text||''))?`<div class="msg sys chs">${chMsgHtml(x.text)}</div>`:`<div class="msg sys">${esc(x.text)}</div>`;
     const prev=list[i-1], next=list[i+1], grp=room&&x.from==='them';
     const firstOf=!prev||prev.uid!==x.uid||prev.from==='sys', lastOf=!next||next.uid!==x.uid||next.from==='sys';
     const who=(grp&&firstOf)?`<div class="who" style="color:hsl(${x.hue||hueOf(x.uid||'')} 55% 42%)">${esc(x.n||'Student')}${x.nick?`<i>@${esc(x.nick)}</i>`:''}</div>`:'';
@@ -1754,8 +1754,7 @@ function createCh(){
   save(); ui.newCh=null;
   const wasChat=ui.chat;
   toast(t('chst',{n:s.n})); hapOk();
-  if(wasChat){ui.chat=null;$('#chat').hidden=true}
-  ui.tab='challenges'; ui.chMode='1v1'; render();
+  renderLayer(); ui.tab='partners'; render(); openChat(n.pid);
   setTimeout(()=>{pushMsg(n.pid,'them',pick(t('rs_chal')))},1500);
 }
 /* amount may be negative (to correct a mistake). Demo mode keeps the same rules as the database. */
@@ -2025,7 +2024,9 @@ async function ensureProfiles(ids){
 }
 const mapMsg=m=>({id:m.id,from:m.from_id===BE.uid?'me':'them',text:m.text,ts:Date.parse(m.created_at),reply:m.reply_to||null,reacts:m.reacts||{},read:m.read_at||null,rk:('read_at' in m)});
 const VOICE_RE=/https:\/\/[^\s]+\/storage\/v1\/object\/public\/voice\/[^\s]+/;
-function msgBody(x){const t=String(x.text||''),m=t.match(VOICE_RE);if(!m)return esc(t);const d=(t.match(/\((\d+) s\)/)||[0,0])[1];
+const CHMSG_RE=/^(Yangi musobaqa|New challenge):/;
+function chMsgHtml(t){const uzl=S.lang==='uz';return `<div class="chm"><div class="chm-h"><span class="chm-i">${svgI('challenges')}</span><b>${uzl?'Musobaqa':'Challenge'}</b></div><div class="chm-t">${esc(String(t).replace(CHMSG_RE,'').trim())}</div><button type="button" class="chm-b" data-act="chatChOpen">${uzl?'Musobaqani ochish':'Open challenge'}</button></div>`}
+function msgBody(x){const t=String(x.text||''),m=t.match(VOICE_RE);if(CHMSG_RE.test(t))return chMsgHtml(t);if(!m)return esc(t);const d=(t.match(/\((\d+) s\)/)||[0,0])[1];
   return `<div class="vp" data-src="${esc(m[0])}" data-d="${+d||0}"><button type="button" class="vp-b" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="vp-bar"><i></i></div><span class="vp-t">${Math.floor((+d||0)/60)}:${String((+d||0)%60).padStart(2,'0')}</span></div>`}
 const tickHtml=x=>(x.from==='me'&&x.rk&&x.id)?(x.read?'<i class="tk rd" title="O‘qildi">✓✓</i>':'<i class="tk" title="Yuborildi">✓</i>'):'';
 const msgSig=a=>a.map(x=>x.id+JSON.stringify(x.reacts||{})).join('|');
@@ -2078,9 +2079,11 @@ async function liveCreateCh(){
   const n=ui.newCh, args={p_partner:n.pid,p_type:n.type,p_target:n.target,p_days:n.days,p_mode:n.mode};
   if(n.type==='custom'){args.p_title=n.title.trim();args.p_unit=(n.unit||'').trim();args.p_emoji=n.emoji}
   try{await BE.rpc('create_challenge',args);
-    toast(t('chst',{n:byId(n.pid).n}));hapOk();ui.newCh=null;
-    if(ui.chat){stopChatPoll();ui.chat=null;$('#chat').hidden=true}
-    ui.tab='challenges';ui.chMode='1v1';await syncAll();render()}catch(e){toast(errText(e))}
+    toast(t('chst',{n:byId(n.pid).n}));hapOk();
+    const cu=n.type==='custom', txt=t('sys',{t:cu?n.title.trim()+' · '+n.target:n.target,u:cu?(n.unit||'').trim():chUnit(n.type),d:n.days,m:n.mode==='race'?t('mr'):t('mt')});
+    await BE.rpc('send_message',{p_to:n.pid,p_text:txt.slice(0,500)}).catch(()=>{});
+    const pid=n.pid; ui.newCh=null; renderLayer();
+    await syncAll(); ui.tab='partners'; render(); openChat(pid)}catch(e){toast(errText(e))}
 }
 async function liveLog(id,n,note){
   if(ui.lgBusy)return; ui.lgBusy=true;
