@@ -87,7 +87,7 @@
       if(ui.chat&&typeof ui.chat==='string'&&!ui.chat.startsWith('room:')&&rows.some(m=>m.from_id===ui.chat))pollThread(ui.chat).catch(()=>{});
       if(newest){
         if(S.req[newest.from_id]!=='partner'){syncAll().then(()=>{if(canRender())render(true);refresh()}).catch(()=>{})}
-        note(newest.from_id,newest.text||'');
+        note(newest.from_id,String(newest.text||'').replace(typeof VOICE_RE!=='undefined'?VOICE_RE:/$^/,'').trim());
         const c=(S.chats[newest.from_id]=S.chats[newest.from_id]||[]);
         if(!c.some(x=>x.id===newest.id))c.push({id:newest.id,from:'them',text:newest.text,ts:Date.parse(newest.created_at),reacts:{}});
         if(canRender()&&ui.tab==='partners')render(true);
