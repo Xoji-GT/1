@@ -2958,7 +2958,7 @@ let navSig='';
 function updateNav(animate){
   const nav=$('#nav'); if(!nav)return;
   const show=ui.stage==='main'; nav.hidden=!show; if(!show){navSig='';return}
-  const inc=Object.values(S.req).filter(v=>v==='incoming').length, unr=LIVE&&ROOMS.some(r=>roomUnread(r[0])), tabs=TABS();
+  const inc=Object.values(S.req).filter(v=>v==='incoming').length+(window.GT_UNREAD?window.GT_UNREAD():0), unr=LIVE&&ROOMS.some(r=>roomUnread(r[0])), tabs=TABS();
   const html=tabs.map(k=>`<button class="${ui.tab===k||(k==='me'&&ui.tab==='ceo')?'on':''}" data-act="tab" data-v="${k}" aria-label="${esc(t(k))}"><svg viewBox="0 0 24 24">${ICON[k]}</svg><span>${t(k)}</span>${k==='partners'&&inc?`<span class="n">${inc}</span>`:''}${k==='community'&&unr?`<span class="n" style="min-width:9px;height:9px;padding:0"></span>`:''}</button>`).join('');
   const btns=nav.querySelector('.btns'); btns.style.setProperty('--n',tabs.length);
   if(html!==navSig){btns.innerHTML=html;navSig=html}
@@ -3487,5 +3487,6 @@ else{
 </script>
 <script src="musobaqa.js"></script>
 <script src="qollanma.js"></script>
+<script src="xabar.js"></script>
 </body>
 </html>
