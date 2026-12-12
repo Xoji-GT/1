@@ -41,3 +41,17 @@ create policy "voice: o'ziniki yuklanadi" on storage.objects
 drop policy if exists "voice: o'qish" on storage.objects;
 create policy "voice: o'qish" on storage.objects
   for select using (bucket_id = 'voice');
+
+-- 3) Chatda rasm yuborish uchun joy (Storage bucket "photos")
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('photos', 'photos', true, 6291456, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do nothing;
+
+drop policy if exists "photos: o'ziniki yuklanadi" on storage.objects;
+create policy "photos: o'ziniki yuklanadi" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "photos: o'qish" on storage.objects;
+create policy "photos: o'qish" on storage.objects
+  for select using (bucket_id = 'photos');
