@@ -1,0 +1,1188 @@
+abandon|tashlab ketmoq
+abolish|bekor qilmoq
+absorb|shimib olmoq
+abstract|mavhum
+abundance|mo‘l-ko‘llik
+abuse|suiiste’mol qilmoq
+academic|akademik
+accelerate|tezlashtirmoq
+accessible|ochiq, foydalanish mumkin
+accommodate|joylashtirmoq
+accompany|hamroh bo‘lmoq
+accomplish|bajarmoq
+accountable|javobgar
+accumulate|to‘plamoq
+accusation|ayblov
+accuse|ayblamoq
+accustomed|ko‘nikkan
+acknowledge|tan olmoq
+acquire|egallamoq
+adapt|moslashmoq
+adequate|yetarli
+adjust|sozlamoq
+administration|ma’muriyat
+adolescent|o‘smir
+adopt|qabul qilmoq; asrab olmoq
+advocate|himoya qilmoq
+affordable|hamyonbop
+agenda|kun tartibi
+aggressive|tajovuzkor
+agriculture|qishloq xo‘jaligi
+alert|hushyor
+allocate|ajratmoq
+alter|o‘zgartirmoq
+ambition|shuhratparastlik, intilish
+ambitious|katta maqsadli
+analysis|tahlil
+analyse|tahlil qilmoq
+anticipate|oldindan kutmoq
+anxiety|xavotir
+apparent|aniq ko‘rinadigan
+appeal|murojaat; jozibasi
+applicant|ariza beruvchi
+appoint|tayinlamoq
+appreciation|minnatdorchilik; qadrlash
+approval|ma’qullash
+approximately|taxminan
+arise|yuzaga kelmoq
+artificial|sun’iy
+aspect|jihat
+aspire|intilmoq
+assess|baholamoq
+assessment|baholash
+asset|aktiv, boylik
+assign|topshirmoq (vazifa)
+assume|faraz qilmoq
+assumption|taxmin
+assure|ishontirmoq
+attain|erishmoq
+authentic|haqiqiy
+authority|hokimiyat, vakolat
+automatic|avtomatik
+awareness|xabardorlik
+barrier|to‘siq
+behalf|nomidan
+beneficial|foydali
+bias|xolis bo‘lmaslik
+biodiversity|biologik xilma-xillik
+blend|aralashtirmoq
+boost|oshirmoq
+breakthrough|yorib o‘tish, kashfiyot
+broadcast|efirga uzatmoq
+bureaucracy|byurokratiya
+burden|yuk, og‘irlik
+capability|imkoniyat
+capacity|sig‘im
+carbon|uglerod
+category|toifa
+cease|to‘xtatmoq
+censorship|senzura
+chaos|tartibsizlik
+characteristic|xususiyat
+circumstance|vaziyat
+cite|keltirmoq (iqtibos)
+civil|fuqarolik
+clarify|aniqlik kiritmoq
+classify|tasniflamoq
+coincidence|tasodif
+collapse|qulamoq
+collaborate|hamkorlik qilmoq
+commerce|savdo
+commission|komissiya
+commitment|sodiqlik
+commodity|tovar
+compensate|o‘rnini to‘ldirmoq
+compensation|tovon
+competent|malakali
+competitive|raqobatbardosh
+compile|to‘plamoq
+complex|murakkab
+component|tarkibiy qism
+comprehensive|har tomonlama
+compromise|murosaga kelish
+compulsory|majburiy
+conceal|yashirmoq
+concept|tushuncha
+conduct|o‘tkazmoq
+conference|konferensiya
+confidence|ishonch
+conflict|nizo
+conform|moslashmoq
+confront|yuzma-yuz kelmoq
+congestion|tirbandlik
+conscious|ongli
+consent|rozilik
+consequence|oqibat
+consequently|natijada
+conservation|muhofaza qilish
+considerable|ancha katta
+consistent|izchil
+constant|doimiy
+constitute|tashkil etmoq
+construct|qurmoq
+consult|maslahatlashmoq
+consumer|iste’molchi
+consumption|iste’mol
+contemporary|zamonaviy
+context|kontekst
+contradict|zid kelmoq
+contrary|aksincha
+contrast|qarama-qarshilik
+contribute|hissa qo‘shmoq
+contribution|hissa
+controversial|bahsli
+convert|aylantirmoq
+convince|ishontirmoq
+cooperation|hamkorlik
+coordinate|muvofiqlashtirmoq
+cope|uddalamoq
+corporate|korporativ
+correspond|mos kelmoq; yozishmoq
+corruption|korrupsiya
+counterpart|hamkasb (boshqa tomonda)
+crash|halokat
+criteria|mezonlar
+critical|tanqidiy; hal qiluvchi
+criticise|tanqid qilmoq
+crucial|hal qiluvchi
+cultivate|yetishtirmoq
+currency|valyuta
+curriculum|o‘quv dasturi
+cynical|kinik, ishonmaydigan
+debate|munozara
+decade|o‘n yillik
+decline|pasaymoq
+dedicate|bag‘ishlamoq
+defeat|mag‘lubiyat
+deficit|kamomad
+define|ta’riflamoq
+definite|aniq
+deforestation|o‘rmonlarni kesish
+deliberate|qasddan qilingan
+democracy|demokratiya
+demonstrate|namoyish qilmoq
+dense|zich
+deny|inkor qilmoq
+deposit|omonat
+depression|tushkunlik
+deprive|mahrum qilmoq
+derive|kelib chiqmoq
+desperate|umidsiz
+despite|…ga qaramay
+destruction|vayronagarchilik
+detect|aniqlamoq
+determine|aniqlamoq
+devote|bag‘ishlamoq
+dilemma|ikki yo‘l oldida qolish
+dimension|o‘lcham
+diminish|kamaymoq
+disability|nogironlik
+disaster|ofat
+discipline|intizom
+discrimination|kamsitish
+dismiss|ishdan bo‘shatmoq; rad etmoq
+display|ko‘rsatmoq
+dispute|nizo
+distinct|alohida, aniq
+distinguish|farqlamoq
+distribute|tarqatmoq
+diverse|xilma-xil
+diversity|xilma-xillik
+domestic|ichki; uy
+dominant|ustun
+donate|xayriya qilmoq
+drawback|kamchilik
+drought|qurg‘oqchilik
+dynamic|faol, o‘zgaruvchan
+ecological|ekologik
+ecosystem|ekotizim
+edition|nashr
+efficiency|samaradorlik
+elect|saylamoq
+eliminate|yo‘q qilmoq
+emerge|paydo bo‘lmoq
+emission|chiqindi gaz
+emphasis|urg‘u
+emphasise|ta’kidlamoq
+empire|imperiya
+enable|imkon bermoq
+encounter|duch kelmoq
+endangered|yo‘qolib ketish xavfida
+endless|cheksiz
+enforce|majburan qo‘llamoq
+engage|jalb qilmoq
+enhance|yaxshilamoq
+enrol|ro‘yxatdan o‘tmoq
+enterprise|korxona
+entitle|huquq bermoq
+entrepreneur|tadbirkor
+equality|tenglik
+equivalent|teng kuchli
+era|davr
+essential|zarur
+estate|mulk
+ethical|axloqiy
+ethnic|etnik
+evaluate|baholamoq
+evolution|evolyutsiya
+exaggerate|bo‘rttirmoq
+exceed|oshib ketmoq
+exception|istisno
+excessive|haddan tashqari
+exclude|chiqarib tashlamoq
+exhaust|charchatmoq; tugatmoq
+expand|kengaytirmoq
+expansion|kengayish
+expenditure|xarajat
+expense|xarajat
+exploit|ekspluatatsiya qilmoq
+explosion|portlash
+export|eksport
+expose|fosh qilmoq; ta’sir qildirmoq
+extensive|keng ko‘lamli
+extent|daraja, ko‘lam
+external|tashqi
+extinct|qirilib ketgan
+facilitate|osonlashtirmoq
+facility|inshoot, imkoniyat
+factor|omil
+faculty|fakultet
+famine|ocharchilik
+feasible|amalga oshiriladigan
+federal|federal
+fertile|unumdor
+finance|moliya
+flaw|nuqson
+flourish|gullab-yashnamoq
+fluctuate|o‘zgarib turmoq
+forecast|prognoz
+fossil fuel|qazilma yoqilg‘i
+foundation|asos; jamg‘arma
+fragile|mo‘rt
+framework|asos, tuzilma
+fraud|firibgarlik
+frustrated|asabi buzilgan
+fulfil|bajarmoq
+fundamental|asosiy
+gender|jins
+generate|ishlab chiqarmoq
+genetic|genetik
+genuine|chin, haqiqiy
+globalisation|globallashuv
+grasp|tushunib olmoq
+gross|yalpi
+guideline|yo‘riqnoma
+harmful|zararli
+harmony|uyg‘unlik
+hazard|xavf
+hierarchy|ierarxiya
+highlight|ta’kidlamoq
+hostile|dushmanona
+humanity|insoniyat
+hypothesis|gipoteza
+identical|bir xil
+identity|o‘ziga xoslik
+illegal|noqonuniy
+illustrate|misol bilan ko‘rsatmoq
+immense|bepoyon
+immigrant|immigrant
+immigration|immigratsiya
+impact|ta’sir
+implement|amalga oshirmoq
+implication|oqibat
+imply|nazarda tutmoq
+impose|majburlamoq (soliq va h.k.)
+incentive|rag‘bat
+incident|hodisa
+incorporate|kiritmoq
+indicator|ko‘rsatkich
+indigenous|mahalliy (tub aholi)
+inequality|tengsizlik
+inevitable|muqarrar
+infant|chaqaloq
+infection|infeksiya
+inflation|inflyatsiya
+infrastructure|infratuzilma
+inhabitant|aholi, yashovchi
+inherit|meros qilib olmoq
+initial|dastlabki
+initiative|tashabbus
+injustice|adolatsizlik
+innovation|innovatsiya
+innovative|innovatsion
+input|kiritilgan narsa, hissa
+insight|chuqur tushuncha
+inspection|tekshiruv
+inspiration|ilhom
+institution|muassasa
+insufficient|yetarli bo‘lmagan
+insurance|sug‘urta
+integrate|birlashtirmoq
+integrity|halollik
+intellectual|intellektual
+intense|kuchli, jadal
+intensive|jadal
+interact|o‘zaro ta’sir qilmoq
+interaction|o‘zaro aloqa
+interfere|aralashmoq
+internal|ichki
+interpret|talqin qilmoq
+interrupt|bo‘lmoq (gapni)
+intervention|aralashuv
+investment|sarmoya
+isolate|ajratib qo‘ymoq
+justify|asoslamoq
+labour|mehnat
+landfill|axlat poligoni
+launch|ishga tushirmoq
+lecturer|o‘qituvchi (oliygoh)
+legislation|qonunchilik
+liberal|liberal
+lifespan|umr davomiyligi
+likewise|xuddi shunday
+literacy|savodxonlik
+logical|mantiqiy
+longevity|uzoq umr
+loyal|sodiq
+mainstream|asosiy oqim
+maintenance|texnik xizmat
+manufacture|ishlab chiqarmoq
+margin|chegara, foyda farqi
+massive|ulkan
+mature|yetuk
+maximise|maksimal darajaga yetkazmoq
+mechanism|mexanizm
+mental|aqliy, ruhiy
+merit|xizmat, fazilat
+migrate|ko‘chib o‘tmoq
+migration|migratsiya
+minimal|minimal
+minimise|kamaytirmoq
+minority|ozchilik
+mobility|harakatchanlik
+moderate|mo‘tadil
+modify|o‘zgartirmoq
+monitor|kuzatmoq
+monopoly|monopoliya
+moral|axloqiy
+motivation|motivatsiya
+multiple|ko‘p sonli
+municipal|shahar (hokimligi)
+mutual|o‘zaro
+myth|afsona
+negotiate|muzokara olib bormoq
+neglect|e’tiborsiz qoldirmoq
+neutral|betaraf
+nevertheless|shunga qaramay
+norm|me’yor
+notable|e’tiborga molik
+nuclear|yadroviy
+nutrition|ovqatlanish
+objective|maqsad; xolis
+obligation|majburiyat
+obscure|noma’lum, mavhum
+observe|kuzatmoq
+obstacle|to‘siq
+obtain|olmoq
+occupation|kasb
+occur|sodir bo‘lmoq
+offend|xafa qilmoq
+ongoing|davom etayotgan
+operate|ishlamoq; operatsiya qilmoq
+oppose|qarshi chiqmoq
+opposition|muxolifat
+optimistic|optimistik
+organic|organik
+orientation|yo‘nalganlik
+outcome|natija
+outline|qisqacha bayon
+output|mahsulot (natija)
+overcome|yengib o‘tmoq
+overlook|e’tibordan chetda qoldirmoq
+overview|umumiy ko‘rinish
+overweight|ortiqcha vaznli
+panic|vahima
+parallel|parallel
+participant|ishtirokchi
+partnership|hamkorlik
+passive|passiv
+peer|tengdosh
+penalty|jarima
+perceive|idrok etmoq
+perception|idrok
+persist|davom etmoq
+perspective|nuqtai nazar
+pessimistic|pessimistik
+phenomenon|hodisa
+philosophy|falsafa
+physician|shifokor
+pioneer|kashshof
+plagiarism|plagiat
+pleasure|zavq
+plot|syujet
+poll|so‘rov
+portray|tasvirlamoq
+possess|egalik qilmoq
+potential|salohiyat
+practitioner|amaliyotchi mutaxassis
+precise|aniq
+predict|bashorat qilmoq
+prediction|bashorat
+preference|afzallik
+prejudice|xurofot, noto‘g‘ri fikr
+preliminary|dastlabki
+premium|yuqori sifatli
+prescribe|buyurmoq (dori)
+preserve|saqlamoq
+prestigious|nufuzli
+presume|taxmin qilmoq
+prevalent|keng tarqalgan
+primary|asosiy; boshlang‘ich
+principal|asosiy; direktor
+prior|oldingi
+priority|ustuvorlik
+procedure|tartib
+proceed|davom etmoq
+productive|samarali
+productivity|samaradorlik
+proficiency|malaka
+profound|chuqur
+prohibit|taqiqlamoq
+prominent|taniqli
+promotion|lavozim oshishi; reklama
+prompt|tez; undamoq
+proportion|nisbat
+proposal|taklif
+propose|taklif qilmoq
+prospect|istiqbol
+prosperity|farovonlik
+psychological|psixologik
+publicity|reklama, oshkoralik
+pursue|intilmoq
+qualification|malaka
+qualify|malakaga ega bo‘lmoq
+radical|tub, keskin
+random|tasodifiy
+ratio|nisbat
+rational|oqilona
+reality|haqiqat
+recession|turg‘unlik (iqtisodiy)
+recipient|oluvchi
+recognition|tan olinish
+recovery|tiklanish
+recruit|ishga yollamoq
+recycle|qayta ishlamoq
+reform|islohot
+regardless|qat’i nazar
+regime|tuzum
+register|ro‘yxatdan o‘tkazmoq
+regulate|tartibga solmoq
+regulation|qoida, me’yor
+reinforce|mustahkamlamoq
+reject|rad etmoq
+relevant|dolzarb, tegishli
+reliance|qaramlik
+reluctant|istamaydigan
+remarkable|ajoyib
+remedy|chora, dori
+remote|uzoq; masofaviy
+renewable|qayta tiklanadigan
+reputation|obro‘
+resemble|o‘xshamoq
+reside|yashamoq
+resident|aholi
+resign|iste’foga chiqmoq
+resist|qarshilik ko‘rsatmoq
+resolve|hal qilmoq
+resource|resurs
+restore|tiklamoq
+restrict|cheklamoq
+restriction|cheklov
+retain|saqlab qolmoq
+reveal|oshkor qilmoq
+revenue|daromad
+revolution|inqilob
+rigid|qattiq, o‘zgarmas
+rival|raqib
+rural|qishloq(ga oid)
+sanitation|sanitariya
+scarce|kam, tanqis
+scenario|ssenariy
+scheme|sxema, reja
+scope|ko‘lam
+sector|soha
+segment|segment
+seek|izlamoq
+sequence|ketma-ketlik
+shelter|boshpana
+shift|o‘zgarish; smena
+significant|muhim
+simulate|taqlid qilmoq
+skilled|malakali
+slavery|qullik
+sophisticated|murakkab, nozik
+specialise|ixtisoslashmoq
+specify|aniqlashtirmoq
+spectator|tomoshabin
+sphere|soha
+stability|barqarorlik
+stable|barqaror
+statistics|statistika
+status|maqom
+stereotype|stereotip
+stimulate|rag‘batlantirmoq
+strategy|strategiya
+strive|intilmoq
+submit|topshirmoq
+subsidy|subsidiya
+substance|modda
+substitute|o‘rinbosar
+suburb|shahar chekkasi
+sufficient|yetarli
+summarise|xulosalamoq
+superior|ustun
+supplement|qo‘shimcha
+surveillance|kuzatuv
+suspend|to‘xtatib turmoq
+sustain|qo‘llab turmoq
+sustainable|barqaror
+symbol|ramz
+sympathy|hamdardlik
+tackle|hal qilishga kirishmoq
+tension|keskinlik
+terminate|tugatmoq
+territory|hudud
+textile|to‘qimachilik
+theme|mavzu
+thereby|shu tariqa
+thorough|puxta
+threaten|tahdid qilmoq
+threshold|ostona
+thrive|gullab-yashnamoq
+tolerance|bag‘rikenglik
+tolerate|chidamoq
+toxic|zaharli
+transform|o‘zgartirmoq
+transition|o‘tish
+transmit|uzatmoq
+transparent|shaffof
+trigger|qo‘zg‘atmoq
+tuition|o‘qish to‘lovi
+ultimate|yakuniy
+undergo|boshdan kechirmoq
+undertake|o‘z zimmasiga olmoq
+unemployed|ishsiz
+universal|umumbashariy
+unprecedented|misli ko‘rilmagan
+upgrade|yangilamoq
+urbanisation|urbanizatsiya
+urge|undamoq
+utilise|foydalanmoq
+vaccine|vaksina
+valid|haqiqiy, amaldagi
+vary|farq qilmoq
+venture|tavakkal ish
+verify|tekshirmoq
+version|versiya
+via|orqali
+virtual|virtual
+visible|ko‘rinadigan
+vision|ko‘rish; tasavvur
+visual|ko‘rgazmali
+vital|hayotiy muhim
+voluntary|ixtiyoriy
+vulnerable|zaif
+warehouse|ombor
+welfare|farovonlik
+wildlife|yovvoyi tabiat
+withdraw|chiqarib olmoq
+workforce|ishchi kuchi
+workload|ish hajmi
+worldwide|butun dunyo bo‘ylab
+worthwhile|arziydigan
+abnormal|g‘ayritabiiy
+absence|yo‘qlik
+abundant|mo‘l
+accidentally|tasodifan
+acceptable|maqbul
+accessibility|foydalanish qulayligi
+accountancy|buxgalteriya
+accuracy|aniqlik
+acquisition|egallash, sotib olish
+addiction|qaramlik (zararli odat)
+adjacent|qo‘shni, yonma-yon
+admission|qabul
+adoption|qabul qilish; asrab olish
+advanced|ilg‘or
+adverse|salbiy
+aesthetic|estetik
+affection|mehr
+aggression|tajovuz
+aid|yordam
+alcohol|alkogol
+alien|begona
+alliance|ittifoq
+amateur|havaskor
+amend|o‘zgartirish kiritmoq
+analogy|o‘xshatish
+ancestor|ajdod
+anniversary|yubiley
+anticipation|kutish
+appetite|ishtaha
+applause|qarsak
+application|ariza; ilova
+approve|ma’qullamoq
+architecture|arxitektura
+arguably|ehtimol, bahsli bo‘lsa-da
+array|qator, to‘plam
+aspiration|intilish
+assault|hujum
+assemble|yig‘moq
+assertive|o‘ziga ishongan, qat’iy
+assistance|yordam
+associate|bog‘lamoq
+attachment|ilova; bog‘liqlik
+audit|taftish
+authorise|ruxsat bermoq
+autonomy|muxtoriyat
+availability|mavjudlik
+backbone|tayanch
+backward|qoloq
+bankrupt|bankrot
+beneficiary|foyda oluvchi
+betray|xiyonat qilmoq
+bilateral|ikki tomonlama
+bold|dadil
+boredom|zerikish
+bound|bog‘langan; …ga majbur
+breed|ko‘paytirmoq; zot
+brutal|shafqatsiz
+bulk|asosiy qism; ommaviy
+calculation|hisob-kitob
+campus|universitet hududi
+casual|norasmiy
+catastrophe|falokat
+cautious|ehtiyotkor
+ceremony|marosim
+chronic|surunkali
+circulation|aylanish
+civilisation|sivilizatsiya
+clarity|aniqlik
+clinic|klinika
+cluster|guruh, to‘da
+coherent|izchil
+collective|jamoaviy
+colony|mustamlaka
+combat|kurashmoq
+comment on|izoh bermoq
+commentary|sharh
+commercial|tijoriy
+communal|jamoa (umumiy)
+companion|hamroh
+compassion|rahm-shafqat
+compatible|mos keladigan
+compelling|ishontiruvchi
+complement|to‘ldirmoq
+composition|tarkib; insho
+comprehension|tushunish
+comprise|tashkil topmoq
+concentrated|jamlangan
+concession|yon berish
+condemn|qoralamoq
+confess|tan olmoq
+confidential|maxfiy
+confine|cheklamoq
+confusion|chalkashlik
+consciousness|ong
+conservative|konservativ
+considerate|e’tiborli
+consistently|doimiy ravishda
+conspicuous|ko‘zga tashlanadigan
+constraint|cheklov
+consultation|maslahat
+contaminate|ifloslantirmoq
+contempt|nafrat
+contend|bahslashmoq
+continent|qit’a
+continuity|uzluksizlik
+contradiction|ziddiyat
+convention|anjuman; odat
+conventional|an’anaviy
+conviction|ishonch; hukm
+cooperative|hamkorlikka tayyor
+core|o‘zak, asosiy
+correlation|bog‘liqlik
+cosmetic|kosmetik
+counsel|maslahat
+courtesy|xushmuomalalik
+coverage|yoritish (OAV)
+craft|hunar
+credibility|ishonchlilik
+criterion|mezon
+crop|hosil
+crude|xom; qo‘pol
+cuisine|oshxona (milliy taomlar)
+curiosity|qiziquvchanlik
+custody|vasiylik; qamoq
+customary|odatiy
+damp|nam
+dare|jur’at qilmoq
+database|ma’lumotlar bazasi
+debt|qarz
+deceive|aldamoq
+decent|munosib
+deduce|xulosa chiqarmoq
+defect|nuqson
+defence|himoya
+defensive|himoyaviy
+delegate|delegat; topshirmoq
+delicate|nozik
+democratic|demokratik
+demographic|demografik
+dependent|qaram
+descend|tushmoq
+designate|tayinlamoq
+destiny|taqdir
+detailed|batafsil
+detection|aniqlash
+deteriorate|yomonlashmoq
+devastating|vayronkor
+deviation|chetga chiqish
+dialect|sheva
+dignity|qadr-qimmat
+diligent|tirishqoq
+disadvantaged|imkoniyati cheklangan
+discourage|ruhini tushirmoq
+disorder|buzilish; tartibsizlik
+disposal|yo‘q qilish
+disrupt|buzmoq
+distort|buzib ko‘rsatmoq
+distress|iztirob
+disturb|bezovta qilmoq
+divine|ilohiy
+doctrine|ta’limot
+documentary|hujjatli film
+domain|soha
+donation|xayriya
+draft|qoralama
+drain|quritmoq; oqizmoq
+dramatic|keskin
+durable|chidamli
+duration|davomiylik
+dweller|aholi (yashovchi)
+earnings|daromad
+ease|osonlashtirmoq
+economical|tejamkor
+editorial|tahririyat maqolasi
+elaborate|batafsil
+elementary|boshlang‘ich
+eligible|huquqi bor
+elite|elita
+embrace|quchoqlamoq; qabul qilmoq
+emerging|paydo bo‘layotgan
+emotional|hissiy
+empathy|hamdardlik
+empower|imkoniyat bermoq
+encouragement|rag‘bat
+endure|chidamoq
+enquiry|so‘rov
+entertain|ko‘ngil ochmoq
+enthusiasm|ishtiyoq
+entity|tashkilot, mavjudot
+episode|qism, epizod
+equip|jihozlamoq
+erode|yemirmoq
+erupt|otilib chiqmoq
+essence|mohiyat
+eternal|abadiy
+evident|aniq
+evolve|rivojlanmoq
+exceptional|alohida, a’lo
+excess|ortiqcha
+exclusive|eksklyuziv
+execute|bajarmoq
+exhibit|namoyish etmoq
+existence|mavjudlik
+expectation|kutilma
+expertise|tajriba, mahorat
+explicit|aniq
+extract|ajratib olmoq
+extraordinary|favqulodda
+extreme|o‘ta
+fabric|mato
+fame|shon-shuhrat
+fatal|halokatli
+fatigue|charchoq
+favourable|qulay
+feedback|fikr-mulohaza
+fierce|shiddatli
+finite|cheklangan
+fiscal|moliyaviy
+fitness|jismoniy tayyorgarlik
+flood|toshqin
+fluency|ravonlik
+format|shakl, format
+formula|formula
+fortune|boylik; omad
+fraction|qism, ulush
+freight|yuk
+frontier|chegara
+fulfilment|amalga oshish; qoniqish
+gadget|moslama
+gallery|galereya
+gather|yig‘moq
+gene|gen
+genre|janr
+geography|geografiya
+gesture|imo-ishora
+glance|ko‘z tashlash
+glimpse|bir qarash
+graduation|bitiruv
+gradual|asta-sekin
+gratitude|minnatdorchilik
+grief|qayg‘u
+guilty|aybdor
+habitual|odatiy
+halt|to‘xtatmoq
+handful|bir hovuch, oz
+harassment|ta’qib, bezovta qilish
+harsh|qattiq
+harvest|hosil yig‘moq
+headquarters|bosh qarorgoh
+heritage|meros
+hesitate|ikkilanmoq
+holistic|yaxlit
+honour|sharaf
+horizon|ufq
+hospitality|mehmondo‘stlik
+humble|kamtar
+hydrogen|vodorod
+ideology|mafkura
+idle|bekor turgan
+ignorance|bilimsizlik
+illusion|xayol, illyuziya
+immune|immunitetli
+impair|zaiflashtirmoq
+imperative|zarur
+impression|taassurot
+improper|noto‘g‘ri
+impulse|turtki
+inadequate|yetarli emas
+incapable|qodir emas
+incline|moyil bo‘lmoq
+inclusion|qo‘shilish
+inclusive|hammani qamrab olgan
+incompatible|mos kelmaydigan
+inconvenient|noqulay
+indifferent|befarq
+indirect|bilvosita
+induce|undamoq
+industrial|sanoat(ga oid)
+inferior|past, quyi
+influential|ta’sirli
+informal|norasmiy
+ingredient|tarkibiy qism
+inhibit|to‘sqinlik qilmoq
+innate|tug‘ma
+inquiry|surishtiruv
+insecure|o‘ziga ishonchsiz
+insert|qo‘ymoq, kiritmoq
+inspect|tekshirmoq
+instinct|instinkt
+institute|institut
+instructor|o‘qituvchi
+intact|butun, shikastlanmagan
+intake|qabul qilinadigan miqdor
+integral|ajralmas
+intellect|aql
+intelligence|aql-zakovat
+intention|niyat
+interior|ichki qism
+intermediate|o‘rta
+interpretation|talqin
+interval|oraliq
+intimate|yaqin, shaxsiy
+intrinsic|ichki
+intuition|sezgi
+invade|bostirib kirmoq
+invaluable|bebaho
+inventory|inventar
+irony|kinoya
+irrelevant|aloqasiz
+irrigation|sug‘orish
+journalism|jurnalistika
+judgement|hukm, baho
+jury|hakamlar hay’ati
+juvenile|voyaga yetmagan
+kinship|qarindoshlik
+landmark|diqqatga sazovor joy
+lane|yo‘lak
+lasting|uzoq davom etadigan
+layer|qatlam
+legacy|meros
+legitimate|qonuniy
+lengthy|uzun
+lifelong|umrbod
+lifetime|umr
+linguistic|lingvistik
+literally|so‘zma-so‘z
+livelihood|tirikchilik
+lobby|lobbi; vestibyul
+logic|mantiq
+lucrative|daromadli
+manipulate|manipulyatsiya qilmoq
+manuscript|qo‘lyozma
+marine|dengiz(ga oid)
+marked|sezilarli
+mass|ommaviy; massa
+measurement|o‘lchov
+mechanical|mexanik
+mediate|vositachilik qilmoq
+medieval|o‘rta asrlar(ga oid)
+meditation|meditatsiya
+memorable|esda qolarli
+mentor|ustoz
+merchant|savdogar
+merge|birlashmoq
+metropolitan|poytaxt, yirik shahar
+milestone|muhim bosqich
+mineral|mineral
+miniature|miniatyura
+minimum wage|eng kam ish haqi
+misleading|chalg‘ituvchi
+mission|vazifa, missiya
+mode|rejim, usul
+modest|kamtar
+momentum|sur’at
+motive|sabab, motiv
+multicultural|ko‘p madaniyatli
+mutation|mutatsiya
+narrative|hikoya
+nationality|millat, fuqarolik
+navigate|yo‘l topmoq
+necessity|zaruriyat
+negligible|arzimas
+nominate|nomzod qilib ko‘rsatmoq
+nonetheless|shunga qaramay
+nostalgia|sog‘inch
+notion|tushuncha
+novelty|yangilik
+numerous|ko‘plab
+nurture|tarbiyalamoq
+obese|semiz
+obesity|semizlik
+objection|e’tiroz
+obligatory|majburiy
+occupy|egallamoq
+offence|huquqbuzarlik; ranjitish
+offspring|nasl
+operational|ishlayotgan
+opponent|raqib
+oppress|ezmoq
+optimal|optimal
+oral|og‘zaki
+orbit|orbita
+outbreak|tarqalish (kasallik)
+outlet|chiqish joyi; do‘kon
+outstanding|ajoyib; to‘lanmagan
+overall|umuman
+overcrowded|haddan tashqari gavjum
+overwhelming|juda katta
+paradox|paradoks
+parental|ota-ona(ga oid)
+partial|qisman
+patent|patent
+pathway|yo‘l
+pension|pensiya
+persistent|qat’iyatli
+personnel|xodimlar
+persuasive|ishontiruvchan
+petition|petitsiya
+pharmaceutical|farmatsevtik
+phase|bosqich
+pledge|va’da
+portion|ulush
+portrait|portret
+possession|mulk
+postpone|qoldirmoq
+posture|qad-qomat
+precaution|ehtiyot chorasi
+predator|yirtqich
+predominantly|asosan
+pregnant|homilador
+premise|asos (fikr)
+presence|mavjudlik, hozirlik
+pressing|shoshilinch
+prevention|oldini olish
+privacy|shaxsiy hayot daxlsizligi
+privilege|imtiyoz
+probability|ehtimollik
+profile|profil
+progressive|ilg‘or
+prohibition|taqiq
+proposition|taklif
+prosecute|ayblov qo‘ymoq
+protest|norozilik
+provision|ta’minot; shart
+provoke|qo‘zg‘atmoq
+pupil|o‘quvchi
+purchase|xarid
+pursuit|intilish
+radiation|radiatsiya
+rage|g‘azab
+rainforest|tropik o‘rmon
+rally|miting
+readily|osongina
+realistic|real
+rebel|isyonchi
+recall|eslamoq
+reckless|ehtiyotsiz
+reconstruction|qayta qurish
+referendum|referendum
+refine|takomillashtirmoq
+reflect|aks ettirmoq
+refugee|qochoq
+refund|pulni qaytarish
+regional|mintaqaviy
+rehabilitation|reabilitatsiya
+reign|hukmronlik
+relevance|dolzarblik
+religion|din
+reluctance|istamaslik
+remainder|qolgan qism
+removal|olib tashlash
+render|qilmoq, aylantirmoq
+renowned|mashhur
+repetitive|takroriy
+replacement|almashtirish
+representative|vakil
+reproduce|ko‘paytirmoq
+rescue|qutqarmoq
+reservoir|suv ombori
+resilient|chidamli
+respective|tegishli
+restless|bezovta
+retail|chakana savdo
+retirement|nafaqa
+retrieve|qaytarib olmoq
+rhetoric|ritorika
+ridiculous|kulgili, bema’ni
+ritual|marosim
+robust|mustahkam
+rotate|aylanmoq
+routine|kundalik tartib
+ruin|vayron qilmoq
+sacrifice|qurbonlik
+satellite|sun’iy yo‘ldosh
+saving|tejash
+scandal|janjal
+scarcity|tanqislik
+sceptical|shubhali
+scholar|olim
+scholarship|stipendiya
+scrutiny|sinchiklab tekshirish
+sedentary|kam harakatli
+seminar|seminar
+sensitive|sezgir
+sentiment|his-tuyg‘u
+settlement|aholi punkti; kelishuv
+severe|og‘ir
+shareholder|aksiyador
+shortcoming|kamchilik
+simplify|soddalashtirmoq
+simultaneously|bir vaqtning o‘zida
+sincere|samimiy
+situate|joylashtirmoq
+slight|arzimas
+solitary|yolg‘iz
+spacious|keng
+span|davomiylik
+spontaneous|o‘z-o‘zidan
+sponsor|homiy
+spouse|turmush o‘rtog‘i
+stance|pozitsiya
+stark|keskin
+starvation|ochlik
+steady|barqaror
+steep|tik
+stimulus|rag‘bat
+stock|zaxira; aksiya
+strain|zo‘riqish
+strand|tola
+stunning|hayratlanarli
+subjective|subyektiv
+subsequent|keyingi
+subtle|nozik
+succession|ketma-ketlik
+suicide|o‘z joniga qasd qilish
+superficial|yuzaki
+supervise|nazorat qilmoq
+supervisor|rahbar
+supposedly|go‘yoki
+supreme|oliy
+surge|keskin o‘sish
+surgery|jarrohlik
+surplus|ortiqcha
+susceptible|moyil
+suspicious|shubhali
+swift|tez
+symptom|alomat
+syndrome|sindrom
+synthesis|sintez
+tactic|taktika
+tangible|moddiy, aniq
+tariff|tarif
+temptation|vasvasa
+tendency|moyillik
+tenant|ijarachi
+terminal|terminal; davosiz
+testimony|guvohlik
+theft|o‘g‘irlik
+therapy|terapiya
+thesis|dissertatsiya, tezis
+tide|suv ko‘tarilishi
+timber|yog‘och
+token|belgi
+toll|to‘lov; qurbonlar soni
+trait|xususiyat
+transaction|tranzaksiya
+transmission|uzatish
+trauma|ruhiy jarohat
+treaty|shartnoma
+tremendous|ulkan
+tribe|qabila
+triumph|tantana, g‘alaba
+tropical|tropik
+turnover|aylanma
+unanimous|bir ovozdan
+uncertainty|noaniqlik
+underestimate|yetarlicha baholamaslik
+underlying|asosiy, yashirin
+undoubtedly|shubhasiz
+unfold|ochilmoq, rivojlanmoq
+unify|birlashtirmoq
+uphold|qo‘llab-quvvatlamoq
+upward|yuqoriga
+utility|kommunal xizmat; foyda
+vacancy|bo‘sh ish o‘rni
+vague|noaniq
+vast|keng
+vegetation|o‘simlik dunyosi
+verbal|og‘zaki
+vibrant|jo‘shqin
+vigorous|baquvvat
+violate|buzmoq
+virtue|fazilat
+visa|viza
+vocational|kasbiy
+volume|hajm
+voyage|dengiz sayohati
+wander|sayr qilmoq
+warrant|asos; order
+wary|ehtiyotkor
+whereas|holbuki
+widespread|keng tarqalgan
+willingness|tayyorlik
+withstand|bardosh bermoq
+yield|hosil bermoq
+zone|hudud
