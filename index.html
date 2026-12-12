@@ -1174,8 +1174,9 @@ function viewDiscover(){
   return `<div class="top">${logo()}${langSwitch()}</div>
    <div class="pagehead"><h1>${t('matches')}</h1><p class="mute" id="disc-n">${t('disc_sub',{n:list.length})}</p></div>
    ${LIVE&&!G.v2?`<div class="done-note lost" style="margin-bottom:12px">${t('v2warn')}</div>`:''}${S.banned?`<div class="done-note lost" style="margin-bottom:12px">${t('banned')}</div>`:''}${bannerHtml()}
-   <div class="filters">${fl}</div>
-   <div id="disc">${discoverBody(list)}</div>
+   <div class="search dsearch"><input class="inp" id="disc-q" placeholder="${esc(t('peopleph'))}" autocomplete="off" autocapitalize="none" value="${esc(ui.discQ||'')}"></div>
+   <div class="filters" ${discQOn()?'hidden':''}>${fl}</div>
+   <div id="disc">${discQOn()?peopleItems(ui.discQ):discoverBody(list)}</div>
    ${LIVE?`<div class="card invite" style="margin-top:22px"><b>${t('invite')}</b><p class="mute small">${t('firstone')}</p><button class="btn pri" data-act="inviteOpen">${t('invite')}</button></div>`:''}`}
 
 function viewPartners(){
@@ -1186,7 +1187,7 @@ function viewPartners(){
   const parCard=id=>{const s=byId(id),msgs=S.chats[id]||[],last=msgs.filter(x=>x.from!=='sys').slice(-1)[0];
     const ac=S.ch.filter(c=>c.pid===id&&c.status==='active').length;
     return `<div class="item" data-act="chat" data-id="${id}">${avS(s)}<div class="grow"><h3>${nameAge(s)}<span class="dot ${s.online?'on':''}"></span></h3>
-    <div class="last">${last?esc(last.text):'—'}</div></div>${last&&last.ts?`<time class="pi-t">${hhmm(last.ts)}</time>`:''}${ac?`<span class="pc-tag">${svgI('challenges')}${ac}</span>`:''}</div>`};
+    <div class="last">${last?esc(String(last.text||'').replace(VOICE_RE,'').trim()):'—'}</div></div>${last&&last.ts?`<time class="pi-t">${hhmm(last.ts)}</time>`:''}${ac?`<span class="pc-tag">${svgI('challenges')}${ac}</span>`:''}</div>`};
   return `<div class="top">${logo()}${langSwitch()}</div>
    <div class="pagehead"><h1>${t('partners')}</h1></div>
    ${inc.length?`<div class="sec">${t('requests')}</div>${inc.map(id=>reqCard(id,'in')).join('')}`:''}
@@ -1634,7 +1635,7 @@ function renderMsgs(extra,force){
     const prev=list[i-1], next=list[i+1], grp=room&&x.from==='them';
     const firstOf=!prev||prev.uid!==x.uid||prev.from==='sys', lastOf=!next||next.uid!==x.uid||next.from==='sys';
     const who=(grp&&firstOf)?`<div class="who" style="color:hsl(${x.hue||hueOf(x.uid||'')} 55% 42%)">${esc(x.n||'Student')}${x.nick?`<i>@${esc(x.nick)}</i>`:''}</div>`:'';
-    const bubble=`<div class="msg ${x.from}${popCls(x)}" id="m${x.id||''}" data-act="mmenu" data-id="${x.id||''}">${who}${quoteHtml(x,list)}${esc(x.text)}<time>${hhmm(x.ts)}</time>${reactHtml(x)}</div>`;
+    const bubble=`<div class="msg ${x.from}${popCls(x)}" id="m${x.id||''}" data-act="mmenu" data-id="${x.id||''}">${who}${quoteHtml(x,list)}${msgBody(x)}<time>${hhmm(x.ts)}${room?'':tickHtml(x)}</time>${reactHtml(x)}</div>`;
     if(!grp)return bubble;
     const p=byId(x.uid)||{};
     const av=lastOf?`<div class="mav" data-act="open" data-id="${esc(x.uid||'')}">${avatar(x.n||p.n||'?',x.hue||hueOf(x.uid||''),'xs',p.photo)}</div>`:'<div class="mav"></div>';
@@ -2022,7 +2023,11 @@ async function ensureProfiles(ids){
   try{const ex=await BE.get('profiles?select='+(G.v2?PSEL_NEW:PSEL_OTHER)+'&id=in.('+need.slice(0,80).join(',')+')');
     ex.forEach(p=>{const s=mapProfile(p);G.extra[s.id]=s;if(!STUDENTS.find(x=>x.id===s.id))STUDENTS.push(s)})}catch(e){}
 }
-const mapMsg=m=>({id:m.id,from:m.from_id===BE.uid?'me':'them',text:m.text,ts:Date.parse(m.created_at),reply:m.reply_to||null,reacts:m.reacts||{}});
+const mapMsg=m=>({id:m.id,from:m.from_id===BE.uid?'me':'them',text:m.text,ts:Date.parse(m.created_at),reply:m.reply_to||null,reacts:m.reacts||{},read:m.read_at||null,rk:('read_at' in m)});
+const VOICE_RE=/https:\/\/[^\s]+\/storage\/v1\/object\/public\/voice\/[^\s]+/;
+function msgBody(x){const t=String(x.text||''),m=t.match(VOICE_RE);if(!m)return esc(t);const d=(t.match(/\((\d+) s\)/)||[0,0])[1];
+  return `<div class="vp" data-src="${esc(m[0])}" data-d="${+d||0}"><button type="button" class="vp-b" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="vp-bar"><i></i></div><span class="vp-t">${Math.floor((+d||0)/60)}:${String((+d||0)%60).padStart(2,'0')}</span></div>`}
+const tickHtml=x=>(x.from==='me'&&x.rk&&x.id)?(x.read?'<i class="tk rd" title="O‘qildi">✓✓</i>':'<i class="tk" title="Yuborildi">✓</i>'):'';
 const msgSig=a=>a.map(x=>x.id+JSON.stringify(x.reacts||{})).join('|');
 async function pollThread(key){
   if(typeof key==='string'&&key.startsWith('room:'))return pollRoom(key.slice(5));
@@ -2030,7 +2035,9 @@ async function pollThread(key){
   const rows=await BE.get(`messages?select=*&or=(and(from_id.eq.${BE.uid},to_id.eq.${pid}),and(from_id.eq.${pid},to_id.eq.${BE.uid}))&order=id.asc&limit=300`);
   const arr=rows.map(mapMsg);
   const cur=(S.chats[pid]||[]).filter(x=>x.id);
-  if(msgSig(arr)!==msgSig(cur)){const first=!cur.length;S.chats[pid]=arr;if(ui.chat===pid){buildChat();if(first)renderMsgs(null,true)}}
+  const rsig=a=>a.map(x=>x.id+(x.read?'r':'')).join('|');
+  if(msgSig(arr)!==msgSig(cur)||rsig(arr)!==rsig(cur)){const first=!cur.length;S.chats[pid]=arr;if(ui.chat===pid){buildChat();if(first)renderMsgs(null,true)}}
+  if(ui.chat===pid&&rows.some(r=>r.from_id===pid&&('read_at' in r)&&!r.read_at))BE.rpc('mark_read',{p_from:pid}).catch(()=>{});
 }
 async function pollRoom(k){
   const rows=await BE.get(`room_messages?select=*&room=eq.${encodeURIComponent(k)}&order=id.desc&limit=80`);
@@ -2205,6 +2212,22 @@ async function doCheckin(){
 }
 
 /* ---------- community tab ---------- */
+const discQOn=()=>!!(ui.discQ&&ui.discQ.trim().replace(/^@/,'').length>=2);
+let pplTimer;
+function searchPeople(q,boxId,inputId){
+  const box=$('#'+boxId); if(box)box.innerHTML=peopleItems(q);
+  const qq=q.trim().replace(/^@/,'').replace(/[^\p{L}\p{N}_ .'-]/gu,'').slice(0,30);
+  clearTimeout(pplTimer); if(!LIVE||qq.length<2)return;
+  pplTimer=setTimeout(async()=>{
+    try{
+      const rows=await BE.get('profiles?select='+(G.v2?PSEL_NEW:PSEL_OTHER)+'&or='+encodeURIComponent('(name.ilike.*'+qq+'*,nick.ilike.*'+qq+'*)')+'&limit=25');
+      let add=0;
+      (rows||[]).forEach(p=>{if(p.id===BE.uid||!p.answers||!p.answers.goal||STUDENTS.some(x=>x.id===p.id))return;const m=mapProfile(p);G.extra[m.id]=m;STUDENTS.push(m);add++});
+      const inp=$('#'+inputId), b=$('#'+boxId);
+      if(add&&b&&inp&&inp.value===q)b.innerHTML=peopleItems(q);
+    }catch(e){}
+  },320);
+}
 function peopleItems(q){
   q=q.trim().toLowerCase().replace(/^@/,''); if(q.length<2)return `<p class="mute small">${t('peopleph')}</p>`;
   const r=STUDENTS.filter(s=>(s.n||'').toLowerCase().includes(q)||(s.nick||'').toLowerCase().includes(q)).slice(0,12);
@@ -2465,7 +2488,9 @@ document.addEventListener('input',e=>{
   if(id==='lg-val'){el.value=el.value.replace(/\D/g,'');ui.lg.val=el.value;return}
   if(id==='lg-note'){ui.lg.note=el.value;return}
   if(id==='fb-text'){ui.fbText=el.value;return}
-  if(id==='ppl-q'){ui.pplQ=el.value;const b=$('#ppl');if(b)b.innerHTML=peopleItems(el.value);return}
+  if(id==='ppl-q'){ui.pplQ=el.value;searchPeople(el.value,'ppl','ppl-q');return}
+  if(id==='disc-q'){ui.discQ=el.value;const f=document.querySelector('#app .filters');
+    if(discQOn()){if(f)f.hidden=true;searchPeople(el.value,'disc','disc-q')}else{if(f)f.hidden=false;const b=$('#disc');if(b)b.innerHTML=discoverBody(discoverList())}return}
   if(id==='adm-q'){G.adm.q=el.value;clearTimeout(admTimer);admTimer=setTimeout(()=>admLoad('users',true),350);return}
 });
 let admTimer;
@@ -2939,7 +2964,7 @@ let navSig='';
 function updateNav(animate){
   const nav=$('#nav'); if(!nav)return;
   const show=ui.stage==='main'; nav.hidden=!show; if(!show){navSig='';return}
-  const inc=Object.values(S.req).filter(v=>v==='incoming').length, unr=LIVE&&ROOMS.some(r=>roomUnread(r[0])), tabs=TABS();
+  const inc=Object.values(S.req).filter(v=>v==='incoming').length+(window.GT_UNREAD?window.GT_UNREAD():0), unr=LIVE&&ROOMS.some(r=>roomUnread(r[0])), tabs=TABS();
   const html=tabs.map(k=>`<button class="${ui.tab===k||(k==='me'&&ui.tab==='ceo')?'on':''}" data-act="tab" data-v="${k}" aria-label="${esc(t(k))}"><svg viewBox="0 0 24 24">${ICON[k]}</svg><span>${t(k)}</span>${k==='partners'&&inc?`<span class="n">${inc}</span>`:''}${k==='community'&&unr?`<span class="n" style="min-width:9px;height:9px;padding:0"></span>`:''}</button>`).join('');
   const btns=nav.querySelector('.btns'); btns.style.setProperty('--n',tabs.length);
   if(html!==navSig){btns.innerHTML=html;navSig=html}
@@ -3468,5 +3493,8 @@ else{
 </script>
 <script src="musobaqa.js"></script>
 <script src="qollanma.js"></script>
+<script src="xabar.js"></script>
+<script src="sozlar.js"></script>
+<script src="ovoz.js"></script>
 </body>
 </html>
