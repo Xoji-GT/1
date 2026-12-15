@@ -119,9 +119,9 @@
 
   /* ---------- Bugun ---------- */
   function tasks(){
-    const done=S.lastCheckin===todayTk(), m=missionFor(), md=msDone(), gain=3+Math.min((S.streak||0)+(done?0:1),7);
+    const done=S.lastCheckin===todayTk(), m=missionFor(), md=msDone(), y=new Date(Date.now()+5*3600e3-864e5).toISOString().slice(0,10), gain=2+Math.min(S.lastCheckin===y?(S.streak||0):0,3);
     const list=[{k:'checkin',title:t('ck_title'),meta:S.streak?t('ck_streak',{n:S.streak}):t('ck_sub'),done,xp:done?null:gain,btn:t('ck_btn'),act:'checkin'}];
-    if(m)list.push({k:'mission',title:esc(m.text),meta:md?t('mission'):L2('Bugungi vazifa · isbot bilan','Today’s mission · with proof'),done:md,xp:null,btn:L2('Bajarish','Do it'),act:'missionDone'});
+    if(m)list.push({k:'mission',title:esc(m.text),meta:md?t('mission'):L2('Bugungi vazifa · isbot bilan','Today’s mission · with proof'),done:md,xp:md?null:2,btn:L2('Bajarish','Do it'),act:'missionDone'});
     return list;
   }
   function taskRow(x,i){
@@ -210,10 +210,10 @@
   }
 
   /* ---------- sahifa ---------- */
-  const TABS2=[['today',()=>L2('Bugun','Today')],['partner',()=>t('c_1v1')],['comp',()=>L2('Katta musobaqalar','Competitions')]];
+  const TABS2=[['today',()=>L2('Bugun','Today')],['partner',()=>L2('Hamroh','Partner')],['solo',()=>L2('Shaxsiy','Solo')],['league',()=>L2('Liga','League')],['comp',()=>L2('Katta','Big')]];
   function viewChallenges2(){
     const cur=ui.mtab||'today';
-    const body=cur==='partner'?viewPartnerTab():cur==='comp'?viewCompTab():viewToday();
+    const body=cur==='partner'?viewPartnerTab():cur==='comp'?viewCompTab():cur==='solo'&&window.GT_viewSolo?GT_viewSolo():cur==='league'&&window.GT_viewLeague?GT_viewLeague():viewToday();
     return `<div class="top">${logo()}${langSwitch()}</div>
       <div class="m-head"><div class="m-tabs" role="tablist"><i class="m-pill"></i>${TABS2.map(([k,l])=>`<button role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}" data-act="mtab" data-v="${k}">${l()}</button>`).join('')}</div>
       <div class="m-date">${today()}</div></div>${body}`;

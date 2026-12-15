@@ -126,7 +126,9 @@
   let tmr=null;
   async function openWords(id){
     const c=S.ch.find(x=>x.id==id); if(!c)return;
-    const {lv,W}=await wordsFor(c), st=load(); const k=String(c.id);
+    const all=await wordsFor(c), lv=all.lv, dm=window.GT_ch?GT_ch.dayMax(c):all.W.length, lt=window.GT_ch?GT_ch.loggedToday(c):null;
+    const from=Math.max(0,c.mine-(lt?lt.amount:0)), W=all.W.slice(from,from+(lt?lt.amount:dm));
+    const st=load(); const k=String(c.id)+':'+todayTk();
     if(!st[k]){st[k]={start:Date.now()};store(st)}
     const start=st[k].start, p=byId(c.pid)||{};
     const v=document.createElement('div'); v.className='wd-veil';
@@ -151,16 +153,17 @@
     ok.addEventListener('click',()=>{
       if(ok.disabled)return;
       const cur=S.ch.find(x=>x.id==id); if(!cur)return close();
-      const rest=cur.target-cur.mine; close();
-      if(rest>0){logProgress(cur.id,rest)} else toast(L('Siz allaqachon tugatgansiz','You already finished'));
+      if(window.GT_ch&&GT_ch.loggedToday(cur)){close();toast(L('Bugungi so‘zlar yozilgan. Ertaga yangilari!','Today’s words are logged. New ones tomorrow!'));return}
+      const n=Math.min(W.length,cur.target-cur.mine); close();
+      if(n>0){logProgress(cur.id,n,(L('Yodladim','Learned')+': '+W.slice(0,8).map(w=>w[0]).join(', ')).slice(0,200))} else toast(L('Siz allaqachon tugatgansiz','You already finished'));
       const s2=load(); s2[k].done=Date.now(); store(s2);
     });
   }
   window.GT_openWords=openWords;
 
   function btnHtml(c){
-    const st=load()[String(c.id)], done=c.mine>=c.target;
-    const label=done?L('So‘zlarni ko‘rish','View words'):(st?L('So‘zlarni davom ettirish','Continue words'):L(`${c.target} ta so‘zni ochish`,`Open ${c.target} words`));
+    const st=load()[String(c.id)+':'+todayTk()], lt=window.GT_ch&&GT_ch.loggedToday(c), done=c.mine>=c.target||!!lt, n=window.GT_ch?Math.min(GT_ch.dayMax(c),Math.max(0,c.target-c.mine)):c.target;
+    const label=lt?L('Bugungi so‘zlar ✓','Today’s words ✓'):done?L('So‘zlarni ko‘rish','View words'):(st?L('So‘zlarni davom ettirish','Continue words'):L(`Bugungi ${n} ta so‘z`,`Today’s ${n} words`));
     return `<button class="wd-open ${done?'sec':''}" data-act="wordsOpen" data-id="${esc(String(c.id))}">${label}</button>`;
   }
 

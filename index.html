@@ -922,7 +922,7 @@ const Q = [
 const OPT = {}; Q.forEach(q=>{OPT[q.id]={}; (q.opts||Object.values(q.by).flat()).forEach(o=>OPT[q.id][o.v]=o)});
 const GRP={ielts:'lang',multi:'lang',general:'lang',speaking:'lang',arabic:'lang',otherlang:'lang',math:'subj',mother:'subj',history:'subj',science:'subj',dtm:'subj',coding:'tech',ai:'tech'};
 const grp=g=>GRP[g]||'lang';
-const qOpts=q=>q.by?(q.by[grp(S.me.a.goal)]||q.by.lang):q.opts;
+const qOpts=q=>{if(!q.by)return q.opts;const gs=(S.me.a.goals&&S.me.a.goals.length?S.me.a.goals:[S.me.a.goal]).map(grp);const seen=new Set(),out=[];[...new Set(gs)].forEach(g=>(q.by[g]||q.by.lang).forEach(o=>{if(!seen.has(o.v)){seen.add(o.v);out.push(o)}}));return out.length?out:q.by.lang};
 const lab = (q,v)=>{const o=OPT[q][v]; return o?L(o):''};
 const ico = (q,v)=>{const o=OPT[q][v]; return o?o.i:''};
 
@@ -1284,11 +1284,7 @@ function viewMe(){
   ].map(x=>`<span class="tag">${x}</span>`).join('');
   const row=(ic,tx,act,extra='')=>`<button class="mrow" data-act="${act}"><span class="mi">${ic}</span><span class="grow">${tx}</span>${extra||'<span class="mute">›</span>'}</button>`;
   return `<div class="top">${logo()}${langSwitch()}</div>
-   <div class="card fade"><div class="row">${avatar(S.me.name,myHue(),'lg',tgUser&&tgUser.photo_url)}<div class="grow"><h2 style="font-size:22px;font-weight:850">${esc(S.me.name)}${S.me.badge&&BADGE[S.me.badge]?`<span class="crown">${BADGE[S.me.badge]}</span>`:''}</h2>${S.me.nick?`<p class="small" style="font-weight:750;color:var(--pri)">@${esc(S.me.nick)}</p>`:''}${(S.me.city||S.me.school)?`<p class="mute small">${S.me.city?''+esc(S.me.city):''}${S.me.city&&S.me.school?' · ':''}${S.me.school?''+esc(S.me.school):''}</p>`:''}<p class="mute">${esc(S.me.bio)||''}</p></div></div>
-    <div class="stage" style="margin-top:16px;cursor:pointer" data-act="xpinfo"><span class="big">${emo}</span><div class="grow"><b>${t('stage'+si)} · ${t('xp',{n:S.xp})}</b>
-     <div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div>
-     <p class="mute small">${nxt?t('tonext',{n:nxt-S.xp,s:t('stage'+(si+1))}):t('maxed')}</p>
-     <p class="small" style="margin-top:6px;font-weight:750;color:var(--pri)">ⓘ ${t('xpq')}</p></div></div></div>
+   ${typeof meCardHtml==='function'?meCardHtml():''}
    <div class="col" style="margin-top:18px;gap:0">
     ${S.banned?`<div class="done-note lost" style="margin:0 0 10px">${t('banned')}</div>`:''}
     ${LIVE?row(svgI('edit'),t('editprof'),'editprof'):''}
@@ -1923,11 +1919,11 @@ const BE={
 };
 /* saved copy of the last data, so the app opens instantly and refreshes in the background */
 const CK=()=>'gt_cache_v2_'+(tgUser?tgUser.id:0);
-function saveCache(){try{localStorage.setItem(CK(),JSON.stringify({uid:BE.uid,STUDENTS,req:S.req,ch:S.ch,chats:S.chats,me:S.me,xp:S.xp,done:S.done,notify:S.notify}))}catch(e){}}
+function saveCache(){try{localStorage.setItem(CK(),JSON.stringify({uid:BE.uid,STUDENTS,req:S.req,ch:S.ch,solo:S.solo||[],chats:S.chats,me:S.me,xp:S.xp,done:S.done,notify:S.notify}))}catch(e){}}
 function loadCache(){
   try{const c=JSON.parse(localStorage.getItem(CK())||'null');
     if(!c||!c.uid||(BE.uid&&c.uid!==BE.uid))return false;
-    STUDENTS=c.STUDENTS||[];S.req=c.req||{};S.ch=c.ch||[];S.chats=c.chats||{};S.me=Object.assign(S.me,c.me||{});S.xp=c.xp||0;S.done=!!c.done;S.notify=c.notify;return true}catch(e){return false}
+    STUDENTS=c.STUDENTS||[];S.req=c.req||{};S.ch=c.ch||[];S.solo=c.solo||[];S.chats=c.chats||{};S.me=Object.assign(S.me,c.me||{});S.xp=c.xp||0;S.done=!!c.done;S.notify=c.notify;return true}catch(e){return false}
 }
 let lastSyncAt=0;
 const canRender=()=>ui.stage==='main'&&!ui.chat&&!anySheet();
@@ -1945,17 +1941,19 @@ const PSEL_OLD='id,name,photo_url,bio,answers,xp,last_seen,notify';
 const PSEL_NEW=PSEL_OLD+',nick,city,school,badge,streak,last_checkin';
 const PSEL_OTHER='id,name,photo_url,bio,answers,xp,last_seen';
 const PSEL_V3=PSEL_NEW+',nudges,banned';
+const PSEL_V4=PSEL_V3+',title,theme';
 let lastSig='';
 async function syncAll(){
   const soft=p=>p.catch(()=>null);
   const profQ=async()=>{
+    try{const r=await BE.get('profiles?select='+PSEL_V4+'&order=last_seen.desc&limit=300');G.v2=true;G.v3=true;G.v4=true;return r}catch(e){G.v4=false}
     try{const r=await BE.get('profiles?select='+PSEL_V3+'&order=last_seen.desc&limit=300');G.v2=true;G.v3=true;return r}catch(e){G.v3=false}
     try{const r=await BE.get('profiles?select='+PSEL_NEW+'&order=last_seen.desc&limit=300');G.v2=true;return r}
     catch(e){G.v2=false;return BE.get('profiles?select='+PSEL_OLD+'&order=last_seen.desc&limit=300')}};
   const [profs,reqs,chs,msgs,clogs,gch,gmem,glogs,rmsg,cfgr,resr]=await Promise.all([
     profQ(),
     BE.get('requests?select=*&order=created_at.desc&limit=500'),
-    BE.get('challenges?select=*&order=created_at.desc&limit=100'),
+    BE.get('challenges?select=*&status=neq.archived&order=created_at.desc&limit=150'),
     BE.get('messages?select=*&order=id.desc&limit=300'),
     soft(BE.get('ch_logs?select=*&order=id.desc&limit=600')),
     soft(BE.get('gchallenges?select=*&order=created_at.desc&limit=120')),
@@ -1981,17 +1979,20 @@ async function syncAll(){
   need.delete(BE.uid);list.forEach(s=>need.delete(s.id));
   Object.keys(G.extra).forEach(id=>{if(need.has(id)){list.push(G.extra[id]);need.delete(id)}});
   if(need.size){const ids=[...need].filter(x=>/^[0-9a-f-]{36}$/.test(x)).slice(0,80);
-    if(ids.length){try{const ex=await BE.get('profiles?select='+(G.v2?PSEL_NEW:PSEL_OTHER)+'&id=in.('+ids.join(',')+')');ex.forEach(p=>{const s=mapProfile(p);G.extra[s.id]=s;list.push(s)})}catch(e){}}}
+    if(ids.length){try{const ex=await BE.get('profiles?select='+(G.v4?PSEL_NEW+',title,theme':G.v2?PSEL_NEW:PSEL_OTHER)+'&id=in.('+ids.join(',')+')');ex.forEach(p=>{const s=mapProfile(p);G.extra[s.id]=s;list.push(s)})}catch(e){}}}
   STUDENTS=list;
   S.chats={};
   msgs.slice().reverse().forEach(m=>{const other=m.from_id===BE.uid?m.to_id:m.from_id;
     (S.chats[other]=S.chats[other]||[]).push({id:m.id,from:m.from_id===BE.uid?'me':'them',text:m.text,ts:Date.parse(m.created_at),reply:m.reply_to||null,reacts:m.reacts||{}})});
   const logsBy={};(clogs||[]).forEach(l=>{(logsBy[l.challenge_id]=logsBy[l.challenge_id]||[]).push(l)});
-  S.ch=chs.filter(c=>c.status!=='declined').map(c=>{
+  S.solo=typeof mapSolo==='function'?chs.filter(c=>c.solo).map(c=>mapSolo(c,logsBy[c.id]||[])):[];
+  S.ch=chs.filter(c=>c.status!=='declined'&&!c.solo).map(c=>{
     const iA=c.a_id===BE.uid,begin=Date.parse(c.started_at||c.created_at);
     const mine=iA?c.a_progress:c.b_progress, theirs=iA?c.b_progress:c.a_progress;
-    let status=c.status,result;
-    if(status==='done')result=c.mode==='team'?'team':(c.winner_id===BE.uid?'won':'lost');
+    let status=c.status,result,res=null;
+    if(c.settled&&c.result){res=c.result[BE.uid]||{};res.need=c.result.need;res.half=!!c.result.half;
+      result=c.mode==='race'&&c.winner_id?(c.winner_id===BE.uid?'won':'lost'):(res.ok?'team':'missed')}
+    else if(status==='done')result=c.mode==='team'?'team':(c.winner_id===BE.uid?'won':'lost');
     else if(status==='expired'){status='done';
       if(c.mode==='race')result=c.winner_id?(c.winner_id===BE.uid?'ewon':'elost'):'expired';
       else result=(mine*2>=c.target&&theirs*2>=c.target)?'eteam':'expired'}
@@ -1999,8 +2000,9 @@ async function syncAll(){
     else if(status==='active'&&Date.now()>begin+c.days*864e5){status='done';result='expired'}
     const XP={won:150,lost:50,team:120,ewon:60,elost:20,eteam:40};
     return {id:c.id,pid:iA?c.b_id:c.a_id,type:c.type,target:c.target,days:c.days,mode:c.mode,mine,theirs,title:c.title,unit:c.unit,emoji:c.emoji,
-            created:begin,status,result,xp:XP[result]||0,invitee:!iA&&c.status==='pending',
-            logs:(logsBy[c.id]||[]).map(l=>({id:l.id,who:l.user_id===BE.uid?'me':'them',amount:l.amount,note:l.note||'',ts:Date.parse(l.created_at)}))};
+            created:begin,status,result,xp:res?(res.xp||0):(XP[result]||0),invitee:!iA&&c.status==='pending',res,settled:!!c.settled,tag:c.tag||null,
+            need:Math.max(1,Math.min(Math.ceil(.8*c.days),Math.ceil(.8*c.target))),
+            logs:(logsBy[c.id]||[]).map(l=>({id:l.id,who:l.user_id===BE.uid?'me':'them',amount:l.amount,note:l.note||'',ts:Date.parse(l.created_at),photo:l.photo_url||null,day:l.day||null,verdict:l.verdict||'old',xp:l.xp||0}))};
   });
   // group challenges
   G.mem={};(gmem||[]).forEach(m=>{(G.mem[m.gch_id]=G.mem[m.gch_id]||[]).push({uid:m.user_id,progress:m.progress,done:m.done,joined:Date.parse(m.joined_at)})});
@@ -2010,7 +2012,7 @@ async function syncAll(){
   // community previews
   G.roomLast={};(rmsg||[]).forEach(r=>{if(!G.roomLast[r.room])G.roomLast[r.room]={id:r.id,uid:r.user_id,text:r.text}});
   const sig=JSON.stringify([list.map(s=>s.id+(s.online?1:0)+s.xp+(s.nick||'')),reqs.map(r=>r.id+r.status),chs.map(c=>c.id+c.status+c.a_progress+c.b_progress),msgs.length?msgs[0].id:0,S.xp,S.done,
-    (gch||[]).map(g=>g.id+g.status),(gmem||[]).length,(gmem||[]).reduce((a,m)=>a+m.progress,0),clogs&&clogs.length?clogs[0].id:0,rmsg&&rmsg.length?rmsg[0].id:0,S.streak,JSON.stringify(G.cfg||{}),(G.res||[]).length,S.nudges,S.banned]);
+    (gch||[]).map(g=>g.id+g.status),(gmem||[]).length,(gmem||[]).reduce((a,m)=>a+m.progress,0),clogs&&clogs.length?clogs[0].id+':'+clogs.filter(l=>l.verdict==='pending').length+':'+clogs.filter(l=>l.verdict==='doubt').length:0,rmsg&&rmsg.length?rmsg[0].id:0,S.streak,JSON.stringify(G.cfg||{}),(G.res||[]).length,S.nudges,S.banned]);
   lastSyncAt=Date.now();saveCache();
   const changed=sig!==lastSig;lastSig=sig;return changed;
 }
@@ -2502,6 +2504,8 @@ let admTimer;
 function applyGo(){
   let go='';try{go=new URLSearchParams(location.search).get('go')||''}catch(e){}
   if(!go||ui.stage!=='main')return;
+  if(go.includes('~')){const [g0,tag]=go.split('~');go=g0;trackEv('notif_open',(tag||'x').slice(0,12))}
+  if(go==='league'){ui.tab='challenges';ui.mtab='league';render();return}
   if(TABS().includes(go)){ui.tab=go;render()}
   else if(go==='ceo'&&G.admin){A.ceoOpen()}
   else if(go==='invite'){ui.tab='me';render();openInvite()}
@@ -3495,6 +3499,7 @@ else{
 }
 </script>
 <script src="musobaqa.js"></script>
+<script src="season.js"></script>
 <script src="qollanma.js"></script>
 <script src="xabar.js"></script>
 <script src="sozlar.js"></script>
