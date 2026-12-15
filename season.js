@@ -739,7 +739,7 @@
        <div class="bar" style="margin:8px 0 4px"><i style="width:${pct}%"></i></div>
        <p class="mute small">${nxt?t('tonext',{n:nxt-xp,s:stName(si+1)}):t('maxed')}</p></div>
        ${wk?`<div class="s1-wk"><b>#${wk.rk}</b><span>${L2('shu hafta','this week')}</span></div>`:''}</div>
-      <div class="s1-mebtn"><button class="btn sm" data-act="styleOpen">${I.spark} ${L2('Profil uslubi','Profile style')}</button><button class="btn sm" data-act="mtabGo" data-v="league">${I.crown} ${L2('Liga','League')}</button><button class="btn sm ghost" data-act="xpinfo">ⓘ ${t('xpq')}</button></div>
+      <div class="s1-mebtn"><button class="btn sm" data-act="styleOpen">${I.spark} ${L2('Profil uslubi','Profile style')}</button><button class="btn sm" data-act="mtabGo" data-v="league">${I.crown} ${L2('Liga','League')}</button><button class="btn sm ghost" data-act="xpinfo">ⓘ ${t('xpq')}</button><button class="btn sm" data-act="chanOpen">📢 ${L2('GT kanali','GT channel')}</button></div>
       ${LIVE?`<div class="sec" style="margin-top:16px">${L2('Vitrina','Showcase')}</div>${card?showcaseHtml(card,true):'<div class="spin" style="margin:10px auto"></div>'}`:''}
     </div>`;
   };
@@ -835,6 +835,7 @@
      <div class="pagehead"><h1>${t('community')}</h1><p class="mute">${t('cm_sub')}</p></div>
      ${!G.v2?`<div class="done-note lost" style="margin-bottom:14px">${t('v2warn')}</div>`:''}
      <div class="room s1-lgcard" data-act="mtabGo" data-v="league"><div class="ri">${I.crown}</div><div class="grow"><h3 style="font-size:16px;font-weight:800">${L2('Haftalik liga','Weekly league')}</h3><div class="mute small">${me&&me.week>0?L2(`Siz #${me.rk} · ${me.week} XP shu hafta`,`You are #${me.rk} · ${me.week} XP this week`):L2('Kim bu hafta №1? Ko‘ring','Who is #1 this week? Take a look')}</div></div><span class="mute" style="font-size:20px">›</span></div>
+     <div class="room s1-chcard" data-act="chanOpen"><div class="ri">📢</div><div class="grow"><h3 style="font-size:16px;font-weight:800">${L2('GT rasmiy kanali','GT official channel')}</h3><div class="mute small">${L2('Yangiliklar, qo‘llanmalar, har dushanba liga g‘oliblari','News, guides and league winners every Monday')}</div></div><span class="mute" style="font-size:20px">›</span></div>
      ${rooms}<p class="mute small" style="margin:2px 0 14px">${t('cm_rules')}</p>
      <div class="sec">${L2('Hobbi xonalari','Hobby rooms')}${mine.length?'':` · <button class="m-link" data-act="addHobbies">${L2('hobbilarni tanlash','pick your hobbies')}</button>`}</div>
      ${list.map(k=>room('h:'+k,'chat')).join('')}
@@ -845,6 +846,7 @@
      <div id="ppl" style="margin-top:12px">${peopleItems(ui.pplQ||'')}</div>`;
   };
   A.hrAll=function(){ui.hrAll=!ui.hrAll;render(true)};
+  A.chanOpen=function(){trackEv('chan_open','');openTg('https://t.me/gtminiappchannel')};
 
   /* ---------- CEO: flagged logs + notification stats ---------- */
   const _al=admLoad;
@@ -987,6 +989,7 @@
   .s1-show{display:grid;gap:8px;min-width:0}.s1-sc{padding:12px;border-radius:16px;background:rgba(255,255,250,.7);min-width:0;overflow:hidden}.s1-sc.ok{box-shadow:inset 0 0 0 1.5px rgba(63,138,74,.35)}
   .s1-sct{display:flex;gap:8px;align-items:center}.s1-sct b{font-size:14px}
   .s1-scp{display:flex;gap:6px;margin-top:8px}.s1-scp img,.s1-scp img.mph{width:64px!important;height:64px!important;max-width:64px!important;margin:0!important;border-radius:10px;object-fit:cover;cursor:zoom-in;display:block}
+  .s1-chcard .ri{background:#4E5A23;color:#F8F3E6;font-size:20px}
   .s1-lgcard .ri{background:linear-gradient(135deg,#F6D867,#C9A227);color:#2B2E1A}
   .stgs.s1-stgs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .s1-stgs .stg{display:flex;align-items:center;gap:6px;min-width:0}
