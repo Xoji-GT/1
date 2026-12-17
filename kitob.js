@@ -34,7 +34,7 @@
     if(!force&&booksAt&&Date.now()-booksAt<20000)return; booksAt=Date.now();
     try{
       const [open,mine,bl]=await Promise.all([
-        BE.get('book_items?select=*&status=eq.open&order=id.desc&limit=400'),
+        BE.get('book_items?select=*&status=eq.open&order=id.desc&limit=1000'),
         BE.get('book_items?select=*&user_id=eq.'+BE.uid+'&order=id.desc&limit=80'),
         BE.get('dm_blocks?select=blocked_id').catch(()=>[])]);
       const m=new Map();[...(open||[]),...(mine||[])].forEach(b=>m.set(b.id,b));
@@ -103,6 +103,15 @@
   .bk-form .seg .chip.on{background:#4E5A23;color:#F8F3E6}
   .bk-photo{margin-top:12px;min-height:84px;border-radius:14px;border:1.5px dashed rgba(78,90,35,.35);display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;color:#55543F;font-size:13.5px;cursor:pointer}
   .bk-photo img{width:62px;height:86px;object-fit:cover;border-radius:10px}
+  .bk-fitb{display:block;width:100%;text-align:left;margin:0 0 10px;padding:11px 14px;border-radius:14px;background:rgba(78,90,35,.10);color:#3F4A16;font-size:13.5px;font-weight:600}
+  .bk-fitb.on{background:#4E5A23;color:#F8F3E6}
+  .bk-po{padding:12px;border-radius:18px;background:rgba(255,253,245,.82);border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 14px rgba(52,48,16,.08);margin-bottom:10px}
+  .bk-ph2{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .bk-ph2 b{display:block;font-size:15px;font-weight:700;color:#2B2E1A}.bk-ph2 small{display:block;color:#6B6A55;font-size:12.5px}
+  .bk-pl{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+  .bk-pr{font-size:13.5px;color:#2B2E1A;padding:6px 10px;border-radius:10px;background:rgba(43,46,26,.04);line-height:1.35}
+  .bk-pr i{color:#6B6A55;font-style:normal}.bk-pr em{font-style:normal}
+  .bk-pr.fit{background:rgba(78,90,35,.14);font-weight:600}
   .bk-empty{text-align:center;padding:26px 10px;color:#6B6A55;font-size:14px;line-height:1.5}
   .bk-how{margin:4px 0 12px;padding:12px 14px;border-radius:16px;background:rgba(78,90,35,.08);font-size:13px;line-height:1.5;color:#3F4A16}
   .bk-how b{color:#2B2E1A}
@@ -140,32 +149,48 @@
     }else act=`<div class="bk-do"><button class="btn sm pri" data-act="bkMsg" data-id="${b.id}">✉️ ${L2('Yozish','Message')}</button></div>`;
     return `<div class="bk-it ${fit?'fit':''} ${b.status==='done'?'done':''}">${cover}<div class="bk-b">${kind}${fit?`<span class="bk-k fit">✨ ${L2('Sizga mos','Fits you')}</span>`:''}${b.status==='done'?`<span class="bk-k have">✓ ${L2('Almashildi','Swapped')}</span>`:''}
       <b>${esc(b.title)}</b>${b.author?`<small>${esc(b.author)}</small>`:''}${b.note?`<p>${esc(b.note)}</p>`:''}
-      ${me?`<div class="bk-own"><span>${ago(b.ts)}</span></div>`:`<div class="bk-own" data-act="contact" data-id="${esc(b.uid)}">${avatar(p.n||'?',p.hue||hueOf(b.uid),'',p.photo)}<b>${esc(p.n||L2('Foydalanuvchi','User'))}</b><span>· ${ago(b.ts)}</span></div>`}
+      ${me?`<div class="bk-own">${avatar(S.me.name||'?',myHue(),'',tgUser&&tgUser.photo_url)}<b>${L2('Siz','You')}</b><span>· ${ago(b.ts)}</span></div>`:`<div class="bk-own" data-act="contact" data-id="${esc(b.uid)}">${avatar(p.n||'?',p.hue||hueOf(b.uid),'',p.photo)}<b>${esc(p.n||L2('Foydalanuvchi','User'))}</b><span>· ${ago(b.ts)}</span></div>`}
       ${act}</div></div>`;
   }
+  // everyone sees every available book (theirs and yours), newest first; nothing is hidden
   function bookList(){
-    const tab=ui.bkTab||'all', q=norm(ui.bkQ||'');
+    const tab=ui.bkTab||'all', q=norm(ui.bkQ||''), lim=ui.bkLim||60;
     let list=G.books.filter(b=>!G.blocks.has(b.uid));
     if(tab==='mine')list=list.filter(b=>b.uid===meKey());
-    else{list=list.filter(b=>b.uid!==meKey()&&b.status==='open');if(tab==='have'||tab==='want')list=list.filter(b=>b.kind===tab)}
-    if(q)list=list.filter(b=>norm(b.title+' '+b.author+' '+b.note).includes(q));
-    if(tab!=='mine')list.sort((a,b)=>fitsMe(b)-fitsMe(a)||b.ts-a.ts);
+    else{list=list.filter(b=>b.status==='open');if(tab==='have'||tab==='want')list=list.filter(b=>b.kind===tab)}
+    if(q)list=list.filter(b=>norm(b.title+' '+b.author+' '+b.note+' '+nameOf(b.uid)+' '+((byId(b.uid)||{}).nick||'')).includes(q));
+    if(ui.bkFit&&tab!=='mine'&&tab!=='people')list=list.filter(fitsMe);
+    list.sort((a,b)=>b.ts-a.ts);
+    if(tab==='people')return peopleList(list,q);
     if(!list.length){
       if(tab==='mine')return `<div class="bk-empty">${L2('Hali kitob qo‘shmadingiz.<br>O‘qib bo‘lgan kitobingizni qo‘shing — kimdir aynan uni izlayotgan bo‘lishi mumkin.','You have not added any books yet.<br>Add a book you finished — someone may be looking for exactly that one.')}</div>`;
       return `<div class="bk-empty">${q?L2('Hech narsa topilmadi.','Nothing found.'):L2('Hozircha bo‘sh. Birinchi bo‘lib kitob qo‘shing!','Empty for now. Be the first to add a book!')}</div>`;
     }
-    return list.slice(0,150).map(bookCard).join('');
+    const more=list.length>lim?`<button class="btn block" data-act="bkMore">${L2(`Yana ko‘rsatish (${list.length-lim})`,`Show more (${list.length-lim})`)}</button>`:'';
+    return list.slice(0,lim).map(bookCard).join('')+more;
+  }
+  // "People" view: every owner with all of their books
+  function peopleList(list,q){
+    const by=new Map();list.forEach(b=>{if(!by.has(b.uid))by.set(b.uid,[]);by.get(b.uid).push(b)});
+    if(!by.size)return `<div class="bk-empty">${q?L2('Hech narsa topilmadi.','Nothing found.'):L2('Hozircha bo‘sh. Birinchi bo‘lib kitob qo‘shing!','Empty for now. Be the first to add a book!')}</div>`;
+    const owners=[...by.entries()].sort((a,b)=>(b[0]===meKey())-(a[0]===meKey())||b[1].length-a[1].length);
+    return owners.map(([uid,bs])=>{const me=uid===meKey(), p=me?{n:L2('Siz','You'),hue:myHue(),photo:tgUser&&tgUser.photo_url}:byId(uid);
+      const have=bs.filter(b=>b.kind==='have'), want=bs.filter(b=>b.kind==='want');
+      const row=b=>`<div class="bk-pr ${fitsMe(b)?'fit':''}" ${me?'':`data-act="bkMsg" data-id="${b.id}" style="cursor:pointer"`}>${b.kind==='have'?'📗':'🔎'} <span>${esc(b.title)}${b.author?` <i>· ${esc(b.author)}</i>`:''}</span>${fitsMe(b)?' <em>✨</em>':''}</div>`;
+      return `<div class="bk-po"><div class="bk-ph2" ${me?'':`data-act="contact" data-id="${esc(uid)}"`}>${avatar(p.n||'?',p.hue||hueOf(uid),'sm',p.photo)}<div class="grow"><b>${esc(p.n||L2('Foydalanuvchi','User'))}</b><small>${have.length?L2(`${have.length} ta beradi`,`gives ${have.length}`):''}${have.length&&want.length?' · ':''}${want.length?L2(`${want.length} ta izlaydi`,`looks for ${want.length}`):''}</small></div>
+        ${me?'':`<button class="btn sm pri" data-act="dm" data-id="${esc(uid)}">✉️</button>`}</div>
+        ${have.length?`<div class="bk-pl">${have.map(row).join('')}</div>`:''}${want.length?`<div class="bk-pl">${want.map(row).join('')}</div>`:''}</div>`}).join('');
   }
   function sheetBooks(){
     if(LIVE&&!booksAt)loadBooks().then(()=>{if(ui.modal==='books')renderLayer()});
-    const open=G.books.filter(b=>b.status==='open'&&b.uid!==meKey()&&!G.blocks.has(b.uid));
-    const fits=open.filter(fitsMe).length, my=mine().filter(b=>b.status==='open').length;
-    const tabs=[['all',L2('Hammasi','All')+` · ${open.length}`],['have',L2('Berishadi','Giving')],['want',L2('Izlashyapti','Looking for')],['mine',L2('Meniki','Mine')+(my?` · ${my}`:'')]]
+    const open=G.books.filter(b=>b.status==='open'&&!G.blocks.has(b.uid));
+    const fits=open.filter(fitsMe).length, my=mine().filter(b=>b.status==='open').length, owners=new Set(open.map(b=>b.uid)).size;
+    const tabs=[['all',L2('Hammasi','All')+` · ${open.length}`],['have',L2('Beriladi','Giving')],['want',L2('Izlanmoqda','Looking for')],['people',L2('Egalari','Owners')+(owners?` · ${owners}`:'')],['mine',L2('Meniki','Mine')+(my?` · ${my}`:'')]]
       .map(([k,l])=>`<button class="chip ${((ui.bkTab||'all')===k)?'on':''}" data-act="bkTab" data-v="${k}">${l}</button>`).join('');
     return `<div class="bk-hd"><div class="bi">${BOOK}</div><div><h2>${L2('Kitob almashish','Book exchange')}</h2><p class="mute small">${L2('O‘qib bo‘lgan kitobingizni bering, keragini oling. Pul tejang, ko‘proq o‘qing.','Give a book you finished, get the one you need. Save money, read more.')}</p></div></div>
       ${!my&&!ui.bkHowOff?`<div class="bk-how">${L2('<b>Qanday ishlaydi:</b> 1) «Kitob qo‘shish» — bera oladigan va izlayotgan kitoblaringizni yozing. 2) Mos kitobni ko‘rsangiz — «Yozish» ni bosing. 3) Uchrashing va almashing. Mos kitob paydo bo‘lsa, bot sizga xabar beradi 🔔','<b>How it works:</b> 1) “Add a book” — list books you can give and books you want. 2) See a fit? Tap “Message”. 3) Meet and swap. When a fitting book appears, the bot tells you 🔔')}</div>`:''}
       <div class="bk-acts"><button class="btn pri" data-act="bkAdd">+ ${L2('Kitob qo‘shish','Add a book')}</button><button class="btn" data-act="bkRoom">💬 ${t('room_books')}</button></div>
-      ${fits?`<div class="done-note" style="margin:0 0 10px">✨ ${L2(`${fits} ta kitob sizga mos — ular ro‘yxat boshida.`,`${fits} book${fits>1?'s':''} fit you — they are at the top.`)}</div>`:''}
+      ${fits?`<button class="bk-fitb ${ui.bkFit?'on':''}" data-act="bkFit">✨ ${ui.bkFit?L2('Faqat mos kitoblar ko‘rsatilmoqda — hammasini ko‘rish','Showing only books that fit you — show all'):L2(`${fits} ta kitob sizga mos — faqat ularni ko‘rish`,`${fits} book${fits>1?'s':''} fit you — show only those`)}</button>`:''}
       <div class="search"><input class="inp" id="bk-q" placeholder="${esc(L2('Kitob yoki muallif qidirish…','Search a book or author…'))}" autocomplete="off" value="${esc(ui.bkQ||'')}"></div>
       <div class="bk-tabs">${tabs}</div>
       <div id="bk-list">${bookList()}</div>`;
@@ -220,7 +245,7 @@
   window.GT_openContact=openContact;
 
   // live search inside the books sheet
-  document.addEventListener('input',e=>{if(e.target&&e.target.id==='bk-q'){ui.bkQ=e.target.value;const l=$('#bk-list');if(l)l.innerHTML=bookList()}});
+  document.addEventListener('input',e=>{if(e.target&&e.target.id==='bk-q'){ui.bkQ=e.target.value;ui.bkLim=60;const l=$('#bk-list');if(l)l.innerHTML=bookList()}});
   // Enter in the contact card's message box sends
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='ct-in'){e.preventDefault();const f=e.target.closest('.ct-msg');if(f)A.ctSend({id:f.dataset.ct})}});
 
@@ -236,7 +261,9 @@
 
   Object.assign(A,{
     booksOpen(){ui.bkDel=null;ui.bk=null;openM('books');loadBooks(true).then(()=>{if(ui.modal==='books')renderLayer()});trackEv('books_open','')},
-    bkTab(d){ui.bkTab=d.v;ui.bkDel=null;renderLayer()},
+    bkTab(d){ui.bkTab=d.v;ui.bkDel=null;ui.bkLim=60;renderLayer()},
+    bkMore(){ui.bkLim=(ui.bkLim||60)+60;const l=$('#bk-list');if(l)l.innerHTML=bookList()},
+    bkFit(){ui.bkFit=!ui.bkFit;ui.bkLim=60;renderLayer()},
     bkAdd(){ui.bk=null;openM('bookadd')},
     bkKind(d){syncBk();ui.bk.kind=d.v;renderLayer()},
     async bkPhoto(){syncBk();const f=await (s1.pickImage||(()=>Promise.resolve(null)))();if(!f)return;
@@ -327,7 +354,7 @@
     h=h.replace(/(?:(?:Rasm|Photo)\s*)?https:\/\/[^\s<"]+\/storage\/v1\/object\/public\/photos\/[^\s<"]+/g,'📷 '+L2('Rasm','Photo'))
        .replace(/(?:(?:Ovozli xabar|Voice message)\s*(?:\(\d+ s\))?\s*)?https:\/\/[^\s<"]+\/storage\/v1\/object\/public\/voice\/[^\s<"]+/g,'🎤');
     if(LIVE&&!booksAt)loadBooks().then(()=>{if(canRender()&&ui.tab==='community')render(true)});
-    const open=G.books.filter(b=>b.status==='open'&&b.uid!==meKey()).length, fits=G.books.filter(fitsMe).length;
+    const open=G.books.filter(b=>b.status==='open'&&!G.blocks.has(b.uid)).length, fits=G.books.filter(fitsMe).length;
     const l=G.roomLast.books;
     const card=`<div class="room bk-card" data-act="booksOpen"><div class="ri ri-books">${BOOK}</div><div class="grow"><h3 style="font-size:16px;font-weight:800">📚 ${L2('Kitob almashish','Book exchange')}</h3>
       <div class="mute small">${fits?`<b style="color:#4E5A23">✨ ${L2(`${fits} ta kitob sizga mos`,`${fits} book${fits>1?'s':''} fit you`)}</b>`:open?L2(`${open} ta kitob almashishga tayyor`,`${open} book${open>1?'s':''} ready to swap`):L2('O‘qigan kitobingizni bering, keragini oling','Give a book you read, get the one you need')}</div></div>${roomUnread('books')&&l?'<i class="ud"></i>':''}<span class="mute" style="font-size:20px">›</span></div>`;
