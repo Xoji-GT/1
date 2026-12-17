@@ -196,18 +196,20 @@
       <div id="bk-list">${bookList()}</div>`;
   }
   function sheetBookAdd(){
-    const f=ui.bk||(ui.bk={kind:'have',title:'',author:'',note:'',photo:null,purl:'',busy:false});
+    const f=ui.bk||(ui.bk=newBk()), c=f.d[f.kind];
     return `<div class="bk-form"><h2 style="font-size:22px;font-weight:850">${L2('Kitob qo‘shish','Add a book')}</h2>
       <div class="seg" style="margin-top:12px"><button class="chip ${f.kind==='have'?'on':''}" data-act="bkKind" data-v="have">📗 ${L2('Bera olaman','I can give')}</button><button class="chip ${f.kind==='want'?'on':''}" data-act="bkKind" data-v="want">🔎 ${L2('Izlayapman','I’m looking for')}</button></div>
-      <div class="field"><label>${L2('Kitob nomi','Book title')} *</label><input class="inp" id="bk-t" maxlength="120" placeholder="${esc(L2('Masalan: Atomic Habits','e.g. Atomic Habits'))}" value="${esc(f.title)}"></div>
-      <div class="field"><label>${L2('Muallif','Author')}</label><input class="inp" id="bk-a" maxlength="80" placeholder="${esc(L2('Masalan: James Clear','e.g. James Clear'))}" value="${esc(f.author)}"></div>
-      <div class="field"><label>${L2('Izoh','Note')}</label><textarea class="inp" id="bk-n" rows="2" maxlength="300" placeholder="${esc(f.kind==='have'?L2('Holati, tili, qayerda uchrashish mumkin…','Condition, language, where you can meet…'):L2('Qaysi tilda kerak, nima evaziga bera olasiz…','Which language, what you can give in return…'))}">${esc(f.note)}</textarea></div>
-      ${f.kind==='have'?`<div class="bk-photo" data-act="bkPhoto">${f.purl?`<img src="${esc(f.purl)}" alt=""><span>${L2('Rasmni almashtirish','Change photo')}</span>`:`<span>📷 ${L2('Kitob rasmini qo‘shish (ixtiyoriy)','Add a photo of the book (optional)')}</span>`}</div>`:''}
+      <div class="field"><label>${L2('Kitob nomi','Book title')} *</label><input class="inp" id="bk-t-${f.kind}" maxlength="120" placeholder="${esc(L2('Masalan: Atomic Habits','e.g. Atomic Habits'))}" value="${esc(c.title)}"></div>
+      <div class="field"><label>${L2('Muallif','Author')}</label><input class="inp" id="bk-a-${f.kind}" maxlength="80" placeholder="${esc(L2('Masalan: James Clear','e.g. James Clear'))}" value="${esc(c.author)}"></div>
+      <div class="field"><label>${L2('Izoh','Note')}</label><textarea class="inp" id="bk-n-${f.kind}" rows="2" maxlength="300" placeholder="${esc(f.kind==='have'?L2('Holati, tili, qayerda uchrashish mumkin…','Condition, language, where you can meet…'):L2('Qaysi tilda kerak, nima evaziga bera olasiz…','Which language, what you can give in return…'))}">${esc(c.note)}</textarea></div>
+      ${f.kind==='have'?`<div class="bk-photo" data-act="bkPhoto">${c.purl?`<img src="${esc(c.purl)}" alt=""><span>${L2('Rasmni almashtirish','Change photo')}</span>`:`<span>📷 ${L2('Kitob rasmini qo‘shish (ixtiyoriy)','Add a photo of the book (optional)')}</span>`}</div>`:''}
       <button class="btn pri block" style="margin-top:16px" data-act="bkSave" ${f.busy?'disabled':''}>${f.busy?L2('Saqlanmoqda…','Saving…'):L2('Saqlash','Save')}</button>
       <button class="btn ghost block" style="margin-top:8px" data-act="booksOpen">${L2('Orqaga','Back')}</button></div>`;
   }
-  const syncBk=()=>{const f=ui.bk;if(!f)return;const v=id=>{const e=$('#'+id);return e?e.value:null};
-    const a=v('bk-t'),b=v('bk-a'),c=v('bk-n');if(a!=null)f.title=a;if(b!=null)f.author=b;if(c!=null)f.note=c};
+  // "I can give" and "I'm looking for" keep separate drafts
+  const newBk=()=>({kind:'have',busy:false,d:{have:{title:'',author:'',note:'',photo:null,purl:''},want:{title:'',author:'',note:'',photo:null,purl:''}}});
+  const syncBk=()=>{const f=ui.bk;if(!f)return;const c=f.d[f.kind],k=f.kind,v=id=>{const e=$('#'+id+'-'+k);return e?e.value:null};
+    const a=v('bk-t'),b=v('bk-a'),n=v('bk-n');if(a!=null)c.title=a;if(b!=null)c.author=b;if(n!=null)c.note=n};
 
   /* ---------- Telegram-style contact card ---------- */
   function sheetContact(id){
@@ -267,22 +269,22 @@
     bkAdd(){ui.bk=null;openM('bookadd')},
     bkKind(d){syncBk();ui.bk.kind=d.v;renderLayer()},
     async bkPhoto(){syncBk();const f=await (s1.pickImage||(()=>Promise.resolve(null)))();if(!f)return;
-      try{const b=await s1.shrink(f);ui.bk.photo=b;ui.bk.purl=URL.createObjectURL(b);renderLayer()}catch(e){toast(t('e_bad_photo'))}},
+      try{const b=await s1.shrink(f);const c=ui.bk.d[ui.bk.kind];c.photo=b;c.purl=URL.createObjectURL(b);renderLayer()}catch(e){toast(t('e_bad_photo'))}},
     async bkSave(){
-      syncBk();const f=ui.bk;if(!f||f.busy)return;
-      const title=f.title.trim().replace(/\s+/g,' ');
+      syncBk();const f=ui.bk;if(!f||f.busy)return;const c=f.d[f.kind];
+      const title=c.title.trim().replace(/\s+/g,' ');
       if(title.length<2){toast(t('e_bad_title'));return}
       f.busy=true;renderLayer();
       try{
         if(LIVE){
-          const url=f.kind==='have'&&f.photo?await s1.upload(f.photo):null;
-          await BE.rpc('book_add',{p_kind:f.kind,p_title:title,p_author:f.author.trim()||null,p_note:f.note.trim()||null,p_photo:url});
+          const url=f.kind==='have'&&c.photo?await s1.upload(c.photo):null;
+          await BE.rpc('book_add',{p_kind:f.kind,p_title:title,p_author:c.author.trim()||null,p_note:c.note.trim()||null,p_photo:url});
           await loadBooks(true);
-        }else G.books.unshift({id:Date.now(),uid:meKey(),kind:f.kind,title,author:f.author.trim(),note:f.note.trim(),photo:f.purl||null,status:'open',ts:Date.now()});
+        }else G.books.unshift({id:Date.now(),uid:meKey(),kind:f.kind,title,author:c.author.trim(),note:c.note.trim(),photo:c.purl||null,status:'open',ts:Date.now()});
         hapOk();
         const fit=G.books.some(b=>b.uid!==meKey()&&b.status==='open'&&b.kind!==f.kind&&same(b.title,title));
-        toast(fit?L2('Qo‘shildi! ✨ Mos kitob topildi — tepada.','Added! ✨ A fitting book is already here — see the top.'):L2('Qo‘shildi! Mos kitob paydo bo‘lsa, xabar beramiz 🔔','Added! We will tell you when a fitting book appears 🔔'));
-        ui.bk=null;ui.bkTab=fit?'all':'mine';openM('books');trackEv('book_add',f.kind);
+        toast(fit?L2('Qo‘shildi! ✨ Mos kitob allaqachon bor.','Added! ✨ A fitting book is already here.'):L2('Qo‘shildi! Mos kitob paydo bo‘lsa, xabar beramiz 🔔','Added! We will tell you when a fitting book appears 🔔'));
+        ui.bk=null;ui.bkTab=fit?'all':'mine';ui.bkFit=!!fit;openM('books');trackEv('book_add',f.kind);
       }catch(e){f.busy=false;renderLayer();toast(String(e&&e.message||e).includes('duplicate')?L2('Bu kitob ro‘yxatingizda bor.','This book is already on your list.'):errText(e))}
     },
     async bkDone(d){await bkSet(d.id,'done',L2('Zo‘r! Yaxshi o‘qishlar 📚','Nice! Enjoy the read 📚'))},
